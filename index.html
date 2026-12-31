@@ -4,12 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quiz-3D: Skreddersydd</title>
+
+  <!-- PWA Meta Tags & Apple Mobile Web App Support -->
+  <meta name="theme-color" content="#0c1a33" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Quiz-3D" />
+  <link id="pwa-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230c1a33'/%3E%3Ccircle cx='96' cy='96' r='74' fill='none' stroke='%23e5be67' stroke-width='6'/%3E%3Cpolygon points='96,28 112,80 164,96 112,112 96,164 80,112 28,96 80,80' fill='%23f0cf82'/%3E%3Ccircle cx='96' cy='96' r='16' fill='%230c1a33' stroke='%23f5d88b' stroke-width='4'/%3E%3C/svg%3E" />
+  <link id="pwa-manifest" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Quiz-3D%3A%20Skreddersydd%22%2C%22short_name%22%3A%22Quiz-3D%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22theme_color%22%3A%22%230c1a33%22%2C%22background_color%22%3A%22%230c1a33%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520192%2520192%27%253E%253Crect%2520width%3D%27192%27%2520height%3D%27192%27%2520rx%3D%2740%27%2520fill%3D%27%25230c1a33%27%2F%253E%253Ccircle%2520cx%3D%2796%27%2520cy%3D%2796%27%2520r%3D%2774%27%2520fill%3D%27none%27%2520stroke%3D%27%2523e5be67%27%2520stroke-width%3D%276%27%2F%253E%253Cpolygon%2520points%3D%2796%2C28%2520112%2C80%2520164%2C96%2520112%2C112%252096%2C164%252080%2C112%252028%2C96%252080%2C80%27%2520fill%3D%27%2523f0cf82%27%2F%253E%253Ccircle%2520cx%3D%2796%27%2520cy%3D%2796%27%2520r%3D%2716%27%2520fill%3D%27%25230c1a33%27%2520stroke%3D%27%2523f5d88b%27%2520stroke-width%3D%274%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%2C%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%27104%27%2520fill%3D%27%25230c1a33%27%2F%253E%253Ccircle%2520cx%3D%27256%27%2520cy%3D%27256%27%2520r%3D%27198%27%2520fill%3D%27none%27%2520stroke%3D%27%2523e5be67%27%2520stroke-width%3D%2714%27%2F%253E%253Cpolygon%2520points%3D%27256%2C72%2520298%2C214%2520440%2C256%2520298%2C298%2520256%2C440%2520214%2C298%252072%2C256%2520214%2C214%27%2520fill%3D%27%2523f0cf82%27%2F%253E%253Ccircle%2520cx%3D%27256%27%2520cy%3D%27256%27%2520r%3D%2742%27%2520fill%3D%27%25230c1a33%27%2520stroke%3D%27%2523f5d88b%27%2520stroke-width%3D%2710%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
   <style>
     * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -219,6 +230,105 @@
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: rgba(15,23,42,0.4); }
     ::-webkit-scrollbar-thumb { background: rgba(217,169,98,0.45); border-radius: 999px; }
+
+    /* Landscape / Horizontal Mode: Dock menus & HUD text to left & right sides */
+    @media (orientation: landscape) {
+      #hud-header {
+        inset: 0;
+        pointer-events: none;
+      }
+      #hud-left-rail {
+        position: fixed;
+        top: 0.75rem;
+        left: 0.75rem;
+        bottom: 0.75rem;
+        width: 11.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 0.45rem;
+        overflow-y: auto;
+        pointer-events: auto;
+      }
+      #scorecards {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        width: 100%;
+      }
+      #hud-right-rail {
+        position: fixed;
+        top: 0.75rem;
+        right: 0.75rem;
+        width: 13.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0.5rem;
+        pointer-events: auto;
+      }
+      #hud-center-group {
+        align-items: flex-end !important;
+        width: 100% !important;
+      }
+      #hud-action-group {
+        justify-content: flex-end;
+        flex-wrap: wrap;
+      }
+      #hud-bottom-dock {
+        left: auto !important;
+        right: 0.75rem !important;
+        bottom: 0.75rem !important;
+        transform: none !important;
+        align-items: flex-end !important;
+        width: 13.5rem;
+      }
+      #hud-bottom-dock #status-msg {
+        text-align: right;
+        max-width: 13.5rem;
+        border-radius: 0.75rem;
+      }
+      #toast-msg {
+        left: 0.75rem !important;
+        bottom: 0.75rem !important;
+        transform: none !important;
+        max-width: 14rem;
+      }
+      #question-panel {
+        top: 50% !important;
+        bottom: auto !important;
+        right: 0.75rem !important;
+        transform: translateY(-50%) !important;
+        width: min(360px, 34vw) !important;
+        max-height: 92vh !important;
+      }
+      #start-overlay {
+        align-items: center;
+        padding: 0.5rem 0.75rem;
+      }
+      #start-overlay .pub-panel-transparent {
+        max-width: 56rem;
+        padding: 0.85rem 1rem;
+      }
+      #start-overlay .start-grid-landscape {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 0.5rem;
+      }
+      #start-overlay .start-age-span {
+        grid-column: span 2 / span 2 !important;
+      }
+      #start-overlay .start-diff-span {
+        grid-column: span 1 / span 1 !important;
+      }
+      #player-inputs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.4rem;
+      }
+      #player-inputs > div {
+        margin-top: 0 !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -231,10 +341,10 @@
     <span id="webgl-error-msg">WebGL eller Three.js kunne ikke lastes.</span>
   </div>
 
-  <!-- TRANSPARENT START MENU OVERLAY (No opaque backdrop, board shines right behind it) -->
-  <div id="start-overlay" class="fixed inset-0 z-20 flex items-center justify-center p-3 sm:p-5 pointer-events-none">
-    <div class="pub-panel-transparent pointer-events-auto w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-2xl p-4 sm:p-5 text-amber-50">
-      <div class="text-center mb-3">
+  <!-- START OVERLAY (Transparent Glassmorphic Menu Floating Directly Over 3D Board) -->
+  <div id="start-overlay" style="display: flex; pointer-events: auto;" class="fixed inset-0 z-20 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="pub-panel-transparent w-full max-w-xl rounded-2xl p-4 sm:p-5 my-auto relative pointer-events-auto">
+      <div class="text-center mb-3 relative">
         <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-200 text-[10px] font-bold uppercase tracking-widest mb-1">
           ✦ Kongelig 3D-Utgave ✦
         </div>
@@ -245,7 +355,7 @@
       </div>
 
       <!-- Setup Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
+      <div class="start-grid-landscape grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
         <!-- Lokasjon -->
         <div class="bg-slate-950/35 border border-amber-400/20 rounded-xl p-2.5">
           <label for="input-location" class="block text-[10px] uppercase tracking-wider text-amber-300/90 font-bold mb-1">Lokasjon (Kategori 1)</label>
@@ -265,7 +375,7 @@
         </div>
 
         <!-- Dual Age Slider -->
-        <div class="bg-slate-950/35 border border-amber-400/20 rounded-xl p-2.5 sm:col-span-2">
+        <div class="start-age-span bg-slate-950/35 border border-amber-400/20 rounded-xl p-2.5 sm:col-span-2">
           <div class="flex items-center justify-between mb-1">
             <label class="text-[10px] uppercase tracking-wider text-amber-300/90 font-bold">Alderstrinn (fra–til)</label>
             <span id="age-range-label" class="text-xs font-extrabold text-amber-200">45 – 60 år</span>
@@ -279,7 +389,7 @@
         </div>
 
         <!-- Vanskelighetsgrad -->
-        <div class="bg-slate-950/35 border border-amber-400/20 rounded-xl p-2.5 sm:col-span-2">
+        <div class="start-diff-span bg-slate-950/35 border border-amber-400/20 rounded-xl p-2.5 sm:col-span-2">
           <label class="block text-[10px] uppercase tracking-wider text-amber-300/90 font-bold mb-1.5">Vanskelighetsgrad</label>
           <div class="grid grid-cols-4 gap-1.5">
             <button type="button" data-diff="Lett" class="diff-btn btn-velvet px-1.5 py-1.5 rounded-lg text-[11px] font-bold pointer-events-auto">Lett</button>
@@ -326,9 +436,15 @@
         </div>
       </details>
 
-      <button id="start-btn" type="button" class="btn-brass w-full py-3 rounded-xl font-extrabold text-base pointer-events-auto">
-        Generer &amp; Start spill 🎲
-      </button>
+      <!-- Action Row: Start + Install cleanly inside the start menu -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+        <button id="start-btn" type="button" class="btn-brass flex-1 py-3 rounded-xl font-extrabold text-base pointer-events-auto">
+          Generer &amp; Start spill 🎲
+        </button>
+        <button id="btn-install-start" type="button" class="btn-velvet px-4 py-3 rounded-xl text-sm font-bold text-amber-200 whitespace-nowrap pointer-events-auto flex items-center justify-center gap-1.5" title="Installer som app">
+          <span>📲</span><span>Installer</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -394,48 +510,71 @@
         <path class="spark-3" d="M74 36 L76 41 L81 43 L76 45 L74 50 L72 45 L67 43 L72 41 Z" fill="#bae6fd" />
       </svg>
     </div>
-    <p class="font-fairy text-4xl sm:text-5xl text-amber-200 drop-shadow-lg mt-1">Magien trylles frem...</p>
-    <p id="loading-progress" class="text-xs sm:text-sm text-amber-100/80 mt-2 font-semibold tracking-wide">Forbereder kongelige spørsmål...</p>
+    <!-- Fairytale Title, Live Status Pill & Progress Bar -->
+    <div class="mt-2 flex flex-col items-center gap-2.5 px-4 text-center max-w-md w-full">
+      <h2 class="font-fairy text-4xl sm:text-5xl text-amber-200 tracking-wide" style="text-shadow: 0 0 18px rgba(251, 191, 36, 0.55), 0 2px 6px rgba(0,0,0,0.65);">
+        Magien trylles frem...
+      </h2>
+      <div id="loading-status-text" class="hud-glass px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-amber-100 border border-amber-400/40 shadow-lg flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+        <span>Forbereder spillet...</span>
+      </div>
+      <div class="w-56 sm:w-64 h-1.5 rounded-full bg-slate-900/80 border border-amber-400/30 overflow-hidden shadow-inner">
+        <div id="loading-progress-bar" class="h-full bg-gradient-to-r from-amber-500 via-amber-200 to-amber-400 rounded-full transition-all duration-500 ease-out" style="width: 10%;"></div>
+      </div>
+    </div>
   </div>
 
-  <!-- SLIM CORNER HUD (Hidden until game starts) -->
-  <div id="hud-layer" class="hidden fixed inset-0 z-10 pointer-events-none">
-    <!-- Top Left: Compact Player Scorecards -->
-    <div id="scorecards" class="fixed top-3 left-3 flex flex-col gap-1.5 max-w-[230px] pointer-events-auto"></div>
-
-    <!-- Top Center: Turn Banner & Generation Status Pill -->
-    <div class="fixed top-3 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 pointer-events-none max-w-[90vw]">
-      <div id="turn-banner" class="hud-glass px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold text-amber-200 whitespace-nowrap">
-        Klar til spill
+  <!-- SLIM NON-OVERLAPPING RESPONSIVE TOP HUD (Hidden until game starts) -->
+  <div id="hud-layer" class="hidden fixed inset-0 pointer-events-none" style="z-index: 15;">
+    <header id="hud-header" class="fixed top-0 left-0 right-0 z-20 flex flex-wrap items-start justify-between gap-2 p-2 sm:p-3 pointer-events-none">
+      <!-- Left Group: Compact Player Scorecards -->
+      <div id="hud-left-rail" class="pointer-events-auto order-1">
+        <div id="scorecards" class="flex flex-wrap gap-1.5"></div>
       </div>
-      <div id="gen-status-pill" class="hud-glass px-2.5 py-0.5 rounded-full text-[10px] font-bold text-amber-100/85 pointer-events-auto">
-        AI: 0/0
+
+      <!-- Right Group in Landscape / Center & Right in Portrait -->
+      <div id="hud-right-rail" class="flex flex-col sm:flex-row items-end sm:items-start gap-2 pointer-events-auto order-2 ml-auto lg:ml-0">
+        <!-- Center Group: Turn Banner + Generation Status Pill & Retry -->
+        <div id="hud-center-group" class="flex flex-col items-center gap-1 pointer-events-auto order-2 sm:order-1 w-full lg:w-auto">
+          <div id="turn-banner" class="hud-glass px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold text-amber-200 whitespace-nowrap">
+            Klar til spill
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-1.5">
+            <div id="gen-status-pill" class="hud-glass px-2.5 py-0.5 rounded-full text-[10px] font-bold text-amber-100/85">
+              AI: 0/0
+            </div>
+            <button id="btn-retry-ai" type="button" class="hidden btn-velvet px-2.5 py-0.5 rounded-full text-amber-200 text-[10px] font-bold">
+              ↻ Prøv AI på nytt
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Group: Compact Action Buttons -->
+        <div id="hud-action-group" class="flex items-center gap-1.5 pointer-events-auto order-1 sm:order-2">
+          <button id="btn-camera" type="button" title="Bytt kamera: Oversikt / Nærbilde" class="btn-velvet px-3 py-2 rounded-xl text-amber-200 flex items-center gap-1.5 text-xs font-bold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="btn-camera-label">Oversikt</span>
+          </button>
+          <button id="btn-sound" type="button" title="Lyd av/på" class="btn-velvet p-2 rounded-xl text-amber-200">
+            <svg id="sound-icon-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M11 5L6 9H2v6h4l5 4V5z" />
+            </svg>
+            <svg id="sound-icon-off" class="hidden w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+            </svg>
+          </button>
+          <button id="btn-menu" type="button" title="Tilbake til startmenyen" class="btn-velvet px-2.5 py-2 rounded-xl text-amber-200 text-xs font-bold flex items-center gap-1">
+            <span>☰</span><span class="hidden sm:inline">Meny</span>
+          </button>
+        </div>
       </div>
-    </div>
+    </header>
 
-    <!-- Top Right: Controls -->
-    <div class="fixed top-3 right-3 flex items-center gap-1.5 pointer-events-auto">
-      <button id="btn-retry-ai" type="button" class="hidden btn-velvet px-2.5 py-1.5 rounded-xl text-amber-200 text-[10px] sm:text-[11px] font-bold">
-        ↻ Prøv AI på nytt
-      </button>
-      <button id="btn-camera" type="button" title="Bytt kamera: Oversikt / Nærbilde" class="btn-velvet px-3 py-2 rounded-xl text-amber-200 flex items-center gap-1.5 text-xs font-bold">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-        </svg>
-        <span id="btn-camera-label">Oversikt</span>
-      </button>
-      <button id="btn-sound" type="button" title="Lyd av/på" class="btn-velvet p-2 rounded-xl text-amber-200">
-        <svg id="sound-icon-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M11 5L6 9H2v6h4l5 4V5z" />
-        </svg>
-        <svg id="sound-icon-off" class="hidden w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
-        </svg>
-      </button>
-    </div>
-
-    <!-- Bottom Center: Status & Roll Dice -->
-    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-auto">
+    <!-- Bottom Center (Portrait) / Bottom-Right Dock (Landscape): Status & Roll Dice -->
+    <div id="hud-bottom-dock" class="fixed bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-auto">
       <div id="status-msg" class="hud-glass px-3.5 py-1 rounded-full text-xs font-semibold text-amber-100 text-center max-w-[90vw]">
         Kast terningen for å starte turen!
       </div>
@@ -480,6 +619,42 @@
       <button id="btn-play-again" type="button" class="btn-brass w-full py-3.5 rounded-xl font-extrabold text-lg">
         Spill på nytt
       </button>
+    </div>
+  </div>
+
+  <!-- PWA INSTALL INSTRUCTIONS MODAL -->
+  <div id="install-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4">
+    <div class="pub-panel-transparent w-full max-w-md rounded-2xl p-5 text-amber-50 relative">
+      <button id="btn-close-install-modal" type="button" class="btn-velvet absolute top-3 right-3 px-2.5 py-1 rounded-lg text-xs font-bold text-amber-200" aria-label="Lukk">✕</button>
+      <div class="flex items-center gap-2 mb-3">
+        <span class="text-2xl">📲</span>
+        <div>
+          <h3 class="font-serif-royal text-lg font-extrabold text-amber-300">Installer Quiz-3D</h3>
+          <p class="text-[11px] text-amber-100/75">Få spillet rett på hjemskjermen eller skrivebordet</p>
+        </div>
+      </div>
+      <div class="space-y-2.5 text-xs leading-relaxed">
+        <div class="bg-slate-950/45 border border-amber-400/25 rounded-xl p-2.5">
+          <div class="font-extrabold text-amber-300 mb-0.5">iOS Safari (iPhone / iPad)</div>
+          <p class="text-amber-100/85">Trykk på <strong>Del-knappen</strong> (firkant med pil opp), rull ned og velg <strong>«Legg til på Hjem-skjerm»</strong>.</p>
+        </div>
+        <div class="bg-slate-950/45 border border-amber-400/25 rounded-xl p-2.5">
+          <div class="font-extrabold text-amber-300 mb-0.5">Android Chrome</div>
+          <p class="text-amber-100/85">Trykk på menyen <strong>⋮</strong> øverst til høyre og velg <strong>«Installer app»</strong> eller <strong>«Legg til på startskjermen»</strong>.</p>
+        </div>
+        <div class="bg-slate-950/45 border border-amber-400/25 rounded-xl p-2.5">
+          <div class="font-extrabold text-amber-300 mb-0.5">Desktop Chrome / Edge</div>
+          <p class="text-amber-100/85">Klikk på <strong>installeringsikonet</strong> i adressefeltet eller velg <strong>Meny → Lagre og del → Installer Quiz-3D</strong>.</p>
+        </div>
+      </div>
+      <p class="mt-3 text-[11px] text-amber-200/70 italic">
+        Merk: Native PWA-installasjon krever at spillet kjøres over <strong>HTTPS</strong> eller <strong>localhost</strong> (ikke lokal <code>file://</code> eller forhåndsvisnings-iframe).
+      </p>
+      <div class="mt-4 flex justify-end">
+        <button id="btn-ok-install-modal" type="button" class="btn-brass px-5 py-2 rounded-xl font-extrabold text-sm">
+          Den er grei!
+        </button>
+      </div>
     </div>
   </div>
 
@@ -550,10 +725,9 @@
     let soundEnabled = true;
     let cameraOverview = true;
 
-    // Question bank per language: { no: { loc: [...], sport: [...], ... }, ... }
     let questionBank = {};
-    let usedQuestions = {}; // { lang_catKey: Set<index> }
-    let askedTextsSet = new Set(); // Global normalized question text set to prevent duplicates
+    let usedQuestions = {};
+    let askedTextsSet = new Set();
     let generationStatus = { aiCount: 0, fallbackCount: 0, total: 0, usedFallback: false };
 
     // ==================== AUDIO SFX ====================
@@ -794,6 +968,19 @@
     }
 
     // ==================== GEMINI API QUESTION GENERATION ====================
+    function setLoadingStatus(msg, percent) {
+      const el = document.getElementById('loading-status-text');
+      if (el) {
+        const span = el.querySelector('span:last-child');
+        if (span) span.textContent = msg;
+        else el.textContent = msg;
+      }
+      if (typeof percent === 'number') {
+        const bar = document.getElementById('loading-progress-bar');
+        if (bar) bar.style.width = `${Math.max(5, Math.min(100, percent))}%`;
+      }
+    }
+
     async function generateQuizForLanguage(langCode, loc, minAge, maxAge, gender, difficulty) {
       const apiKeyInput = (document.getElementById('input-api-key')?.value || '').trim();
       const apiKey = apiKeyInput || '';
@@ -801,16 +988,24 @@
 
       const langNameMap = { no: 'Norwegian (Bokmål)', nl: 'Dutch', it: 'Italian', en: 'English' };
       const targetLang = langNameMap[langCode] || 'Norwegian (Bokmål)';
+      const uiLangLabel = (LANGUAGES.find(l => l.code === langCode) || LANGUAGES[0]).label;
 
-      const prompt = `Create a Trivial Pursuit trivia set in ${targetLang} tailored for players aged ${minAge}–${maxAge}, gender focus: ${gender}, difficulty: ${difficulty}, location: ${loc}.
-Generate 6 categories with these exact keys:
-- "loc": 6 questions specifically about ${loc} (history, landmarks, culture, geography).
-- "sport": 6 questions (mix 1–2 subtly referencing ${loc} or nearby region, rest general).
-- "history": 6 questions (mix 1–2 subtly referencing ${loc}, rest general).
-- "culture": 6 questions (mix 1–2 subtly referencing ${loc}, rest general).
-- "tech": 6 questions (mix 1–2 subtly referencing ${loc}, rest general).
-- "nature": 6 questions (mix 1–2 subtly referencing ${loc}, rest general).
-Every question must have 4 distinct options and a 0-based integer index "a" for the correct option. No duplicate questions.`;
+      const prompt = `Create a Trivial Pursuit style quiz strictly in ${targetLang}.
+Target audience: age ${minAge}-${maxAge}, gender focus: ${gender}, difficulty: ${difficulty}, location: ${loc}.
+Generate exactly 6 UNIQUE questions for each of these 6 category keys:
+- loc (questions specifically about ${loc} and surrounding area)
+- sport (Sports & Games — weave ${loc} into 1-2 questions, keep the rest generic)
+- history (History & Industry — weave ${loc} into 1-2 questions, keep the rest generic)
+- culture (Music & Film — weave ${loc} into 1-2 questions, keep the rest generic)
+- tech (Technology & Motor — weave ${loc} into 1-2 questions, keep the rest generic)
+- nature (Nature & Geography — weave ${loc} into 1-2 questions, keep the rest generic)
+
+Each question must have:
+- q: string (the question)
+- options: array of exactly 4 short answer strings
+- a: integer (0, 1, 2, or 3 indicating the index of the correct option)
+
+Return ONLY valid JSON matching the requested schema.`;
 
       const schemaItem = {
         type: 'OBJECT',
@@ -843,6 +1038,9 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
 
       for (let attempt = 0; attempt < 2; attempt++) {
         try {
+          if (attempt === 1) {
+            setLoadingStatus(`Prøver AI på nytt for ${uiLangLabel}...`);
+          }
           const resp = await fetch(apiUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -861,6 +1059,8 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
           return { bank: parsed, source: 'ai', count };
         } catch (err) {
           if (attempt === 1) {
+            setLoadingStatus(`Henter reservebank for ${uiLangLabel}...`);
+            await new Promise(r => setTimeout(r, 350));
             const fb = buildFallbackBankForLang(langCode, loc);
             return { bank: fb, source: 'fallback', count: 36 };
           }
@@ -891,7 +1091,7 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
       if (forceReplace) suggestedNames = pool.slice(0, 4);
       else {
         for (let i = 0; i < 4; i++) {
-          if (!suggestedNames[i] || forceReplace) suggestedNames[i] = pool[i % pool.length];
+          if (!suggestedNames[i]) suggestedNames[i] = pool[i % pool.length];
         }
       }
       renderPlayerInputs();
@@ -1042,7 +1242,7 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
 
     // ==================== THREE.JS SCENE & BOARD ====================
     let scene, camera, renderer, controls, boardGroup, dieMesh;
-    let nodes = []; // graph of board spaces
+    let nodes = [];
     let highlightMeshes = [];
     let particles = [];
     let autoOrbit = true;
@@ -1052,7 +1252,7 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
 
     const RING_COUNT = 24;
     const RING_RADIUS = 10.5;
-    const SPOKE_LEN = 3; // spaces between center and each HQ
+    const SPOKE_LEN = 3;
 
     function createWalnutTexture() {
       const c = document.createElement('canvas');
@@ -1102,7 +1302,6 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
       const ctx = c.getContext('2d');
       const cx = size / 2, cy = size / 2;
 
-      // Crisp midnight-blue radial gradient
       const bg = ctx.createRadialGradient(cx, cy, 40, cx, cy, size * 0.52);
       bg.addColorStop(0, '#162d59');
       bg.addColorStop(0.55, '#0e1f42');
@@ -1110,13 +1309,11 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, size, size);
 
-      // Subtle woven linen/felt micro-texture
       for (let i = 0; i < 3500; i++) {
         ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.018)' : 'rgba(0,0,0,0.04)';
         ctx.fillRect(Math.random() * size, Math.random() * size, 2, 2);
       }
 
-      // Concentric gold filigree rings
       const gold = '#e5be67';
       [482, 468, 405, 345, 220, 125, 92].forEach((r, i) => {
         ctx.beginPath();
@@ -1126,7 +1323,6 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
         ctx.stroke();
       });
 
-      // Gold scrollwork loops around the outer border
       ctx.strokeStyle = '#f0cf82';
       ctx.lineWidth = 2.2;
       for (let i = 0; i < 24; i++) {
@@ -1144,7 +1340,6 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
         ctx.restore();
       }
 
-      // 6 Radial spoke divider lines & scrollwork flourishes
       for (let i = 0; i < 6; i++) {
         const ang = (i / 6) * Math.PI * 2;
         ctx.save();
@@ -1162,7 +1357,6 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
         ctx.restore();
       }
 
-      // Compass rose in the center
       ctx.save();
       ctx.translate(cx, cy);
       for (let i = 0; i < 12; i++) {
@@ -1200,10 +1394,8 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
 
     function buildBoardGraph() {
       nodes = [];
-      // Node 0: Center hub
       nodes.push({ id: 0, type: 'hub', x: 0, z: 0, catIdx: -1, neighbors: [] });
 
-      // Nodes 1..24: Outer ring
       for (let i = 0; i < RING_COUNT; i++) {
         const ang = (i / RING_COUNT) * Math.PI * 2;
         const isHQ = (i % 4 === 0);
@@ -1224,7 +1416,6 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
         nodes[id].neighbors.push(next, prev);
       }
 
-      // 6 Spokes connecting HQ nodes to center hub
       let nextId = 1 + RING_COUNT;
       for (let s = 0; s < 6; s++) {
         const hqId = 1 + s * 4;
@@ -1257,13 +1448,11 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
       const clothMat = new THREE.MeshStandardMaterial({ color: arch.color, roughness: 0.72, metalness: 0.1 });
       const skinMat = new THREE.MeshStandardMaterial({ color: 0xf2ccb0, roughness: 0.8 });
 
-      // Pedestal base
       const base = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.72, 0.26, 20), brassMat);
       base.position.y = 0.13;
       base.castShadow = true;
       group.add(base);
 
-      // 6 Wedge slots ring around base
       const wedgeMeshes = [];
       for (let i = 0; i < 6; i++) {
         const wGeo = new THREE.CylinderGeometry(0.56, 0.56, 0.14, 6, 1, false, (i * Math.PI) / 3, Math.PI / 3 - 0.06);
@@ -1275,21 +1464,17 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
         wedgeMeshes.push(wMesh);
       }
 
-      // Body / Tunic
       const body = new THREE.Mesh(new THREE.ConeGeometry(0.4, 1.05, 12), clothMat);
       body.position.y = 0.84;
       body.castShadow = true;
       group.add(body);
 
-      // Head
       const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 14), skinMat);
       head.position.y = 1.42;
       head.castShadow = true;
       group.add(head);
 
-      // Distinct fairytale headgear
       if (archetypeIdx === 0) {
-        // Knight: Helmet + plume
         const helm = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.27, 0.26, 12), new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.8, roughness: 0.25 }));
         helm.position.y = 1.5;
         group.add(helm);
@@ -1297,7 +1482,6 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
         plume.position.set(0, 1.72, -0.05);
         group.add(plume);
       } else if (archetypeIdx === 1) {
-        // Wizard: Pointed hat
         const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.04, 16), clothMat);
         brim.position.y = 1.62;
         group.add(brim);
@@ -1305,13 +1489,11 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
         hat.position.y = 1.9;
         group.add(hat);
       } else if (archetypeIdx === 2) {
-        // Elf Princess: Golden crown
         const crown = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.04, 8, 16), brassMat);
         crown.rotation.x = Math.PI / 2;
         crown.position.y = 1.63;
         group.add(crown);
       } else {
-        // Forest Ranger: Hood
         const hood = new THREE.Mesh(new THREE.SphereGeometry(0.27, 12, 10, 0, Math.PI * 2, 0, Math.PI * 0.65), clothMat);
         hood.position.y = 1.46;
         group.add(hood);
@@ -1324,7 +1506,7 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
     function initScene() {
       const container = document.getElementById('canvas-container');
       scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x09142b);
+      scene.background = new THREE.Color(0x0c1a33);
 
       camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 150);
       camera.position.copy(targetCamPos);
@@ -1349,7 +1531,6 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
         controls.addEventListener('start', () => { autoOrbit = false; isCameraLerping = false; });
       }
 
-      // Warm balanced lighting (no haze!)
       scene.add(new THREE.AmbientLight(0xfff4e0, 0.55));
       scene.add(new THREE.HemisphereLight(0xdbeafe, 0x3b2618, 0.45));
 
@@ -1367,7 +1548,10 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
       rimLight.position.set(-18, 14, -14);
       scene.add(rimLight);
 
-      // Walnut wooden table underneath
+      const accentPoint = new THREE.PointLight(0xffdca8, 0.65, 36);
+      accentPoint.position.set(0, 12, 0);
+      scene.add(accentPoint);
+
       const table = new THREE.Mesh(
         new THREE.CylinderGeometry(28, 28, 1, 48),
         new THREE.MeshStandardMaterial({ map: createWalnutTexture(), roughness: 0.78, metalness: 0.05 })
@@ -1376,11 +1560,9 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
       table.receiveShadow = true;
       scene.add(table);
 
-      // Board group
       boardGroup = new THREE.Group();
       scene.add(boardGroup);
 
-      // Mahogany outer rim
       const rim = new THREE.Mesh(
         new THREE.CylinderGeometry(12.9, 13.3, 0.72, 64),
         new THREE.MeshStandardMaterial({ map: createMahoganyTexture(), roughness: 0.42, metalness: 0.12 })
@@ -1390,7 +1572,6 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
       rim.castShadow = true;
       boardGroup.add(rim);
 
-      // Brass trim bezel
       const bezel = new THREE.Mesh(
         new THREE.TorusGeometry(12.55, 0.16, 14, 72),
         new THREE.MeshStandardMaterial({ color: 0xd9a94e, metalness: 0.82, roughness: 0.25 })
@@ -1399,7 +1580,6 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
       bezel.position.y = 0.22;
       boardGroup.add(bezel);
 
-      // Brass rivets around mahogany frame
       const rivetGeo = new THREE.SphereGeometry(0.11, 10, 8);
       const rivetMat = new THREE.MeshStandardMaterial({ color: 0xf0cf82, metalness: 0.88, roughness: 0.22 });
       for (let i = 0; i < 24; i++) {
@@ -1409,7 +1589,6 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
         boardGroup.add(r);
       }
 
-      // Midnight-blue luxury scrollwork board surface
       const surface = new THREE.Mesh(
         new THREE.CylinderGeometry(12.35, 12.35, 0.48, 64),
         new THREE.MeshStandardMaterial({ map: createLuxuryBoardTexture(), roughness: 0.68, metalness: 0.08 })
@@ -1420,7 +1599,6 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
 
       buildBoardGraph();
 
-      // Render board spaces (matte jewel-toned)
       highlightMeshes = [];
       nodes.forEach(n => {
         if (n.type === 'hub') {
@@ -1439,7 +1617,7 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
             new THREE.CylinderGeometry(rad, rad + 0.05, n.type === 'hq' ? 0.2 : 0.14, 24),
             new THREE.MeshStandardMaterial({
               color: CATEGORIES[n.catIdx].color,
-              roughness: 0.76,
+              roughness: 0.78,
               metalness: 0.08
             })
           );
@@ -1461,7 +1639,6 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
           }
         }
 
-        // Glow ring for reachable highlights
         const hl = new THREE.Mesh(
           new THREE.RingGeometry(n.type === 'hub' ? 1.65 : (n.type === 'hq' ? 1.1 : 0.76), n.type === 'hub' ? 2.0 : (n.type === 'hq' ? 1.42 : 1.02), 28),
           new THREE.MeshBasicMaterial({ color: 0xfde047, side: THREE.DoubleSide, transparent: true, opacity: 0.9 })
@@ -1474,7 +1651,6 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
         highlightMeshes[n.id] = hl;
       });
 
-      // 3D Die hovering near center
       const dieMats = [1, 2, 3, 4, 5, 6].map(num => {
         const dc = document.createElement('canvas');
         dc.width = 128; dc.height = 128;
@@ -1498,7 +1674,6 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
       dieMesh.visible = false;
       boardGroup.add(dieMesh);
 
-      // Raycaster for clicking board spaces
       const raycaster = new THREE.Raycaster();
       const pointer = new THREE.Vector2();
       renderer.domElement.addEventListener('pointerdown', (e) => {
@@ -1559,7 +1734,6 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
 
       if (controls && !(autoOrbit && phase === 'setup')) controls.update();
 
-      // Pulse reachable highlights
       highlightMeshes.forEach((hl, id) => {
         if (hl && hl.visible) {
           const s = 1 + Math.sin(t * 5 + id) * 0.07;
@@ -1567,7 +1741,6 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
         }
       });
 
-      // Update sparks
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.position.x += p.userData.vx * 0.03;
@@ -1642,7 +1815,6 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
       p.nodeId = targetId;
       sfxStep();
 
-      // Offset slightly so multiple figurines share a space cleanly
       const ox = (currentPlayerIdx % 2 === 0 ? -0.32 : 0.32);
       const oz = (currentPlayerIdx < 2 ? -0.32 : 0.32);
       p.mesh.position.set(n.x + ox, 0.32, n.z + oz);
@@ -1787,8 +1959,8 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
 
     async function loadAllLanguages() {
       const loading = document.getElementById('loading-overlay');
-      const prog = document.getElementById('loading-progress');
       loading.style.display = 'flex';
+      setLoadingStatus(`Forbereder kategorier for ${selectedLocation}...`, 15);
 
       const uniqueLangs = [...new Set(players.map(p => p.lang))];
       questionBank = {};
@@ -1796,15 +1968,23 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
       askedTextsSet.clear();
       generationStatus = { aiCount: 0, fallbackCount: 0, total: 0, usedFallback: false };
 
-      for (const lc of uniqueLangs) {
+      for (let i = 0; i < uniqueLangs.length; i++) {
+        const lc = uniqueLangs[i];
         const label = (LANGUAGES.find(l => l.code === lc) || LANGUAGES[0]).label;
-        prog.textContent = `Genererer spørsmål på ${label} for ${selectedLocation}...`;
+        const pctStart = 20 + Math.round((i / Math.max(1, uniqueLangs.length)) * 60);
+        setLoadingStatus(`Tryller frem 36 unike spørsmål på ${label} (${i + 1}/${uniqueLangs.length})...`, pctStart);
         const res = await generateQuizForLanguage(lc, selectedLocation, selectedMinAge, selectedMaxAge, selectedGender, selectedDifficulty);
         questionBank[lc] = res.bank;
         generationStatus.total += res.count;
         if (res.source === 'ai') generationStatus.aiCount += res.count;
         else { generationStatus.fallbackCount += res.count; generationStatus.usedFallback = true; }
       }
+
+      setLoadingStatus('Plasserer eventyrfigurene på brettet...', 92);
+      await new Promise(r => setTimeout(r, 320));
+      setLoadingStatus('Klart til spill!', 100);
+      await new Promise(r => setTimeout(r, 260));
+
       loading.style.display = 'none';
       updateGenStatusPill();
       showToast(
@@ -1819,8 +1999,7 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
       selectedLocation = (document.getElementById('input-location').value || '').trim() || 'Lokalhistorie';
       const count = selectedMode === 'solo' ? 1 : selectedCount;
 
-      // Remove old figurines
-      players.forEach(p => { if (p.mesh) boardGroup.remove(p.mesh); });
+      players.forEach(p => { if (p.mesh && boardGroup) boardGroup.remove(p.mesh); });
       players = [];
 
       const inputs = document.querySelectorAll('#player-inputs input[data-pidx]');
@@ -1828,14 +2007,27 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
         const name = (inputs[i]?.value || suggestedNames[i] || `Spiller ${i + 1}`).trim();
         const lang = playerLangs[i] || 'no';
         const mesh = createFigurineMesh(i);
-        const ox = (i % 2 === 0 ? -0.32 : 0.32);
-        const oz = (i < 2 ? -0.32 : 0.32);
+        const ox = (i % 2 === 0 ? -0.45 : 0.45);
+        const oz = (i < 2 ? -0.45 : 0.45);
         mesh.position.set(ox, 0.32, oz);
-        boardGroup.add(mesh);
-        players.push({ name, lang, nodeId: 0, wedges: new Set(), score: 0, mesh });
+        if (boardGroup) boardGroup.add(mesh);
+        players.push({
+          id: i,
+          name,
+          lang,
+          nodeId: 0,
+          wedges: new Set(),
+          score: 0,
+          mesh
+        });
       }
 
-      document.getElementById('start-overlay').classList.add('hidden');
+      const startOverlay = document.getElementById('start-overlay');
+      if (startOverlay) {
+        startOverlay.style.display = 'none';
+        startOverlay.classList.add('hidden');
+      }
+
       autoOrbit = false;
       targetCamPos.set(0, 21, 21);
       targetLookAt.set(0, 0, 0);
@@ -1843,6 +2035,10 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
 
       await loadAllLanguages();
 
+      if (startOverlay) {
+        startOverlay.style.display = 'none';
+        startOverlay.classList.add('hidden');
+      }
       currentPlayerIdx = 0;
       phase = 'roll';
       document.getElementById('hud-layer').classList.remove('hidden');
@@ -1954,17 +2150,91 @@ Every question must have 4 distinct options and a 0-based integer index "a" for 
       document.getElementById('btn-play-again').addEventListener('click', () => {
         document.getElementById('victory-overlay').classList.add('hidden');
         document.getElementById('hud-layer').classList.add('hidden');
-        document.getElementById('start-overlay').classList.remove('hidden');
+        const startOverlay = document.getElementById('start-overlay');
+        if (startOverlay) {
+          startOverlay.style.display = 'flex';
+          startOverlay.classList.remove('hidden');
+        }
         phase = 'setup';
         autoOrbit = true;
       });
+
+      document.getElementById('btn-menu')?.addEventListener('click', () => {
+        document.getElementById('question-panel').classList.add('hidden');
+        document.getElementById('victory-overlay').classList.add('hidden');
+        document.getElementById('hud-layer').classList.add('hidden');
+        clearHighlights();
+        activeQuestion = null;
+        const startOverlay = document.getElementById('start-overlay');
+        if (startOverlay) {
+          startOverlay.style.display = 'flex';
+          startOverlay.classList.remove('hidden');
+        }
+        phase = 'setup';
+        autoOrbit = true;
+      });
+
+      // PWA Install Button & Modal (inside start menu)
+      const installModal = document.getElementById('install-modal');
+      const handleInstallClick = async () => {
+        if (deferredInstallPrompt) {
+          try {
+            deferredInstallPrompt.prompt();
+            const choice = await deferredInstallPrompt.userChoice;
+            if (choice && choice.outcome === 'accepted') {
+              showToast('✨ Quiz-3D blir installert!', 3200);
+            }
+            deferredInstallPrompt = null;
+            return;
+          } catch (_) {}
+        }
+        if (installModal) installModal.classList.remove('hidden');
+      };
+      document.getElementById('btn-install-start')?.addEventListener('click', handleInstallClick);
+      const closeModal = () => { if (installModal) installModal.classList.add('hidden'); };
+      document.getElementById('btn-close-install-modal')?.addEventListener('click', closeModal);
+      document.getElementById('btn-ok-install-modal')?.addEventListener('click', closeModal);
+      installModal?.addEventListener('click', (e) => { if (e.target === installModal) closeModal(); });
 
       updateDualSliderFill();
       renderPlayerInputs();
     }
 
+    // ==================== PWA: INSTALL PROMPT & SAFE SERVICE WORKER ====================
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      showToast('✓ Quiz-3D er installert som app!', 3500);
+    });
+
+    function registerSafeServiceWorker() {
+      try {
+        const isSecureOrigin =
+          location.protocol === 'https:' ||
+          location.hostname === 'localhost' ||
+          location.hostname === '127.0.0.1';
+        if (!isSecureOrigin || !('serviceWorker' in navigator)) return;
+        const swCode = `
+          self.addEventListener('install', () => self.skipWaiting());
+          self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+          self.addEventListener('fetch', (e) => {
+            if (e.request.method !== 'GET') return;
+            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+          });
+        `;
+        const blob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(blob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      } catch (_) {}
+    }
+
     // Boot
     window.addEventListener('DOMContentLoaded', () => {
+      registerSafeServiceWorker();
       bindUI();
       try {
         initScene();
