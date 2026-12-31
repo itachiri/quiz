@@ -980,9 +980,11 @@
     }
 
     async function generateQuizForLanguage(langCode, loc, minAge, maxAge, gender, difficulty) {
-      const apiKeyInput = (document.getElementById('input-api-key')?.value || '').trim();
-      const apiKey = apiKeyInput || '';
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const userKey = (document.getElementById('input-api-key')?.value || '').trim();
+      const model = 'gemini-3-flash-preview';
+      const apiUrl = userKey
+        ? `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(userKey)}`
+        : `/api/gemini?model=${encodeURIComponent(model)}`;
 
       const langNameMap = { no: 'Norwegian (Bokmål)', nl: 'Dutch', it: 'Italian', en: 'English' };
       const targetLang = langNameMap[langCode] || 'Norwegian (Bokmål)';
@@ -2501,4 +2503,4 @@ Return ONLY valid JSON matching the requested schema.`;
   })();
   </script>
 </body>
-</html
+</html>
