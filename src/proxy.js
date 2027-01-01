@@ -1,16 +1,27 @@
 const UPSTREAM_TIMEOUT_MS = 19000;
 const FALLBACK_MODEL = "gemini-3.5-flash-lite";
+const ALLOWED_THINKING_LEVELS = new Set(["minimal", "low", "medium", "high"]);
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const configuredModel = (env.GEMINI_MODEL || "gemini-helium").trim();
+    const rawThinkingLevel = (
+      env.GEMINI_THINKING_LEVEL ||
+      env.GEMMINI_THINKING_LEVEL ||
+      ""
+    )
+      .trim()
+      .toLowerCase();
+    const configuredThinkingLevel = ALLOWED_THINKING_LEVELS.has(rawThinkingLevel)
+      ? rawThinkingLevel
+      : null;
 
     const corsHeaders = {
       "Access-Control-Allow-Origin": url.origin,
       "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
-      "Access-Control-Expose-Headers": "X-Gemini-Model",
+      "Access-Control-Expose-Headers": "X-Gemini-Model, X-Gemini-Thinking-Level",
     };
 
     const jsonResponse = (payload, status = 200, extraHeaders = {}) =>
@@ -37,11 +48,12 @@ export default {
       });
     }
 
-    // 2. Expose active model name to the frontend badge (safe, no secrets)
+    // 2. Expose active model and thinking level to the frontend (safe, no secrets)
     if (url.pathname === "/api/config" && request.method === "GET") {
       return jsonResponse({
         model: configuredModel,
         fallbackModel: FALLBACK_MODEL,
+        thinkingLevel: configuredThinkingLevel,
       });
     }
 
@@ -68,7 +80,24 @@ export default {
       const timeoutId = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
 
       try {
-        const body = await request.text();
+        const rawBody = await request.text();
+        let bodyToSend = rawBody;
+
+        // Inject thinkingConfig.thinkingLevel when configured in env
+        if (configuredThinkingLevel && rawBody) {
+          try {
+            const parsed = JSON.parse(rawBody);
+            parsed.generationConfig = parsed.generationConfig || {};
+            parsed.generationConfig.thinkingConfig = {
+              ...(parsed.generationConfig.thinkingConfig || {}),
+              thinkingLevel: configuredThinkingLevel,
+            };
+            bodyToSend = JSON.stringify(parsed);
+          } catch (_) {
+            // If body isn't valid JSON, forward it unchanged
+          }
+        }
+
         const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
           model
         )}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`;
@@ -76,14 +105,17 @@ export default {
         const upstream = await fetch(geminiUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body,
+          body: bodyToSend,
           signal: controller.signal,
         });
 
         const responseText = await upstream.text();
-        return jsonResponse(responseText, upstream.status, {
-          "X-Gemini-Model": model,
-        });
+        const extraHeaders = { "X-Gemini-Model": model };
+        if (configuredThinkingLevel) {
+          extraHeaders["X-Gemini-Thinking-Level"] = configuredThinkingLevel;
+        }
+
+        return jsonResponse(responseText, upstream.status, extraHeaders);
       } catch (err) {
         if (err.name === "AbortError") {
           return jsonResponse(
