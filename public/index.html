@@ -341,6 +341,26 @@
     <span id="webgl-error-msg">WebGL eller Three.js kunne ikke lastes.</span>
   </div>
 
+  <!-- PERSISTENT DISMISSIBLE AI ERROR BOX (Stays visible until user clicks X / Lukk) -->
+  <div id="ai-error-box" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-lg w-[94%] bg-red-950/95 backdrop-blur-md border border-red-400/80 text-red-50 rounded-2xl p-4 shadow-2xl pointer-events-auto">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <div class="flex items-center gap-2">
+        <span class="text-lg">⚠️</span>
+        <strong class="font-serif-royal text-sm sm:text-base font-extrabold text-amber-200 tracking-wide">AI-feil ved generering</strong>
+      </div>
+      <button id="btn-close-ai-error" type="button" aria-label="Lukk feilmelding" class="btn-velvet px-2.5 py-1 rounded-lg text-xs font-extrabold text-amber-200 border-red-400/50 hover:border-red-300">
+        ✕
+      </button>
+    </div>
+    <p class="text-[11px] text-red-100/85 mb-2">Spillet falt tilbake til reservebanken for berørte språk. Denne meldingen blir stående til du lukker den:</p>
+    <pre id="ai-error-details" class="max-h-48 overflow-y-auto whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed bg-slate-950/80 border border-red-500/40 rounded-xl p-3 text-red-200 select-text"></pre>
+    <div class="mt-3 flex justify-end">
+      <button id="btn-ok-ai-error" type="button" class="btn-brass px-4 py-1.5 rounded-xl text-xs font-extrabold">
+        Lukk
+      </button>
+    </div>
+  </div>
+
   <!-- START OVERLAY (Transparent Glassmorphic Menu Floating Directly Over Candlelit 3D Board) -->
   <div id="start-overlay" style="display: flex; pointer-events: auto;" class="fixed inset-0 z-20 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="pub-panel-transparent w-full max-w-xl rounded-2xl p-4 sm:p-5 my-auto relative pointer-events-auto">
@@ -352,11 +372,10 @@
           Italo's Trivia game
         </h1>
         <div class="inline-flex items-center gap-1.5 mt-1 px-2.5 py-0.5 rounded-full bg-slate-950/55 border border-amber-400/25 text-amber-200/80 text-[10px] font-semibold tracking-wide">
-          <span>Versjon: 31.12.2026 23:49</span>
+          <span>Versjon: 01.01.2027 14:08</span>
         </div>
         <p class="text-[11px] sm:text-xs text-amber-100/80 mt-1">Skreddersydde spørsmål med AI • 4 språk • 3D eventyrfigurer</p>
       </div>
-        <p class="text-[11px] sm:text-xs text-amber-100/80 mt-1">Skreddersydde spørsmål med AI • 4 språk • 3D eventyrfigurer</p>
       <div class="start-grid-landscape grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
         <!-- Lokasjon -->
         <div class="bg-slate-950/35 border border-amber-400/20 rounded-xl p-2.5">
@@ -647,20 +666,6 @@
         <div class="bg-slate-950/45 border border-amber-400/25 rounded-xl p-2.5">
           <div class="font-extrabold text-amber-300 mb-0.5">Desktop Chrome / Edge</div>
           <p class="text-amber-100/85">Klikk på <strong>installeringsikonet</strong> i adressefeltet eller velg <strong>Meny → Lagre og del → Installer Italo's Trivia game</strong>.</p>
-        </div>
-      </div>
-      <div class="space-y-2.5 text-xs leading-relaxed">
-        <div class="bg-slate-950/45 border border-amber-400/25 rounded-xl p-2.5">
-          <div class="font-extrabold text-amber-300 mb-0.5">iOS Safari (iPhone / iPad)</div>
-          <p class="text-amber-100/85">Trykk på <strong>Del-knappen</strong> (firkant med pil opp), rull ned og velg <strong>«Legg til på Hjem-skjerm»</strong>.</p>
-        </div>
-        <div class="bg-slate-950/45 border border-amber-400/25 rounded-xl p-2.5">
-          <div class="font-extrabold text-amber-300 mb-0.5">Android Chrome</div>
-          <p class="text-amber-100/85">Trykk på menyen <strong>⋮</strong> øverst til høyre og velg <strong>«Installer app»</strong> eller <strong>«Legg til på startskjermen»</strong>.</p>
-        </div>
-        <div class="bg-slate-950/45 border border-amber-400/25 rounded-xl p-2.5">
-          <div class="font-extrabold text-amber-300 mb-0.5">Desktop Chrome / Edge</div>
-          <p class="text-amber-100/85">Klikk på <strong>installeringsikonet</strong> i adressefeltet eller velg <strong>Meny → Lagre og del → Installer Quiz-3D</strong>.</p>
         </div>
       </div>
       <p class="mt-3 text-[11px] text-amber-200/70 italic">
@@ -997,7 +1002,7 @@
 
     async function generateQuizForLanguage(langCode, loc, minAge, maxAge, gender, difficulty) {
       const userKey = (document.getElementById('input-api-key')?.value || '').trim();
-      const model = 'gemini-2.5-flash';
+      const model = 'gemini-3.5-flash-lite';
       const apiUrl = userKey
         ? `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(userKey)}`
         : `/api/gemini?model=${encodeURIComponent(model)}`;
@@ -1063,30 +1068,30 @@ Return ONLY valid JSON matching the requested schema.`;
             body: JSON.stringify(payload)
           });
           if (!resp.ok) {
-            let errSnippet = '';
+            let errBody = '';
             try {
-              const rawErr = await resp.text();
-              errSnippet = rawErr.replace(/\s+/g, ' ').trim().slice(0, 140);
+              errBody = (await resp.text()).trim();
             } catch (_) {}
-            throw new Error(`HTTP ${resp.status}${errSnippet ? ': ' + errSnippet : ''}`);
+            throw new Error(`HTTP ${resp.status} (${model}, ${uiLangLabel})${errBody ? '\n' + errBody.slice(0, 600) : ''}`);
           }
           const data = await resp.json();
           const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (!text) throw new Error('Tomt svar fra Gemini API');
+          if (!text) throw new Error(`Tomt svar fra Gemini API (${model}, ${uiLangLabel})`);
           const parsed = JSON.parse(text);
           let count = 0;
           CATEGORIES.forEach(c => {
             if (Array.isArray(parsed[c.key])) count += parsed[c.key].length;
           });
-          if (count < 12) throw new Error('For få spørsmål i svaret');
+          if (count < 12) throw new Error(`For få spørsmål i svaret (${count}, ${model}, ${uiLangLabel})`);
           return { bank: parsed, source: 'ai', count };
         } catch (err) {
           console.error('Gemini feil:', err);
           if (attempt === 1) {
-            setLoadingStatus(`Feil: ${err.message} – bruker reservebank for ${uiLangLabel}...`);
-            await new Promise(r => setTimeout(r, 1500));
+            const detailedErr = `[${uiLangLabel} | ${model}]\n${err?.message || String(err)}`;
+            setLoadingStatus(`Feil ved AI-kall for ${uiLangLabel} – bruker reservebank...`);
+            await new Promise(r => setTimeout(r, 800));
             const fb = buildFallbackBankForLang(langCode, loc);
-            return { bank: fb, source: 'fallback', count: 36, error: err.message };
+            return { bank: fb, source: 'fallback', count: 36, error: detailedErr };
           }
           await new Promise(r => setTimeout(r, 700));
         }
@@ -2250,7 +2255,7 @@ Return ONLY valid JSON matching the requested schema.`;
       usedQuestions = {};
       askedTextsSet.clear();
       generationStatus = { aiCount: 0, fallbackCount: 0, total: 0, usedFallback: false };
-      let lastErrorMsg = '';
+      const errorMessages = [];
 
       for (let i = 0; i < uniqueLangs.length; i++) {
         const lc = uniqueLangs[i];
@@ -2267,13 +2272,14 @@ Return ONLY valid JSON matching the requested schema.`;
           } else {
             generationStatus.fallbackCount += res.count;
             generationStatus.usedFallback = true;
-            if (res.error) lastErrorMsg = res.error;
+            if (res.error) errorMessages.push(res.error);
           }
         } catch (err) {
           console.error('Feil i loadAllLanguages:', err);
-          lastErrorMsg = err?.message || String(err);
-          setLoadingStatus(`Feil: ${lastErrorMsg}`, pctStart);
-          await new Promise(r => setTimeout(r, 2000));
+          const msg = `[${label}]\n${err?.message || String(err)}`;
+          errorMessages.push(msg);
+          setLoadingStatus(`Feil for ${label}`, pctStart);
+          await new Promise(r => setTimeout(r, 600));
           questionBank[lc] = buildFallbackBankForLang(lc, selectedLocation);
           generationStatus.fallbackCount += 36;
           generationStatus.total += 36;
@@ -2288,9 +2294,17 @@ Return ONLY valid JSON matching the requested schema.`;
 
       if (loading) loading.style.display = 'none';
       updateGenStatusPill();
+
+      const aiErrBox = document.getElementById('ai-error-box');
+      const aiErrDetails = document.getElementById('ai-error-details');
+      if (errorMessages.length > 0 && aiErrBox && aiErrDetails) {
+        aiErrDetails.textContent = errorMessages.join('\n\n────────────────────────\n\n');
+        aiErrBox.classList.remove('hidden');
+      }
+
       showToast(
         generationStatus.usedFallback
-          ? `Reservebank brukt (${generationStatus.fallbackCount} spørsmål)${lastErrorMsg ? ' • ' + lastErrorMsg : ' • AI ikke tilgjengelig'}`
+          ? `Reservebank brukt (${generationStatus.fallbackCount} spørsmål) • Se AI-feilmeldingen øverst`
           : `✨ ${generationStatus.aiCount} unike AI-spørsmål generert!`,
         5000
       );
@@ -2496,6 +2510,12 @@ Return ONLY valid JSON matching the requested schema.`;
       document.getElementById('btn-close-install-modal')?.addEventListener('click', closeModal);
       document.getElementById('btn-ok-install-modal')?.addEventListener('click', closeModal);
       installModal?.addEventListener('click', (e) => { if (e.target === installModal) closeModal(); });
+
+      // Dismissible AI Error Box (only closes when user clicks X or Lukk)
+      const aiErrBox = document.getElementById('ai-error-box');
+      const closeAiErr = () => { if (aiErrBox) aiErrBox.classList.add('hidden'); };
+      document.getElementById('btn-close-ai-error')?.addEventListener('click', closeAiErr);
+      document.getElementById('btn-ok-ai-error')?.addEventListener('click', closeAiErr);
 
       updateDualSliderFill();
       renderPlayerInputs();
