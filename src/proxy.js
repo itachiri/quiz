@@ -34,7 +34,7 @@ export default {
 
       try {
         const body = await request.text();
-        const model = url.searchParams.get("model") || "gemini-2.5-flash";
+        const model = url.searchParams.get("model") || "gemini-3.0-flash";
 
         const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${env.GEMINI_API_KEY}`;
 
