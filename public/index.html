@@ -300,7 +300,7 @@
           Italo's Trivia game
         </h1>
         <div class="inline-flex items-center gap-1.5 mt-1 px-2.5 py-0.5 rounded-full bg-slate-950/55 border border-amber-400/25 text-amber-200/80 text-[10px] font-semibold tracking-wide">
-          <span id="version-model-badge">Versjon: 01.01.2027 22:40 • Modell: gemini-helium (fallback: gemini-3.5-flash-lite)</span>
+          <span id="version-model-badge">Versjon: 01.01.2027 23:01 • Modell: GEMINI_MODEL (fallback: gemini-3.5-flash-lite)</span>
         </div>
         <p class="text-[11px] sm:text-xs text-amber-100/80 mt-1">Skreddersydde spørsmål med AI • 4 språk • 3D eventyrfigurer</p>
       </div>
@@ -994,12 +994,31 @@
       }
     }
 
+    const FALLBACK_MODEL = 'gemini-3.5-flash-lite';
+    let ACTIVE_MODEL = null; // Loaded dynamically from /api/config (env.GEMINI_MODEL)
+
     function updateModelBadge(activeModel, isFallback) {
       const el = document.getElementById('version-model-badge');
       if (!el) return;
+      const modelLabel = activeModel || ACTIVE_MODEL || 'GEMINI_MODEL';
       el.textContent = isFallback
-        ? `Versjon: 01.01.2027 22:40 • Aktiv modell: ${activeModel} (fallback fra gemini-helium)`
-        : `Versjon: 01.01.2027 22:40 • Modell: ${activeModel} (fallback: gemini-3.5-flash-lite)`;
+        ? `Versjon: 01.01.2027 23:01 • Aktiv modell: ${modelLabel} (fallback)`
+        : `Versjon: 01.01.2027 23:01 • Modell: ${modelLabel} (fallback: ${FALLBACK_MODEL})`;
+    }
+
+    async function loadActiveModelConfig() {
+      try {
+        const res = await fetch('/api/config', { method: 'GET' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.model) {
+            ACTIVE_MODEL = data.model;
+            updateModelBadge(ACTIVE_MODEL, false);
+          }
+        }
+      } catch (_) {
+        // Running locally without proxy; leave default GEMINI_MODEL badge text
+      }
     }
 
     function appendAiErrorLog(text) {
@@ -1025,9 +1044,72 @@
       }
     }
 
-    async function generateQuizForLanguage(langCode, loc, minAge, maxAge, gender, difficulty) {
+    async function callGeminiWithFallback(payload, contextLabel, timeoutMs = 15000) {
       const userKey = (document.getElementById('input-api-key')?.value || '').trim();
-      const models = ['gemini-helium', 'gemini-3.5-flash-lite'];
+      const attempts = userKey
+        ? [
+            {
+              url: `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(ACTIVE_MODEL || 'gemini-helium')}:generateContent?key=${encodeURIComponent(userKey)}`,
+              modelLabel: ACTIVE_MODEL || 'gemini-helium',
+              isFallback: false
+            },
+            {
+              url: `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(FALLBACK_MODEL)}:generateContent?key=${encodeURIComponent(userKey)}`,
+              modelLabel: FALLBACK_MODEL,
+              isFallback: true
+            }
+          ]
+        : [
+            {
+              // Primary proxy call omits ?model= so src/proxy.js uses env.GEMINI_MODEL
+              url: '/api/gemini',
+              modelLabel: ACTIVE_MODEL || 'GEMINI_MODEL',
+              isFallback: false
+            },
+            {
+              // Automatic fallback to gemini-3.5-flash-lite if primary fails or times out
+              url: `/api/gemini?model=${encodeURIComponent(FALLBACK_MODEL)}`,
+              modelLabel: FALLBACK_MODEL,
+              isFallback: true
+            }
+          ];
+
+      const attemptErrors = [];
+      for (let i = 0; i < attempts.length; i++) {
+        const attempt = attempts[i];
+        try {
+          if (i > 0 && contextLabel) {
+            setLoadingStatus(`Prøver fallback (${FALLBACK_MODEL}) for ${contextLabel}...`);
+          }
+          const resp = await fetchGeminiWithTimeout(attempt.url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          }, timeoutMs);
+
+          const usedModel = resp.headers.get('X-Gemini-Model') || attempt.modelLabel;
+          if (!resp.ok) {
+            let errBody = '';
+            try { errBody = (await resp.text()).trim(); } catch (_) {}
+            throw new Error(`HTTP ${resp.status} (${usedModel})${errBody ? '\n' + errBody.slice(0, 600) : ''}`);
+          }
+          const data = await resp.json();
+          updateModelBadge(usedModel, attempt.isFallback);
+          return { data, usedModel, isFallback: attempt.isFallback, attemptErrors };
+        } catch (err) {
+          const msg = err?.message || String(err);
+          attemptErrors.push(`[${contextLabel || 'AI'} | ${attempt.modelLabel}]\n${msg}`);
+          if (i === 0) {
+            appendAiErrorLog(`[${contextLabel || 'AI'}] Primærmodell (${attempt.modelLabel}) feilet (${msg}) – prøver fallback: ${FALLBACK_MODEL}...`);
+          }
+        }
+      }
+      const combined = new Error(attemptErrors.join('\n\n'));
+      combined.attemptErrors = attemptErrors;
+      throw combined;
+    }
+
+    async function generateQuizForLanguage(langCode, loc, minAge, maxAge, gender, difficulty) {
       const langNameMap = { no: 'Norwegian (Bokmål)', nl: 'Dutch', it: 'Italian', en: 'English' };
       const targetLang = langNameMap[langCode] || 'Norwegian (Bokmål)';
       const uiLangLabel = (LANGUAGES.find(l => l.code === langCode) || LANGUAGES[0]).label;
@@ -1078,60 +1160,30 @@ Return ONLY valid JSON matching the requested schema.`;
         }
       };
 
-      const attemptErrors = [];
-      for (let i = 0; i < models.length; i++) {
-        const model = models[i];
-        const apiUrl = userKey
-          ? `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(userKey)}`
-          : `/api/gemini?model=${encodeURIComponent(model)}`;
-
-        try {
-          if (i > 0) setLoadingStatus(`Prøver fallback (${model}) for ${uiLangLabel}...`);
-          const resp = await fetchGeminiWithTimeout(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          }, 15000);
-          if (!resp.ok) {
-            let errBody = '';
-            try { errBody = (await resp.text()).trim(); } catch (_) {}
-            throw new Error(`HTTP ${resp.status} (${model}, ${uiLangLabel})${errBody ? '\n' + errBody.slice(0, 600) : ''}`);
-          }
-          const data = await resp.json();
-          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (!text) throw new Error(`Tomt svar fra Gemini API (${model}, ${uiLangLabel})`);
-          const parsed = JSON.parse(text);
-          let count = 0;
-          CATEGORIES.forEach(c => { if (Array.isArray(parsed[c.key])) count += parsed[c.key].length; });
-          if (count < 12) throw new Error(`For få spørsmål i svaret (${count}, ${model}, ${uiLangLabel})`);
-
-          if (i > 0) {
-            updateModelBadge(model, true);
-            appendAiErrorLog(`[${uiLangLabel}] ${attemptErrors[0]} – fallback til ${model} lyktes!`);
-          } else {
-            updateModelBadge(model, false);
-          }
-          return { bank: parsed, source: 'ai', count, model };
-        } catch (err) {
-          const msg = err?.message || String(err);
-          attemptErrors.push(`[${uiLangLabel} | ${model}]\n${msg}`);
-          if (i === 0) {
-            appendAiErrorLog(`gemini-helium feilet (${msg}) – prøver fallback: gemini-3.5-flash-lite...`);
-          }
+      try {
+        const result = await callGeminiWithFallback(payload, uiLangLabel, 15000);
+        const text = result.data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!text) throw new Error(`Tomt svar fra Gemini API (${result.usedModel}, ${uiLangLabel})`);
+        const parsed = JSON.parse(text);
+        let count = 0;
+        CATEGORIES.forEach(c => { if (Array.isArray(parsed[c.key])) count += parsed[c.key].length; });
+        if (count < 12) throw new Error(`For få spørsmål i svaret (${count}, ${result.usedModel}, ${uiLangLabel})`);
+        if (result.isFallback && result.attemptErrors.length > 0) {
+          appendAiErrorLog(`[${uiLangLabel}] Fallback til ${result.usedModel} lyktes!`);
         }
+        return { bank: parsed, source: 'ai', count, model: result.usedModel };
+      } catch (err) {
+        return {
+          bank: buildFallbackBankForLang(langCode, loc),
+          source: 'fallback',
+          count: 36,
+          error: err?.message || String(err)
+        };
       }
-      return {
-        bank: buildFallbackBankForLang(langCode, loc),
-        source: 'fallback',
-        count: 36,
-        error: attemptErrors.join('\n\n')
-      };
     }
 
     // Asynchronously generates a single fresh replacement question when a card is used
     async function generateReplacementQuestion(langCode, catKey) {
-      const userKey = (document.getElementById('input-api-key')?.value || '').trim();
-      const models = ['gemini-helium', 'gemini-3.5-flash-lite'];
       const langNameMap = { no: 'Norwegian (Bokmål)', nl: 'Dutch', it: 'Italian', en: 'English' };
       const targetLang = langNameMap[langCode] || 'Norwegian (Bokmål)';
       const avoidList = Array.from(askedTextsSet).slice(-12).join(' | ');
@@ -1140,7 +1192,7 @@ Return ONLY valid JSON matching the requested schema.`;
 Do NOT repeat or closely paraphrase any of these already-used questions: ${avoidList}.
 Return ONLY JSON: { "q": string, "options": [4 short strings], "a": 0|1|2|3 }`;
 
-      const body = JSON.stringify({
+      const payload = {
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: {
           responseMimeType: 'application/json',
@@ -1154,40 +1206,24 @@ Return ONLY JSON: { "q": string, "options": [4 short strings], "a": 0|1|2|3 }`;
             required: ['q', 'options', 'a']
           }
         }
-      });
+      };
 
-      for (let i = 0; i < models.length; i++) {
-        const model = models[i];
-        const apiUrl = userKey
-          ? `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(userKey)}`
-          : `/api/gemini?model=${encodeURIComponent(model)}`;
-        try {
-          const resp = await fetchGeminiWithTimeout(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body
-          }, 15000);
-          if (!resp.ok) throw new Error(`HTTP ${resp.status} (${model})`);
-          const data = await resp.json();
-          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          const parsed = JSON.parse(text);
-          if (parsed && parsed.q && Array.isArray(parsed.options) && parsed.options.length === 4) {
-            const norm = parsed.q.trim().toLowerCase();
-            if (!askedTextsSet.has(norm)) {
-              if (!questionBank[langCode]) questionBank[langCode] = {};
-              if (!Array.isArray(questionBank[langCode][catKey])) questionBank[langCode][catKey] = [];
-              questionBank[langCode][catKey].push(parsed);
-              if (i > 0) updateModelBadge(model, true);
-              return;
-            }
-          }
-        } catch (err) {
-          if (i === 0) {
-            appendAiErrorLog(`[Erstatningskort ${catKey}] gemini-helium feilet (${err?.message || String(err)}) – prøver fallback: gemini-3.5-flash-lite...`);
+      try {
+        const result = await callGeminiWithFallback(payload, `Erstatningskort ${catKey}`, 15000);
+        const text = result.data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        const parsed = JSON.parse(text);
+        if (parsed && parsed.q && Array.isArray(parsed.options) && parsed.options.length === 4) {
+          const norm = parsed.q.trim().toLowerCase();
+          if (!askedTextsSet.has(norm)) {
+            if (!questionBank[langCode]) questionBank[langCode] = {};
+            if (!Array.isArray(questionBank[langCode][catKey])) questionBank[langCode][catKey] = [];
+            questionBank[langCode][catKey].push(parsed);
+            return;
           }
         }
+      } catch (_) {
+        // Fallback replacement if both AI models are unavailable
       }
-      // Fallback replacement if both AI models are unavailable
       const fb = (buildFallbackBankForLang(langCode, selectedLocation)[catKey] || [])
         .find(item => !askedTextsSet.has((item.q || '').trim().toLowerCase()));
       if (fb) {
@@ -2637,6 +2673,7 @@ Return ONLY JSON: { "q": string, "options": [4 short strings], "a": 0|1|2|3 }`;
     // Boot
     window.addEventListener('DOMContentLoaded', () => {
       registerSafeServiceWorker();
+      loadActiveModelConfig();
       bindUI();
       try {
         initScene();
