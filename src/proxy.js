@@ -1,20 +1,19 @@
-const ALLOWED_MODELS = new Set([
-  "gemini-helium",
-  "gemini-3.5-flash-lite",
-]);
-
 const UPSTREAM_TIMEOUT_MS = 14000;
+const FALLBACK_MODEL = "gemini-3.5-flash-lite";
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const configuredModel = (env.GEMINI_MODEL || "gemini-helium").trim();
+
     const corsHeaders = {
       "Access-Control-Allow-Origin": url.origin,
-      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
+      "Access-Control-Expose-Headers": "X-Gemini-Model",
     };
 
-    const jsonResponse = (payload, status = 200) =>
+    const jsonResponse = (payload, status = 200, extraHeaders = {}) =>
       new Response(
         typeof payload === "string" ? payload : JSON.stringify(payload),
         {
@@ -22,19 +21,31 @@ export default {
           headers: {
             "Content-Type": "application/json",
             ...corsHeaders,
+            ...extraHeaders,
           },
         }
       );
 
     // 1. Handle CORS preflight
-    if (request.method === "OPTIONS" && url.pathname === "/api/gemini") {
+    if (
+      request.method === "OPTIONS" &&
+      (url.pathname === "/api/gemini" || url.pathname === "/api/config")
+    ) {
       return new Response(null, {
         status: 204,
         headers: corsHeaders,
       });
     }
 
-    // 2. Proxy endpoint: POST /api/gemini
+    // 2. Expose active model name to the frontend badge (safe, no secrets)
+    if (url.pathname === "/api/config" && request.method === "GET") {
+      return jsonResponse({
+        model: configuredModel,
+        fallbackModel: FALLBACK_MODEL,
+      });
+    }
+
+    // 3. Proxy endpoint: POST /api/gemini
     if (url.pathname === "/api/gemini" && request.method === "POST") {
       const origin = request.headers.get("Origin") || "";
       const allowedHost = url.hostname;
@@ -49,10 +60,9 @@ export default {
         );
       }
 
-      const requestedModel = (url.searchParams.get("model") || "gemini-helium").trim();
-      const model = ALLOWED_MODELS.has(requestedModel)
-        ? requestedModel
-        : "gemini-3.5-flash-lite";
+      // Allow explicit fallback override via ?model=..., otherwise use env.GEMINI_MODEL
+      const requestedModel = (url.searchParams.get("model") || "").trim();
+      const model = requestedModel || configuredModel;
 
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
@@ -71,7 +81,9 @@ export default {
         });
 
         const responseText = await upstream.text();
-        return jsonResponse(responseText, upstream.status);
+        return jsonResponse(responseText, upstream.status, {
+          "X-Gemini-Model": model,
+        });
       } catch (err) {
         if (err.name === "AbortError") {
           return jsonResponse(
@@ -79,7 +91,8 @@ export default {
               error: `Upstream timeout after ${UPSTREAM_TIMEOUT_MS / 1000}s`,
               model,
             },
-            504
+            504,
+            { "X-Gemini-Model": model }
           );
         }
 
@@ -89,14 +102,15 @@ export default {
             model,
             details: err.message,
           },
-          502
+          502,
+          { "X-Gemini-Model": model }
         );
       } finally {
         clearTimeout(timeoutId);
       }
     }
 
-    // 3. Serve static files from public/
+    // 4. Serve static files from public/
     if (env.ASSETS) {
       return env.ASSETS.fetch(request);
     }
