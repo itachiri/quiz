@@ -372,7 +372,7 @@
           Italo's Trivia game
         </h1>
         <div class="inline-flex items-center gap-1.5 mt-1 px-2.5 py-0.5 rounded-full bg-slate-950/55 border border-amber-400/25 text-amber-200/80 text-[10px] font-semibold tracking-wide">
-          <span>Versjon: 01.01.2027 16:03</span>
+          <span>Versjon: 01.01.2027 16:15</span>
         </div>
         <p class="text-[11px] sm:text-xs text-amber-100/80 mt-1">Skreddersydde spørsmål med AI • 4 språk • 3D eventyrfigurer</p>
       </div>
@@ -770,6 +770,107 @@
     const sfxCorrect = () => { [523, 659, 784].forEach((f, i) => setTimeout(() => playTone(f, 0.22, 'triangle', 0.09), i * 90)); };
     const sfxWrong = () => { [240, 190].forEach((f, i) => setTimeout(() => playTone(f, 0.25, 'sawtooth', 0.06), i * 120)); };
     const sfxWedge = () => { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.3, 'triangle', 0.1), i * 100)); };
+
+    // ==================== PROCEDURAL FAIRY MUSIC (WEB AUDIO API) ====================
+    let fairyMusicTimer = null;
+    let fairyMasterGain = null;
+    let fairyMusicActive = false;
+
+    function startFairyMusic() {
+      if (!soundEnabled || fairyMusicActive) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        fairyMasterGain = audioCtx.createGain();
+        fairyMasterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        fairyMasterGain.gain.linearRampToValueAtTime(0.11, audioCtx.currentTime + 0.8);
+        fairyMasterGain.connect(audioCtx.destination);
+
+        // Delicate high-register pentatonic harp/celesta sequence (C6–G7)
+        const melody = [
+          1046.50, 1174.66, 1318.51, 1567.98, 1318.51, 1174.66,
+          1046.50, 1567.98, 1760.00, 1567.98, 1318.51, 1174.66,
+          880.00, 1046.50, 1318.51, 1567.98, 1760.00, 2093.00,
+          1567.98, 1318.51
+        ];
+        const sparkleBass = [523.25, 440.00, 392.00, 440.00];
+        let step = 0;
+        fairyMusicActive = true;
+
+        const playNote = (freq, dur, vol, oscType = 'sine') => {
+          if (!fairyMusicActive || !audioCtx || !fairyMasterGain || !soundEnabled) return;
+          try {
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const overtone = audioCtx.createOscillator();
+            const env = audioCtx.createGain();
+
+            osc.type = oscType;
+            osc.frequency.setValueAtTime(freq, now);
+            overtone.type = 'triangle';
+            overtone.frequency.setValueAtTime(freq * 2, now);
+
+            const overtoneGain = audioCtx.createGain();
+            overtoneGain.gain.setValueAtTime(0.18, now);
+
+            env.gain.setValueAtTime(0.0001, now);
+            env.gain.linearRampToValueAtTime(vol, now + 0.035);
+            env.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+
+            osc.connect(env);
+            overtone.connect(overtoneGain);
+            overtoneGain.connect(env);
+            env.connect(fairyMasterGain);
+
+            osc.start(now);
+            overtone.start(now);
+            osc.stop(now + dur + 0.05);
+            overtone.stop(now + dur + 0.05);
+          } catch (_) {}
+        };
+
+        const tick = () => {
+          if (!fairyMusicActive || !soundEnabled) return;
+          const freq = melody[step % melody.length];
+          playNote(freq, 1.35, 0.38, 'sine');
+          // Subtle echo shimmer
+          setTimeout(() => {
+            if (fairyMusicActive && soundEnabled) playNote(freq, 0.9, 0.12, 'sine');
+          }, 190);
+          // Soft harp bass note every 4 beats
+          if (step % 4 === 0) {
+            const bass = sparkleBass[Math.floor(step / 4) % sparkleBass.length];
+            playNote(bass, 2.2, 0.22, 'triangle');
+          }
+          step++;
+        };
+
+        tick();
+        fairyMusicTimer = setInterval(tick, 420);
+      } catch (_) {}
+    }
+
+    function stopFairyMusic() {
+      fairyMusicActive = false;
+      if (fairyMusicTimer) {
+        clearInterval(fairyMusicTimer);
+        fairyMusicTimer = null;
+      }
+      try {
+        if (fairyMasterGain && audioCtx) {
+          const now = audioCtx.currentTime;
+          fairyMasterGain.gain.cancelScheduledValues(now);
+          fairyMasterGain.gain.setValueAtTime(Math.max(0.001, fairyMasterGain.gain.value), now);
+          fairyMasterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
+          const oldGain = fairyMasterGain;
+          fairyMasterGain = null;
+          setTimeout(() => {
+            try { oldGain.disconnect(); } catch (_) {}
+          }, 750);
+        }
+      } catch (_) {}
+    }
 
     // ==================== FALLBACK QUESTION BANK (4 LANGUAGES, {LOC} MIXED) ====================
     function buildFallbackBankForLang(lang, loc) {
@@ -2608,7 +2709,20 @@ Return ONLY valid JSON matching the requested schema.`;
         ticks++;
         if (ticks >= 12) {
           clearInterval(iv);
-          if (dieMesh) dieMesh.position.set(safePos.x, 1.25, safePos.z);
+          // Exact axis-aligned Euler angles so the rolled face (1–6) sits straight up (+Y) flush on the deck
+          const faceRotations = {
+            1: [0, 0, Math.PI / 2],
+            2: [0, 0, -Math.PI / 2],
+            3: [0, 0, 0],
+            4: [Math.PI, 0, 0],
+            5: [-Math.PI / 2, 0, 0],
+            6: [Math.PI / 2, 0, 0]
+          };
+          const targetRot = faceRotations[roll] || [0, 0, 0];
+          if (dieMesh) {
+            dieMesh.rotation.set(targetRot[0], targetRot[1], targetRot[2]);
+            dieMesh.position.set(safePos.x, 0.79, safePos.z);
+          }
           const badge = document.getElementById('dice-badge');
           if (badge) {
             badge.textContent = `🎲 ${roll}`;
@@ -2784,6 +2898,7 @@ Return ONLY valid JSON matching the requested schema.`;
     async function loadAllLanguages() {
       const loading = document.getElementById('loading-overlay');
       if (loading) loading.style.display = 'flex';
+      startFairyMusic();
       setLoadingStatus(`Forbereder kategorier for ${selectedLocation}...`, 15);
 
       const uniqueLangs = [...new Set(players.map(p => p.lang))];
@@ -2829,6 +2944,7 @@ Return ONLY valid JSON matching the requested schema.`;
       setLoadingStatus('Klart til spill!', 100);
       await new Promise(r => setTimeout(r, 260));
 
+      stopFairyMusic();
       if (loading) loading.style.display = 'none';
       updateGenStatusPill();
 
@@ -2992,6 +3108,11 @@ Return ONLY valid JSON matching the requested schema.`;
         soundEnabled = !soundEnabled;
         document.getElementById('sound-icon-on').classList.toggle('hidden', !soundEnabled);
         document.getElementById('sound-icon-off').classList.toggle('hidden', soundEnabled);
+        if (!soundEnabled) {
+          stopFairyMusic();
+        } else if (document.getElementById('loading-overlay')?.style.display === 'flex') {
+          startFairyMusic();
+        }
       });
 
       document.getElementById('btn-play-again').addEventListener('click', () => {
@@ -3099,4 +3220,4 @@ Return ONLY valid JSON matching the requested schema.`;
   })();
   </script>
 </body>
-</html
+</html>
