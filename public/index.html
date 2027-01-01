@@ -273,7 +273,7 @@
     <span id="webgl-error-msg">WebGL eller Three.js kunne ikke lastes.</span>
   </div>
 
-  <!-- PERSISTENT DISMISSIBLE AI ERROR BOX -->
+  <!-- PERSISTENT DISMISSIBLE AI ERROR BOX (only shown if BOTH primary and fallback fail) -->
   <div id="ai-error-box" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-lg w-[94%] bg-red-950/95 backdrop-blur-md border border-red-400/80 text-red-50 rounded-2xl p-4 shadow-2xl pointer-events-auto">
     <div class="flex items-start justify-between gap-3 mb-2">
       <div class="flex items-center gap-2">
@@ -282,7 +282,7 @@
       </div>
       <button id="btn-close-ai-error" type="button" aria-label="Lukk feilmelding" class="btn-velvet px-2.5 py-1 rounded-lg text-xs font-extrabold text-amber-200 border-red-400/50 hover:border-red-300">✕</button>
     </div>
-    <p class="text-[11px] text-red-100/85 mb-2">Spillet falt tilbake til reservebanken for berørte språk. Denne meldingen blir stående til du lukker den:</p>
+    <p class="text-[11px] text-red-100/85 mb-2">Både primærmodell og fallback feilet. Spillet falt tilbake til reservebanken for berørte språk:</p>
     <pre id="ai-error-details" class="max-h-48 overflow-y-auto whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed bg-slate-950/80 border border-red-500/40 rounded-xl p-3 text-red-200 select-text"></pre>
     <div class="mt-3 flex justify-end">
       <button id="btn-ok-ai-error" type="button" class="btn-brass px-4 py-1.5 rounded-xl text-xs font-extrabold">Lukk</button>
@@ -300,7 +300,7 @@
           Italo's Trivia game
         </h1>
         <div class="inline-flex items-center gap-1.5 mt-1 px-2.5 py-0.5 rounded-full bg-slate-950/55 border border-amber-400/25 text-amber-200/80 text-[10px] font-semibold tracking-wide">
-          <span id="version-model-badge">Versjon: 01.01.2027 23:01 • Modell: GEMINI_MODEL (fallback: gemini-3.5-flash-lite)</span>
+          <span id="version-model-badge">Versjon: 01.01.2027 23:21 • Modell: GEMINI_MODEL (fallback: gemini-3.5-flash-lite)</span>
         </div>
         <p class="text-[11px] sm:text-xs text-amber-100/80 mt-1">Skreddersydde spørsmål med AI • 4 språk • 3D eventyrfigurer</p>
       </div>
@@ -447,7 +447,7 @@
       </h2>
       <div id="loading-status-text" class="hud-glass px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-amber-100 border border-amber-400/40 shadow-lg flex items-center gap-2">
         <span class="inline-block w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
-        <span>Forbereder spillet...</span>
+        <span id="loading-text">Forbereder spillet...</span>
       </div>
       <div class="w-56 sm:w-64 h-1.5 rounded-full bg-slate-900/80 border border-amber-400/30 overflow-hidden shadow-inner">
         <div id="loading-progress-bar" class="h-full bg-gradient-to-r from-amber-500 via-amber-200 to-amber-400 rounded-full transition-all duration-500 ease-out" style="width: 10%;"></div>
@@ -641,7 +641,6 @@
     let cameraOverview = true;
 
     let questionBank = {};
-    let usedQuestions = {};
     let askedTextsSet = new Set();
     let generationStatus = { aiCount: 0, fallbackCount: 0, total: 0, usedFallback: false };
 
@@ -980,33 +979,39 @@
       };
     }
 
-    // ==================== GEMINI API QUESTION GENERATION ====================
+    // ==================== GEMINI PROXY & 20S FALLBACK LOGIC ====================
+    const FALLBACK_MODEL = 'gemini-3.5-flash-lite';
+    const PRIMARY_TIMEOUT_MS = 20000;
+    const isHttpOrigin = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+    let ACTIVE_MODEL = null; // Loaded dynamically from /api/config (env.GEMINI_MODEL)
+
     function setLoadingStatus(msg, percent) {
-      const el = document.getElementById('loading-status-text');
-      if (el) {
-        const span = el.querySelector('span:last-child');
-        if (span) span.textContent = msg;
-        else el.textContent = msg;
-      }
+      const el = document.getElementById('loading-text') || document.getElementById('loading-status-text');
+      if (el) el.textContent = msg;
       if (typeof percent === 'number') {
         const bar = document.getElementById('loading-progress-bar');
         if (bar) bar.style.width = `${Math.max(5, Math.min(100, percent))}%`;
       }
     }
 
-    const FALLBACK_MODEL = 'gemini-3.5-flash-lite';
-    let ACTIVE_MODEL = null; // Loaded dynamically from /api/config (env.GEMINI_MODEL)
-
     function updateModelBadge(activeModel, isFallback) {
       const el = document.getElementById('version-model-badge');
       if (!el) return;
       const modelLabel = activeModel || ACTIVE_MODEL || 'GEMINI_MODEL';
       el.textContent = isFallback
-        ? `Versjon: 01.01.2027 23:01 • Aktiv modell: ${modelLabel} (fallback)`
-        : `Versjon: 01.01.2027 23:01 • Modell: ${modelLabel} (fallback: ${FALLBACK_MODEL})`;
+        ? `Versjon: 01.01.2027 23:21 • Aktiv modell: ${modelLabel} (fallback)`
+        : `Versjon: 01.01.2027 23:21 • Modell: ${modelLabel} (fallback: ${FALLBACK_MODEL})`;
+    }
+
+    function clearAiError() {
+      const box = document.getElementById('ai-error-box');
+      const details = document.getElementById('ai-error-details');
+      if (details) details.textContent = '';
+      if (box) box.classList.add('hidden');
     }
 
     async function loadActiveModelConfig() {
+      if (!isHttpOrigin) return; // Skip relative proxy call on file:// or preview iframes
       try {
         const res = await fetch('/api/config', { method: 'GET' });
         if (res.ok) {
@@ -1017,26 +1022,18 @@
           }
         }
       } catch (_) {
-        // Running locally without proxy; leave default GEMINI_MODEL badge text
+        // Leave default GEMINI_MODEL badge text
       }
     }
 
-    function appendAiErrorLog(text) {
-      const box = document.getElementById('ai-error-box');
-      const details = document.getElementById('ai-error-details');
-      if (!box || !details) return;
-      details.textContent = details.textContent ? `${details.textContent}\n\n${text}` : text;
-      box.classList.remove('hidden');
-    }
-
-    async function fetchGeminiWithTimeout(url, options, timeoutMs = 15000) {
+    async function fetchGeminiWithTimeout(url, options, timeoutMs = PRIMARY_TIMEOUT_MS) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
         return await fetch(url, { ...options, signal: controller.signal });
       } catch (err) {
         if (err && err.name === 'AbortError') {
-          throw new Error(`Tidsavbrudd etter ${Math.round(timeoutMs / 1000)} sekunder (forespørselen hang og ble avbrutt).`);
+          throw new Error(`Tidsavbrudd etter ${Math.round(timeoutMs / 1000)} sekunder.`);
         }
         throw err;
       } finally {
@@ -1044,69 +1041,69 @@
       }
     }
 
-    async function callGeminiWithFallback(payload, contextLabel, timeoutMs = 15000) {
+    async function callGeminiWithFallback(requestBody, timeoutMs = PRIMARY_TIMEOUT_MS, updateFairyText = true) {
       const userKey = (document.getElementById('input-api-key')?.value || '').trim();
-      const attempts = userKey
-        ? [
-            {
-              url: `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(ACTIVE_MODEL || 'gemini-helium')}:generateContent?key=${encodeURIComponent(userKey)}`,
-              modelLabel: ACTIVE_MODEL || 'gemini-helium',
-              isFallback: false
-            },
-            {
-              url: `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(FALLBACK_MODEL)}:generateContent?key=${encodeURIComponent(userKey)}`,
-              modelLabel: FALLBACK_MODEL,
-              isFallback: true
-            }
-          ]
-        : [
-            {
-              // Primary proxy call omits ?model= so src/proxy.js uses env.GEMINI_MODEL
-              url: '/api/gemini',
-              modelLabel: ACTIVE_MODEL || 'GEMINI_MODEL',
-              isFallback: false
-            },
-            {
-              // Automatic fallback to gemini-3.5-flash-lite if primary fails or times out
-              url: `/api/gemini?model=${encodeURIComponent(FALLBACK_MODEL)}`,
-              modelLabel: FALLBACK_MODEL,
-              isFallback: true
-            }
-          ];
+      const primaryLabel = ACTIVE_MODEL || 'GEMINI_MODEL';
 
-      const attemptErrors = [];
-      for (let i = 0; i < attempts.length; i++) {
-        const attempt = attempts[i];
+      if (updateFairyText) {
+        clearAiError();
+        setLoadingStatus(`Henter spørsmål med ${primaryLabel}...`);
+      }
+
+      const executeAttempt = async (url, label) => {
+        const resp = await fetchGeminiWithTimeout(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(requestBody)
+        }, timeoutMs);
+        const usedModel = resp.headers.get('X-Gemini-Model') || label;
+        if (!resp.ok) {
+          let errBody = '';
+          try { errBody = (await resp.text()).trim(); } catch (_) {}
+          throw new Error(`[${usedModel}] HTTP ${resp.status}${errBody ? ': ' + errBody.slice(0, 500) : ''}`);
+        }
+        const data = await resp.json();
+        return { data, usedModel };
+      };
+
+      let primaryUrl, fallbackUrl;
+      if (userKey) {
+        primaryUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(ACTIVE_MODEL || 'gemini-helium')}:generateContent?key=${encodeURIComponent(userKey)}`;
+        fallbackUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(FALLBACK_MODEL)}:generateContent?key=${encodeURIComponent(userKey)}`;
+      } else {
+        if (!isHttpOrigin) {
+          throw new Error('Kjører lokalt uten http(s)-server. Bruk valgfri API-nøkkel eller distribuer til Cloudflare Workers.');
+        }
+        // Primary proxy call omits ?model= so src/proxy.js uses env.GEMINI_MODEL
+        primaryUrl = '/api/gemini';
+        fallbackUrl = `/api/gemini?model=${encodeURIComponent(FALLBACK_MODEL)}`;
+      }
+
+      try {
+        const primaryResult = await executeAttempt(primaryUrl, primaryLabel);
+        ACTIVE_MODEL = primaryResult.usedModel;
+        updateModelBadge(primaryResult.usedModel, false);
+        return primaryResult;
+      } catch (primaryErr) {
+        // Silent console warning only — do NOT show #ai-error-box yet
+        console.warn(`Primary model (${primaryLabel}) failed after ${timeoutMs / 1000}s:`, primaryErr);
+
+        if (updateFairyText) {
+          setLoadingStatus(`Bytter til ${FALLBACK_MODEL}...`);
+        }
+        updateModelBadge(FALLBACK_MODEL, true);
+
         try {
-          if (i > 0 && contextLabel) {
-            setLoadingStatus(`Prøver fallback (${FALLBACK_MODEL}) for ${contextLabel}...`);
-          }
-          const resp = await fetchGeminiWithTimeout(attempt.url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          }, timeoutMs);
-
-          const usedModel = resp.headers.get('X-Gemini-Model') || attempt.modelLabel;
-          if (!resp.ok) {
-            let errBody = '';
-            try { errBody = (await resp.text()).trim(); } catch (_) {}
-            throw new Error(`HTTP ${resp.status} (${usedModel})${errBody ? '\n' + errBody.slice(0, 600) : ''}`);
-          }
-          const data = await resp.json();
-          updateModelBadge(usedModel, attempt.isFallback);
-          return { data, usedModel, isFallback: attempt.isFallback, attemptErrors };
-        } catch (err) {
-          const msg = err?.message || String(err);
-          attemptErrors.push(`[${contextLabel || 'AI'} | ${attempt.modelLabel}]\n${msg}`);
-          if (i === 0) {
-            appendAiErrorLog(`[${contextLabel || 'AI'}] Primærmodell (${attempt.modelLabel}) feilet (${msg}) – prøver fallback: ${FALLBACK_MODEL}...`);
-          }
+          const fallbackResult = await executeAttempt(fallbackUrl, FALLBACK_MODEL);
+          updateModelBadge(FALLBACK_MODEL, true);
+          return fallbackResult;
+        } catch (fallbackErr) {
+          const combined = new Error(
+            `Primær (${primaryLabel}): ${primaryErr?.message || String(primaryErr)}\nFallback (${FALLBACK_MODEL}): ${fallbackErr?.message || String(fallbackErr)}`
+          );
+          throw combined;
         }
       }
-      const combined = new Error(attemptErrors.join('\n\n'));
-      combined.attemptErrors = attemptErrors;
-      throw combined;
     }
 
     async function generateQuizForLanguage(langCode, loc, minAge, maxAge, gender, difficulty) {
@@ -1161,23 +1158,20 @@ Return ONLY valid JSON matching the requested schema.`;
       };
 
       try {
-        const result = await callGeminiWithFallback(payload, uiLangLabel, 15000);
+        const result = await callGeminiWithFallback(payload, PRIMARY_TIMEOUT_MS, true);
         const text = result.data?.candidates?.[0]?.content?.parts?.[0]?.text;
         if (!text) throw new Error(`Tomt svar fra Gemini API (${result.usedModel}, ${uiLangLabel})`);
         const parsed = JSON.parse(text);
         let count = 0;
         CATEGORIES.forEach(c => { if (Array.isArray(parsed[c.key])) count += parsed[c.key].length; });
         if (count < 12) throw new Error(`For få spørsmål i svaret (${count}, ${result.usedModel}, ${uiLangLabel})`);
-        if (result.isFallback && result.attemptErrors.length > 0) {
-          appendAiErrorLog(`[${uiLangLabel}] Fallback til ${result.usedModel} lyktes!`);
-        }
         return { bank: parsed, source: 'ai', count, model: result.usedModel };
       } catch (err) {
         return {
           bank: buildFallbackBankForLang(langCode, loc),
           source: 'fallback',
           count: 36,
-          error: err?.message || String(err)
+          error: `[${uiLangLabel}]\n${err?.message || String(err)}`
         };
       }
     }
@@ -1209,7 +1203,7 @@ Return ONLY JSON: { "q": string, "options": [4 short strings], "a": 0|1|2|3 }`;
       };
 
       try {
-        const result = await callGeminiWithFallback(payload, `Erstatningskort ${catKey}`, 15000);
+        const result = await callGeminiWithFallback(payload, PRIMARY_TIMEOUT_MS, false);
         const text = result.data?.candidates?.[0]?.content?.parts?.[0]?.text;
         const parsed = JSON.parse(text);
         if (parsed && parsed.q && Array.isArray(parsed.options) && parsed.options.length === 4) {
@@ -1222,7 +1216,7 @@ Return ONLY JSON: { "q": string, "options": [4 short strings], "a": 0|1|2|3 }`;
           }
         }
       } catch (_) {
-        // Fallback replacement if both AI models are unavailable
+        // Silent background fallback if both AI models are unavailable
       }
       const fb = (buildFallbackBankForLang(langCode, selectedLocation)[catKey] || [])
         .find(item => !askedTextsSet.has((item.q || '').trim().toLowerCase()));
@@ -1491,7 +1485,6 @@ Return ONLY JSON: { "q": string, "options": [4 short strings], "a": 0|1|2|3 }`;
       ctx.fillRect(0, 0, size, size);
 
       if (catIdx === 0) {
-        // Diamond-tufted leather
         ctx.strokeStyle = 'rgba(0,0,0,0.22)';
         ctx.lineWidth = 3;
         for (let i = -size; i < size * 2; i += 32) {
@@ -1499,7 +1492,6 @@ Return ONLY JSON: { "q": string, "options": [4 short strings], "a": 0|1|2|3 }`;
           ctx.beginPath(); ctx.moveTo(i, size); ctx.lineTo(i + size, 0); ctx.stroke();
         }
       } else if (catIdx === 1) {
-        // Veined marble
         for (let i = 0; i < 18; i++) {
           ctx.strokeStyle = i % 2 === 0 ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.16)';
           ctx.lineWidth = 1 + Math.random() * 2.5;
@@ -1510,7 +1502,6 @@ Return ONLY JSON: { "q": string, "options": [4 short strings], "a": 0|1|2|3 }`;
           ctx.stroke();
         }
       } else if (catIdx === 2) {
-        // Woven linen (stronger contrast for yellow / history)
         ctx.fillStyle = 'rgba(255,255,255,0.28)';
         for (let y = 0; y < size; y += 8) ctx.fillRect(0, y, size, 3);
         ctx.fillStyle = 'rgba(60,32,0,0.34)';
@@ -1521,7 +1512,6 @@ Return ONLY JSON: { "q": string, "options": [4 short strings], "a": 0|1|2|3 }`;
           ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + size, size); ctx.stroke();
         }
       } else if (catIdx === 3) {
-        // Brushed metallic grain (stronger contrast for purple / culture)
         for (let y = 0; y < size; y += 3) {
           ctx.fillStyle = y % 6 === 0 ? 'rgba(255,220,255,0.26)' : 'rgba(24,0,48,0.34)';
           ctx.fillRect(0, y, size, 2);
@@ -1533,7 +1523,6 @@ Return ONLY JSON: { "q": string, "options": [4 short strings], "a": 0|1|2|3 }`;
           ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(size, yy + (Math.random() - 0.5) * 10); ctx.stroke();
         }
       } else if (catIdx === 4) {
-        // Hex etching
         ctx.strokeStyle = 'rgba(255,255,255,0.22)';
         ctx.lineWidth = 2.2;
         const r = 18;
@@ -1552,7 +1541,6 @@ Return ONLY JSON: { "q": string, "options": [4 short strings], "a": 0|1|2|3 }`;
           }
         }
       } else {
-        // Concentric guilloche rings (stronger contrast for red / nature)
         for (let r = 14; r < size; r += 14) {
           ctx.strokeStyle = (Math.round(r / 14) % 2 === 0) ? 'rgba(255,215,215,0.30)' : 'rgba(55,0,0,0.36)';
           ctx.lineWidth = 3;
@@ -1616,7 +1604,6 @@ Return ONLY JSON: { "q": string, "options": [4 short strings], "a": 0|1|2|3 }`;
       }
       ctx.restore();
 
-      // Concentric gold rings
       [492, 462, 405, 345, 220, 125, 92].forEach((r, i) => {
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
@@ -1625,7 +1612,6 @@ Return ONLY JSON: { "q": string, "options": [4 short strings], "a": 0|1|2|3 }`;
         ctx.stroke();
       });
 
-      // Corner medallions with mottos
       const corners = [
         { x: 138, y: 138, motto: 'ΓΝΩΘΙ ΣΑΥΤΟΝ' },
         { x: size - 138, y: 138, motto: 'SAPIENTIA' },
@@ -1654,7 +1640,6 @@ Return ONLY JSON: { "q": string, "options": [4 short strings], "a": 0|1|2|3 }`;
         ctx.restore();
       });
 
-      // Interior circular wedge sector mottos & spokes
       const sectorMottos = ['ΓΝΩΘΙ', 'ΣΑΥΤΟΝ', 'SAPIENTIA', 'VERITAS', 'VIRTUS', 'GLORIA'];
       for (let i = 0; i < 6; i++) {
         const ang = (i / 6) * Math.PI * 2 + Math.PI / 6;
@@ -1672,7 +1657,6 @@ Return ONLY JSON: { "q": string, "options": [4 short strings], "a": 0|1|2|3 }`;
         ctx.restore();
       }
 
-      // Center compass star
       ctx.save();
       ctx.translate(cx, cy);
       for (let i = 0; i < 12; i++) {
@@ -1989,7 +1973,6 @@ Return ONLY JSON: { "q": string, "options": [4 short strings], "a": 0|1|2|3 }`;
           const core = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), flameCoreMat);
           core.position.y = 1.0 + waxH + 0.34; cg.add(core);
 
-          // Stronger warm illumination from the +X / +Z side
           const isWarmSide = (cx > 0 && cz > 0) || (cx > 0 || cz > 0);
           const baseInt = (cx > 0 && cz > 0) ? 2.4 : (isWarmSide ? 1.45 : 0.72);
           const cLight = new THREE.PointLight(0xff9c3b, baseInt, 38, 1.35);
@@ -2205,7 +2188,6 @@ Return ONLY JSON: { "q": string, "options": [4 short strings], "a": 0|1|2|3 }`;
       return result;
     }
 
-    // Finds a safe open spot on the board clear of all player figurines, hub, rim, and front plaque
     function findSafeDiePosition() {
       const candidates = [{ x: 0, z: 0 }];
       for (let i = 0; i < 6; i++) {
@@ -2412,13 +2394,13 @@ Return ONLY JSON: { "q": string, "options": [4 short strings], "a": 0|1|2|3 }`;
       const loading = document.getElementById('loading-overlay');
       if (loading) loading.style.display = 'flex';
       startFairyMusic();
-      setLoadingStatus(`Forbereder kategorier for ${selectedLocation}...`, 15);
+      clearAiError();
+      setLoadingStatus(`Henter spørsmål med ${ACTIVE_MODEL || 'GEMINI_MODEL'}...`, 15);
 
       const uniqueLangs = [...new Set(players.map(p => p.lang))];
       if (uniqueLangs.length === 0) uniqueLangs.push('no');
 
       questionBank = {};
-      usedQuestions = {};
       askedTextsSet.clear();
       generationStatus = { aiCount: 0, fallbackCount: 0, total: 0, usedFallback: false };
       const errorMessages = [];
@@ -2427,7 +2409,7 @@ Return ONLY JSON: { "q": string, "options": [4 short strings], "a": 0|1|2|3 }`;
         const lc = uniqueLangs[i];
         const label = (LANGUAGES.find(l => l.code === lc) || LANGUAGES[0]).label;
         const pctStart = 20 + Math.round((i / Math.max(1, uniqueLangs.length)) * 60);
-        setLoadingStatus(`Tryller frem 36 unike spørsmål på ${label} (${i + 1}/${uniqueLangs.length})...`, pctStart);
+        setLoadingStatus(`Henter spørsmål på ${label} med ${ACTIVE_MODEL || 'GEMINI_MODEL'}...`, pctStart);
         try {
           const res = await generateQuizForLanguage(lc, selectedLocation, selectedMinAge, selectedMaxAge, selectedGender, selectedDifficulty);
           questionBank[lc] = res.bank;
@@ -2639,10 +2621,8 @@ Return ONLY JSON: { "q": string, "options": [4 short strings], "a": 0|1|2|3 }`;
       document.getElementById('btn-ok-install-modal')?.addEventListener('click', closeModal);
       installModal?.addEventListener('click', (e) => { if (e.target === installModal) closeModal(); });
 
-      const aiErrBox = document.getElementById('ai-error-box');
-      const closeAiErr = () => { if (aiErrBox) aiErrBox.classList.add('hidden'); };
-      document.getElementById('btn-close-ai-error')?.addEventListener('click', closeAiErr);
-      document.getElementById('btn-ok-ai-error')?.addEventListener('click', closeAiErr);
+      document.getElementById('btn-close-ai-error')?.addEventListener('click', clearAiError);
+      document.getElementById('btn-ok-ai-error')?.addEventListener('click', clearAiError);
 
       updateDualSliderFill();
       renderPlayerInputs();
