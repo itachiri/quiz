@@ -372,7 +372,7 @@
           Italo's Trivia game
         </h1>
         <div class="inline-flex items-center gap-1.5 mt-1 px-2.5 py-0.5 rounded-full bg-slate-950/55 border border-amber-400/25 text-amber-200/80 text-[10px] font-semibold tracking-wide">
-          <span>Versjon: 01.01.2027 14:08</span>
+          <span>Versjon: 01.01.2027 16:03</span>
         </div>
         <p class="text-[11px] sm:text-xs text-amber-100/80 mt-1">Skreddersydde spørsmål med AI • 4 språk • 3D eventyrfigurer</p>
       </div>
@@ -483,55 +483,42 @@
             <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
           </radialGradient>
         </defs>
-        <!-- Left wing -->
         <g class="wing-l">
           <path d="M98 106 C60 66, 22 72, 28 108 C32 132, 68 134, 98 118 Z" fill="url(#wingGlow)" stroke="#bae6fd" stroke-width="2" />
           <path d="M96 118 C66 130, 46 154, 58 172 C72 184, 94 156, 100 128 Z" fill="url(#wingGlow)" stroke="#bae6fd" stroke-width="1.5" />
         </g>
-        <!-- Right wing -->
         <g class="wing-r">
           <path d="M122 106 C160 66, 198 72, 192 108 C188 132, 152 134, 122 118 Z" fill="url(#wingGlow)" stroke="#bae6fd" stroke-width="2" />
           <path d="M124 118 C154 130, 174 154, 162 172 C148 184, 126 156, 120 128 Z" fill="url(#wingGlow)" stroke="#bae6fd" stroke-width="1.5" />
         </g>
-        <!-- Halo -->
         <ellipse cx="110" cy="40" rx="20" ry="5" stroke="#fde047" stroke-width="2.5" fill="none" opacity="0.9" />
-        <!-- Legs -->
         <path d="M102 152 L96 184" stroke="#f5d0a9" stroke-width="6" stroke-linecap="round" />
         <path d="M118 152 L124 184" stroke="#f5d0a9" stroke-width="6" stroke-linecap="round" />
         <ellipse cx="94" cy="186" rx="6" ry="3.5" fill="#1e293b" />
         <ellipse cx="126" cy="186" rx="6" ry="3.5" fill="#1e293b" />
-        <!-- Navy & Gold Vest Tunic -->
         <path d="M92 102 L128 102 L134 154 L86 154 Z" fill="#172554" stroke="#eab308" stroke-width="2.5" stroke-linejoin="round" />
         <path d="M110 102 L110 154" stroke="#facc15" stroke-width="2" />
         <circle cx="105" cy="116" r="2" fill="#fde047" />
         <circle cx="105" cy="128" r="2" fill="#fde047" />
         <circle cx="105" cy="140" r="2" fill="#fde047" />
-        <!-- Arms -->
         <path d="M92 108 L70 126" stroke="#f5d0a9" stroke-width="6" stroke-linecap="round" />
         <path d="M128 108 L156 96" stroke="#f5d0a9" stroke-width="6" stroke-linecap="round" />
-        <!-- Magic Wand -->
         <line x1="156" y1="96" x2="188" y2="62" stroke="#d4a04a" stroke-width="4" stroke-linecap="round" />
         <circle cx="190" cy="60" r="20" fill="url(#wandGlow)" />
         <path d="M190 46 L193 55 L203 55 L195 61 L198 70 L190 64 L182 70 L185 61 L177 55 L187 55 Z" fill="#fef08a" stroke="#f59e0b" stroke-width="1" />
-        <!-- Head -->
         <circle cx="110" cy="76" r="24" fill="#f5d0a9" stroke="#e2b48a" stroke-width="1.5" />
-        <!-- Short Dark Hair -->
         <path d="M86 76 C84 52, 98 46, 112 46 C128 46, 136 56, 134 76 C129 63, 120 59, 108 60 C98 61, 90 67, 86 76 Z" fill="#1e1b22" />
-        <!-- Stylish Dark-Framed Glasses -->
         <rect x="92" y="70" width="15" height="10" rx="3" fill="rgba(186,230,253,0.28)" stroke="#0f172a" stroke-width="2.4" />
         <rect x="113" y="70" width="15" height="10" rx="3" fill="rgba(186,230,253,0.28)" stroke="#0f172a" stroke-width="2.4" />
         <line x1="107" y1="74" x2="113" y2="74" stroke="#0f172a" stroke-width="2.4" />
-        <!-- Eyes & Friendly Smile -->
         <circle cx="99.5" cy="75" r="2" fill="#0f172a" />
         <circle cx="120.5" cy="75" r="2" fill="#0f172a" />
         <path d="M101 87 Q110 95 119 87" stroke="#7c2d12" stroke-width="2.2" stroke-linecap="round" fill="none" />
-        <!-- Sparkles -->
         <path class="spark-1" d="M46 58 L49 65 L56 68 L49 71 L46 78 L43 71 L36 68 L43 65 Z" fill="#fef08a" />
         <path class="spark-2" d="M174 134 L176 139 L181 141 L176 143 L174 148 L172 143 L167 141 L172 139 Z" fill="#fde047" />
         <path class="spark-3" d="M74 36 L76 41 L81 43 L76 45 L74 50 L72 45 L67 43 L72 41 Z" fill="#bae6fd" />
       </svg>
     </div>
-    <!-- Fairytale Title, Live Status Pill & Progress Bar -->
     <div class="mt-2 flex flex-col items-center gap-2.5 px-4 text-center max-w-md w-full">
       <h2 class="font-fairy text-4xl sm:text-5xl text-amber-200 tracking-wide" style="text-shadow: 0 0 18px rgba(251, 191, 36, 0.55), 0 2px 6px rgba(0,0,0,0.65);">
         Magien trylles frem...
@@ -549,14 +536,10 @@
   <!-- SLIM NON-OVERLAPPING RESPONSIVE TOP HUD (Hidden until game starts) -->
   <div id="hud-layer" class="hidden fixed inset-0 pointer-events-none" style="z-index: 15;">
     <header id="hud-header" class="fixed top-0 left-0 right-0 z-20 flex flex-wrap items-start justify-between gap-2 p-2 sm:p-3 pointer-events-none">
-      <!-- Left Group: Compact Player Scorecards -->
       <div id="hud-left-rail" class="pointer-events-auto order-1">
         <div id="scorecards" class="flex flex-wrap gap-1.5"></div>
       </div>
-
-      <!-- Right Group in Landscape / Center & Right in Portrait -->
       <div id="hud-right-rail" class="flex flex-col sm:flex-row items-end sm:items-start gap-2 pointer-events-auto order-2 ml-auto lg:ml-0">
-        <!-- Center Group: Turn Banner + Generation Status Pill & Retry -->
         <div id="hud-center-group" class="flex flex-col items-center gap-1 pointer-events-auto order-2 sm:order-1 w-full lg:w-auto">
           <div id="turn-banner" class="hud-glass px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold text-amber-200 whitespace-nowrap">
             Klar til spill
@@ -570,8 +553,6 @@
             </button>
           </div>
         </div>
-
-        <!-- Right Group: Compact Action Buttons -->
         <div id="hud-action-group" class="flex items-center gap-1.5 pointer-events-auto order-1 sm:order-2">
           <button id="btn-camera" type="button" title="Bytt kamera: Oversikt / Nærbilde" class="btn-velvet px-3 py-2 rounded-xl text-amber-200 flex items-center gap-1.5 text-xs font-bold">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -594,7 +575,6 @@
       </div>
     </header>
 
-    <!-- Bottom Center (Portrait) / Bottom-Right Dock (Landscape): Status & Roll Dice -->
     <div id="hud-bottom-dock" class="fixed bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-auto">
       <div id="status-msg" class="hud-glass px-3.5 py-1 rounded-full text-xs font-semibold text-amber-100 text-center max-w-[90vw]">
         Kast terningen for å starte turen!
@@ -607,11 +587,10 @@
       </div>
     </div>
 
-    <!-- Toast Notification -->
     <div id="toast-msg" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 hud-glass px-4 py-2 rounded-xl text-xs font-bold text-amber-200 border border-amber-400/50 shadow-xl"></div>
   </div>
 
-  <!-- RIGHT-SIDE QUESTION PANEL (Board remains visible on the left!) -->
+  <!-- RIGHT-SIDE QUESTION PANEL -->
   <div id="question-panel" class="hidden fixed bottom-3 right-3 sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2 z-30 w-[calc(100vw-1.5rem)] sm:w-[390px] max-h-[82vh] overflow-y-auto hud-glass rounded-2xl p-4 sm:p-5">
     <div class="flex items-center justify-between gap-2 mb-2.5">
       <span id="q-cat-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider text-white"></span>
@@ -681,6 +660,19 @@
 
   <script>
   (function () {
+    // Global runtime error reporter so issues never fail silently
+    window.addEventListener('error', (event) => {
+      try {
+        const msg = `${event.message || 'Ukjent feil'} (linje ${event.lineno || '?'})`;
+        const webglBox = document.getElementById('webgl-error');
+        const webglMsg = document.getElementById('webgl-error-msg');
+        if (webglBox && webglMsg && webglBox.classList.contains('hidden')) {
+          webglMsg.textContent = msg;
+          webglBox.classList.remove('hidden');
+        }
+      } catch (_) {}
+    });
+
     // Supported player languages
     const LANGUAGES = [
       { code: 'no', flag: '🇳🇴', label: 'Norsk' },
@@ -737,7 +729,7 @@
 
     let players = [];
     let currentPlayerIdx = 0;
-    let phase = 'setup'; // 'setup' | 'roll' | 'rolling' | 'move' | 'moving' | 'question' | 'victory'
+    let phase = 'setup';
     let currentRoll = 0;
     let reachableNodeIds = new Set();
     let activeQuestion = null;
@@ -748,6 +740,11 @@
     let usedQuestions = {};
     let askedTextsSet = new Set();
     let generationStatus = { aiCount: 0, fallbackCount: 0, total: 0, usedFallback: false };
+
+    // 3D Plaque & Texture references
+    let categoryPlaqueCanvas = null;
+    let categoryPlaqueTexture = null;
+    let categoryTextureSet = [];
 
     // ==================== AUDIO SFX ====================
     let audioCtx = null;
@@ -933,7 +930,6 @@
           ]
         };
       }
-      // Default: Norwegian
       return {
         loc: [
           { q: `Hvilket sted er et naturlig samlingspunkt i ${L}?`, options: ['Sentrum og torget', 'Månebasen', 'Ørkenen', 'Vulkankrateret'], a: 0 },
@@ -1097,6 +1093,75 @@ Return ONLY valid JSON matching the requested schema.`;
         }
       }
       return { bank: buildFallbackBankForLang(langCode, loc), source: 'fallback', count: 36 };
+    }
+
+    // Asynchronous background replacement question generator so used cards are replaced with fresh unique ones
+    async function generateReplacementQuestion(langCode, catKey) {
+      try {
+        const userKey = (document.getElementById('input-api-key')?.value || '').trim();
+        const model = 'gemini-3.5-flash-lite';
+        const apiUrl = userKey
+          ? `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(userKey)}`
+          : `/api/gemini?model=${encodeURIComponent(model)}`;
+        const langNameMap = { no: 'Norwegian (Bokmål)', nl: 'Dutch', it: 'Italian', en: 'English' };
+        const targetLang = langNameMap[langCode] || 'Norwegian (Bokmål)';
+        const catObj = CATEGORIES.find(c => c.key === catKey) || CATEGORIES[0];
+        const catLabel = getCategoryDisplayName(CATEGORIES.indexOf(catObj), langCode);
+        const existingSample = [...askedTextsSet].slice(-12).join(' | ');
+
+        const payload = {
+          contents: [{
+            parts: [{
+              text: `Generate 1 brand-new unique trivia question strictly in ${targetLang} for category "${catLabel}" (key: ${catKey}), location: ${selectedLocation}, age ${selectedMinAge}-${selectedMaxAge}, difficulty: ${selectedDifficulty}. Do NOT repeat any of these questions: ${existingSample}. Return JSON { "q": string, "options": [4 short strings], "a": 0-3 }.`
+            }]
+          }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: 'OBJECT',
+              properties: {
+                q: { type: 'STRING' },
+                options: { type: 'ARRAY', items: { type: 'STRING' } },
+                a: { type: 'INTEGER' }
+              },
+              required: ['q', 'options', 'a']
+            }
+          }
+        };
+
+        const resp = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!raw) throw new Error('Empty replacement response');
+        const parsed = JSON.parse(raw);
+        if (!parsed?.q || !Array.isArray(parsed.options) || parsed.options.length !== 4) {
+          throw new Error('Invalid replacement schema');
+        }
+        const norm = parsed.q.trim().toLowerCase();
+        if (askedTextsSet.has(norm)) return;
+        if (!questionBank[langCode]) questionBank[langCode] = {};
+        if (!Array.isArray(questionBank[langCode][catKey])) questionBank[langCode][catKey] = [];
+        questionBank[langCode][catKey].push(parsed);
+      } catch (_) {
+        // Fallback: append an unused reserve card if available
+        try {
+          const fbList = (buildFallbackBankForLang(langCode, selectedLocation)[catKey] || []);
+          const unusedFb = fbList.find(item => !askedTextsSet.has((item.q || '').trim().toLowerCase()));
+          if (unusedFb) {
+            if (!questionBank[langCode]) questionBank[langCode] = {};
+            if (!Array.isArray(questionBank[langCode][catKey])) questionBank[langCode][catKey] = [];
+            const norm = unusedFb.q.trim().toLowerCase();
+            if (!questionBank[langCode][catKey].some(q => (q.q || '').trim().toLowerCase() === norm)) {
+              questionBank[langCode][catKey].push(unusedFb);
+            }
+          }
+        } catch (__) {}
+      }
     }
 
     // ==================== UI HELPERS ====================
@@ -1269,21 +1334,7 @@ Return ONLY valid JSON matching the requested schema.`;
       return raw.replace('{LOC}', selectedLocation || 'Lokalhistorie');
     }
 
-    // ==================== THREE.JS SCENE & BOARD ====================
-    let scene, camera, renderer, controls, boardGroup, dieMesh;
-    let nodes = [];
-    let highlightMeshes = [];
-    let particles = [];
-    let candleLights = [];
-    let autoOrbit = true;
-    let targetCamPos = new THREE.Vector3(0, 22, 23);
-    let targetLookAt = new THREE.Vector3(0, 0, 0);
-    let isCameraLerping = false;
-
-    const RING_COUNT = 24;
-    const RING_RADIUS = 10.5;
-    const SPOKE_LEN = 3;
-
+    // ==================== PROCEDURAL TEXTURES & GRECO-ROMAN ART ====================
     function createWalnutTexture() {
       const c = document.createElement('canvas');
       c.width = 512; c.height = 512;
@@ -1325,232 +1376,6 @@ Return ONLY valid JSON matching the requested schema.`;
       return tex;
     }
 
-    function createLuxuryBoardTexture() {
-      const size = 1024;
-      const c = document.createElement('canvas');
-      c.width = size; c.height = size;
-      const ctx = c.getContext('2d');
-      const cx = size / 2, cy = size / 2;
-
-      // 1. Deep dark midnight-blue full-grain leather base gradient
-      const bg = ctx.createRadialGradient(cx, cy, 80, cx, cy, size * 0.72);
-      bg.addColorStop(0, '#0c1830');
-      bg.addColorStop(0.55, '#071022');
-      bg.addColorStop(1, '#030711');
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, size, size);
-
-      // Subtle leather mottling patches
-      for (let i = 0; i < 65; i++) {
-        const mx = Math.random() * size;
-        const my = Math.random() * size;
-        const mr = 40 + Math.random() * 110;
-        const mg = ctx.createRadialGradient(mx, my, 4, mx, my, mr);
-        const light = i % 2 === 0;
-        mg.addColorStop(0, light ? 'rgba(42, 74, 130, 0.09)' : 'rgba(2, 6, 16, 0.14)');
-        mg.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = mg;
-        ctx.beginPath();
-        ctx.arc(mx, my, mr, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Fine pebbled leather micro-grain
-      for (let i = 0; i < 16000; i++) {
-        const px = Math.random() * size;
-        const py = Math.random() * size;
-        const pr = 0.8 + Math.random() * 1.9;
-        ctx.fillStyle = i % 3 === 0 ? 'rgba(255, 255, 255, 0.032)' : 'rgba(0, 0, 0, 0.085)';
-        ctx.beginPath();
-        ctx.arc(px, py, pr, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // 2. Gold perimeter border & saddle-stitching
-      const gold = '#e5be67';
-      ctx.strokeStyle = 'rgba(229, 190, 103, 0.52)';
-      ctx.lineWidth = 3;
-      ctx.strokeRect(24, 24, size - 48, size - 48);
-
-      ctx.strokeStyle = 'rgba(245, 212, 130, 0.72)';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([8, 6]);
-      ctx.strokeRect(36, 36, size - 72, size - 72);
-      ctx.setLineDash([]);
-
-      // Inner decorative square frame ticks
-      ctx.strokeStyle = 'rgba(229, 190, 103, 0.22)';
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(48, 48, size - 96, size - 96);
-
-      // 3. Monochrome blind-debossed / antique-gold-tinted corner illustrations
-      function drawCornerStamp(x, y, drawFn) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.save();
-        ctx.translate(2, 2.5);
-        ctx.strokeStyle = 'rgba(2, 5, 14, 0.72)';
-        ctx.fillStyle = 'rgba(2, 5, 14, 0.45)';
-        drawFn(ctx, true);
-        ctx.restore();
-        ctx.strokeStyle = 'rgba(225, 196, 132, 0.34)';
-        ctx.fillStyle = 'rgba(225, 196, 132, 0.14)';
-        drawFn(ctx, false);
-        ctx.restore();
-      }
-
-      // Top-Left: Compass Rose & Landmark Skyline
-      drawCornerStamp(145, 145, (g) => {
-        g.lineWidth = 2.2;
-        g.beginPath(); g.arc(0, 0, 58, 0, Math.PI * 2); g.stroke();
-        g.beginPath(); g.arc(0, 0, 48, 0, Math.PI * 2); g.stroke();
-        for (let i = 0; i < 4; i++) {
-          g.save(); g.rotate(i * Math.PI / 2);
-          g.beginPath(); g.moveTo(0, -44); g.lineTo(10, -10); g.lineTo(0, 0); g.closePath(); g.fill(); g.stroke();
-          g.restore();
-        }
-        g.beginPath();
-        g.moveTo(-42, 30); g.lineTo(-28, 30); g.lineTo(-28, 14); g.lineTo(-16, 14);
-        g.lineTo(-16, 22); g.lineTo(-4, 22); g.lineTo(-4, 4); g.lineTo(8, 4);
-        g.lineTo(8, 20); g.lineTo(20, 20); g.lineTo(20, 10); g.lineTo(32, 10);
-        g.lineTo(32, 30); g.lineTo(42, 30); g.stroke();
-      });
-
-      // Top-Right: Open Book & Quill Scroll
-      drawCornerStamp(size - 145, 145, (g) => {
-        g.lineWidth = 2.2;
-        g.beginPath(); g.arc(0, 0, 58, 0, Math.PI * 2); g.stroke();
-        g.beginPath();
-        g.moveTo(0, -12); g.quadraticCurveTo(-22, -26, -42, -16); g.lineTo(-42, 24);
-        g.quadraticCurveTo(-20, 14, 0, 28); g.quadraticCurveTo(20, 14, 42, 24);
-        g.lineTo(42, -16); g.quadraticCurveTo(22, -26, 0, -12); g.stroke();
-        g.beginPath(); g.moveTo(0, -12); g.lineTo(0, 28); g.stroke();
-        for (let l = -4; l <= 12; l += 6) {
-          g.beginPath(); g.moveTo(-34, l - 4); g.lineTo(-10, l - 2); g.stroke();
-          g.beginPath(); g.moveTo(10, l - 2); g.lineTo(34, l - 4); g.stroke();
-        }
-        g.beginPath();
-        g.moveTo(-16, -24); g.quadraticCurveTo(8, -46, 26, -38);
-        g.quadraticCurveTo(10, -22, -12, -16); g.stroke();
-      });
-
-      // Bottom-Left: Musical Lyre & Film Reel
-      drawCornerStamp(145, size - 145, (g) => {
-        g.lineWidth = 2.2;
-        g.beginPath(); g.arc(0, 0, 58, 0, Math.PI * 2); g.stroke();
-        g.beginPath();
-        g.moveTo(-22, 26); g.lineTo(22, 26);
-        g.moveTo(-18, 26); g.bezierCurveTo(-30, 0, -28, -28, -12, -32);
-        g.moveTo(18, 26); g.bezierCurveTo(30, 0, 28, -28, 12, -32);
-        g.moveTo(-18, -26); g.lineTo(18, -26); g.stroke();
-        [-8, -2.5, 2.5, 8].forEach(sx => {
-          g.beginPath(); g.moveTo(sx, -26); g.lineTo(sx * 0.7, 26); g.stroke();
-        });
-        g.beginPath(); g.arc(28, 22, 11, 0, Math.PI * 2); g.stroke();
-        g.beginPath(); g.arc(28, 22, 3, 0, Math.PI * 2); g.fill();
-      });
-
-      // Bottom-Right: Telescope & Gear
-      drawCornerStamp(size - 145, size - 145, (g) => {
-        g.lineWidth = 2.2;
-        g.beginPath(); g.arc(0, 0, 58, 0, Math.PI * 2); g.stroke();
-        const teeth = 10;
-        g.beginPath();
-        for (let i = 0; i < teeth * 2; i++) {
-          const ang = (i / (teeth * 2)) * Math.PI * 2;
-          const r = i % 2 === 0 ? 28 : 22;
-          const gx = -12 + Math.cos(ang) * r;
-          const gy = 8 + Math.sin(ang) * r;
-          if (i === 0) g.moveTo(gx, gy); else g.lineTo(gx, gy);
-        }
-        g.closePath(); g.stroke();
-        g.beginPath(); g.arc(-12, 8, 10, 0, Math.PI * 2); g.stroke();
-        g.save();
-        g.translate(14, -14);
-        g.rotate(-Math.PI / 5);
-        g.strokeRect(-22, -7, 44, 14);
-        g.strokeRect(22, -9, 8, 18);
-        g.restore();
-      });
-
-      // 4. Circular playing field inlays (kept centered & intact)
-      [482, 468, 405, 345, 220, 125, 92].forEach((r, i) => {
-        ctx.beginPath();
-        ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.strokeStyle = i % 2 === 0 ? gold : 'rgba(229,190,103,0.45)';
-        ctx.lineWidth = i === 0 ? 4.5 : (i === 1 ? 2 : 1.6);
-        ctx.stroke();
-      });
-
-      ctx.strokeStyle = '#f0cf82';
-      ctx.lineWidth = 2.2;
-      for (let i = 0; i < 24; i++) {
-        const ang = (i / 24) * Math.PI * 2;
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(ang);
-        ctx.beginPath();
-        ctx.arc(436, 0, 22, Math.PI * 0.2, Math.PI * 1.8);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(452, 0, 5, 0, Math.PI * 2);
-        ctx.fillStyle = '#e5be67';
-        ctx.fill();
-        ctx.restore();
-      }
-
-      for (let i = 0; i < 6; i++) {
-        const ang = (i / 6) * Math.PI * 2;
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(ang + Math.PI / 6);
-        ctx.strokeStyle = 'rgba(229,190,103,0.35)';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(125, 0);
-        ctx.lineTo(345, 0);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(240, 0, 10, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      ctx.save();
-      ctx.translate(cx, cy);
-      for (let i = 0; i < 12; i++) {
-        ctx.rotate(Math.PI / 6);
-        ctx.beginPath();
-        ctx.moveTo(0, -110);
-        ctx.lineTo(14, -14);
-        ctx.lineTo(0, 0);
-        ctx.closePath();
-        ctx.fillStyle = i % 2 === 0 ? '#f0cf82' : '#9c7124';
-        ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(0, -110);
-        ctx.lineTo(-14, -14);
-        ctx.lineTo(0, 0);
-        ctx.closePath();
-        ctx.fillStyle = i % 2 === 0 ? '#b68934' : '#6f4e16';
-        ctx.fill();
-      }
-      ctx.beginPath();
-      ctx.arc(0, 0, 26, 0, Math.PI * 2);
-      ctx.fillStyle = '#0d1b38';
-      ctx.fill();
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = '#f5d88b';
-      ctx.stroke();
-      ctx.restore();
-
-      const tex = new THREE.CanvasTexture(c);
-      if (renderer && renderer.capabilities) {
-        tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-      }
-      return tex;
-    }
-
     function createLeatherBumpTexture() {
       const size = 512;
       const c = document.createElement('canvas');
@@ -1573,6 +1398,481 @@ Return ONLY valid JSON matching the requested schema.`;
       tex.repeat.set(3, 3);
       return tex;
     }
+
+    // Distinct procedural color & bump textures for all 6 category colors
+    function createCategoryTextures() {
+      const result = [];
+      for (let idx = 0; idx < CATEGORIES.length; idx++) {
+        const cat = CATEGORIES[idx];
+        const size = 256;
+        const c = document.createElement('canvas');
+        c.width = size; c.height = size;
+        const ctx = c.getContext('2d');
+
+        const bc = document.createElement('canvas');
+        bc.width = size; bc.height = size;
+        const bctx = bc.getContext('2d');
+
+        ctx.fillStyle = cat.colorHex;
+        ctx.fillRect(0, 0, size, size);
+        bctx.fillStyle = '#808080';
+        bctx.fillRect(0, 0, size, size);
+
+        if (idx === 0) {
+          // Diamond-tufted leather
+          ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+          bctx.strokeStyle = '#3c3c3c';
+          ctx.lineWidth = 2; bctx.lineWidth = 4;
+          for (let i = -size; i < size * 2; i += 32) {
+            ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + size, size); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(i, size); ctx.lineTo(i + size, 0); ctx.stroke();
+            bctx.beginPath(); bctx.moveTo(i, 0); bctx.lineTo(i + size, size); bctx.stroke();
+            bctx.beginPath(); bctx.moveTo(i, size); bctx.lineTo(i + size, 0); bctx.stroke();
+          }
+          for (let x = 16; x < size; x += 32) {
+            for (let y = 16; y < size; y += 32) {
+              ctx.fillStyle = 'rgba(255,255,255,0.18)';
+              ctx.beginPath(); ctx.arc(x, y, 2.5, 0, Math.PI * 2); ctx.fill();
+              bctx.fillStyle = '#ffffff';
+              bctx.beginPath(); bctx.arc(x, y, 3, 0, Math.PI * 2); bctx.fill();
+            }
+          }
+        } else if (idx === 1) {
+          // Veined marble
+          for (let i = 0; i < 18; i++) {
+            const y0 = Math.random() * size;
+            ctx.strokeStyle = i % 2 === 0 ? 'rgba(255,255,255,0.16)' : 'rgba(0,0,0,0.22)';
+            bctx.strokeStyle = i % 2 === 0 ? '#a8a8a8' : '#585858';
+            ctx.lineWidth = 1 + Math.random() * 2.5;
+            bctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(0, y0);
+            bctx.beginPath(); bctx.moveTo(0, y0);
+            for (let x = 0; x <= size; x += 32) {
+              const yy = y0 + Math.sin(x * 0.04 + i) * 18 + (Math.random() - 0.5) * 8;
+              ctx.lineTo(x, yy);
+              bctx.lineTo(x, yy);
+            }
+            ctx.stroke();
+            bctx.stroke();
+          }
+        } else if (idx === 2) {
+          // Woven linen
+          for (let i = 0; i < size; i += 6) {
+            ctx.fillStyle = i % 12 === 0 ? 'rgba(255,255,255,0.09)' : 'rgba(0,0,0,0.11)';
+            ctx.fillRect(0, i, size, 2);
+            ctx.fillRect(i, 0, 2, size);
+            bctx.fillStyle = i % 12 === 0 ? '#a6a6a6' : '#646464';
+            bctx.fillRect(0, i, size, 2);
+            bctx.fillRect(i, 0, 2, size);
+          }
+        } else if (idx === 3) {
+          // Brushed metallic grain
+          for (let i = 0; i < 240; i++) {
+            const y = Math.random() * size;
+            ctx.strokeStyle = i % 2 === 0 ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.14)';
+            bctx.strokeStyle = i % 2 === 0 ? '#9e9e9e' : '#626262';
+            ctx.lineWidth = 1; bctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(size, y); ctx.stroke();
+            bctx.beginPath(); bctx.moveTo(0, y); bctx.lineTo(size, y); bctx.stroke();
+          }
+        } else if (idx === 4) {
+          // Hexagonal geometric etching
+          ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+          bctx.strokeStyle = '#383838';
+          ctx.lineWidth = 1.6; bctx.lineWidth = 2.6;
+          const r = 18;
+          for (let y = 0; y < size + r; y += r * 1.5) {
+            const off = (Math.floor(y / (r * 1.5)) % 2) * (r * 0.866);
+            for (let x = 0; x < size + r; x += r * 1.732) {
+              const cx = x + off, cy = y;
+              ctx.beginPath(); bctx.beginPath();
+              for (let k = 0; k < 6; k++) {
+                const a = (Math.PI / 3) * k + Math.PI / 6;
+                const px = cx + Math.cos(a) * r * 0.72;
+                const py = cy + Math.sin(a) * r * 0.72;
+                if (k === 0) { ctx.moveTo(px, py); bctx.moveTo(px, py); }
+                else { ctx.lineTo(px, py); bctx.lineTo(px, py); }
+              }
+              ctx.closePath(); bctx.closePath();
+              ctx.stroke(); bctx.stroke();
+            }
+          }
+        } else {
+          // Concentric rings
+          ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+          bctx.strokeStyle = '#b4b4b4';
+          ctx.lineWidth = 1.8; bctx.lineWidth = 2.5;
+          for (let r = 12; r < size * 0.65; r += 14) {
+            ctx.beginPath(); ctx.arc(size / 2, size / 2, r, 0, Math.PI * 2); ctx.stroke();
+            bctx.beginPath(); bctx.arc(size / 2, size / 2, r, 0, Math.PI * 2); bctx.stroke();
+          }
+        }
+
+        const colorTex = new THREE.CanvasTexture(c);
+        const bumpTex = new THREE.CanvasTexture(bc);
+        result.push({ colorTex, bumpTex, canvas: c });
+      }
+      return result;
+    }
+
+    // Antique-gold Greco-Roman illustrations, inscriptions & Greek meander borders
+    function createGrecoRomanArtTexture(variant, labelText) {
+      const size = variant === 'innerRing' ? 1024 : 512;
+      const c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, size, size);
+
+      try {
+        const cx = size / 2, cy = size / 2;
+        const gold = '#e5be67';
+        const goldLight = '#f6df98';
+        ctx.strokeStyle = gold;
+        ctx.fillStyle = gold;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        const hasGreek = typeof labelText === 'string' && /[\u0370-\u03FF]/.test(labelText);
+        const mottoFont = hasGreek
+          ? 'bold 28px Georgia, "Times New Roman", serif'
+          : 'bold 26px "Cinzel", Georgia, serif';
+
+        if (variant === 'innerRing') {
+          // Continuous 48-unit double-framed stepped-spiral Greek meander (Greek key) circular frieze
+          const outerR = 468, innerR = 408;
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = gold;
+          ctx.beginPath(); ctx.arc(cx, cy, outerR, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(cx, cy, innerR, 0, Math.PI * 2); ctx.stroke();
+
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = 'rgba(246, 223, 152, 0.72)';
+          ctx.beginPath(); ctx.arc(cx, cy, outerR - 8, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(cx, cy, innerR + 8, 0, Math.PI * 2); ctx.stroke();
+
+          const units = 48;
+          ctx.strokeStyle = goldLight;
+          ctx.lineWidth = 3.2;
+          try {
+            for (let i = 0; i < units; i++) {
+              const a = (i / units) * Math.PI * 2;
+              const step = (Math.PI * 2) / units;
+              ctx.save();
+              ctx.translate(cx, cy);
+              ctx.rotate(a);
+              const rMid = (outerR + innerR) / 2;
+              const h = 18;
+              ctx.beginPath();
+              ctx.moveTo(rMid - h, -step * rMid * 0.42);
+              ctx.lineTo(rMid + h, -step * rMid * 0.42);
+              ctx.lineTo(rMid + h, step * rMid * 0.36);
+              ctx.lineTo(rMid - h * 0.35, step * rMid * 0.36);
+              ctx.lineTo(rMid - h * 0.35, -step * rMid * 0.08);
+              ctx.lineTo(rMid + h * 0.35, -step * rMid * 0.08);
+              ctx.stroke();
+              ctx.restore();
+            }
+          } catch (_) {}
+          return new THREE.CanvasTexture(c);
+        }
+
+        // Outer circular medallion frame & laurel wreath for corner / wedge motifs
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(cx, cy, 224, 0, Math.PI * 2); ctx.stroke();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(246, 223, 152, 0.65)';
+        ctx.beginPath(); ctx.arc(cx, cy, 210, 0, Math.PI * 2); ctx.stroke();
+
+        // Roman laurel wreath
+        ctx.fillStyle = 'rgba(229, 190, 103, 0.72)';
+        for (let i = 0; i < 16; i++) {
+          const ang = -Math.PI * 0.38 + (i / 15) * (Math.PI * 0.76);
+          [-1, 1].forEach(side => {
+            ctx.save();
+            ctx.translate(cx + side * Math.cos(ang) * 184, cy + Math.sin(ang) * 184);
+            ctx.rotate(side * (ang + Math.PI / 2.2));
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 16, 6, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          });
+        }
+
+        // Greek key mini-border dots
+        ctx.fillStyle = goldLight;
+        for (let i = 0; i < 24; i++) {
+          const a = (i / 24) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.arc(cx + Math.cos(a) * 217, cy + Math.sin(a) * 217, 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.strokeStyle = goldLight;
+        ctx.fillStyle = 'rgba(229, 190, 103, 0.25)';
+        ctx.lineWidth = 5;
+
+        if (variant === 'owl') {
+          ctx.beginPath(); ctx.ellipse(cx, cy + 12, 54, 72, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.arc(cx, cy - 52, 40, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.arc(cx - 16, cy - 54, 12, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(cx + 16, cy - 54, 12, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(cx, cy - 46); ctx.lineTo(cx - 6, cy - 34); ctx.lineTo(cx + 6, cy - 34); ctx.closePath(); ctx.fillStyle = gold; ctx.fill();
+        } else if (variant === 'aquila') {
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - 68);
+          ctx.lineTo(cx + 16, cy - 42);
+          ctx.lineTo(cx + 98, cy - 72);
+          ctx.lineTo(cx + 70, cy + 12);
+          ctx.lineTo(cx + 18, cy + 4);
+          ctx.lineTo(cx + 28, cy + 68);
+          ctx.lineTo(cx, cy + 48);
+          ctx.lineTo(cx - 28, cy + 68);
+          ctx.lineTo(cx - 18, cy + 4);
+          ctx.lineTo(cx - 70, cy + 12);
+          ctx.lineTo(cx - 98, cy - 72);
+          ctx.lineTo(cx - 16, cy - 42);
+          ctx.closePath();
+          ctx.fill(); ctx.stroke();
+        } else if (variant === 'amphora') {
+          ctx.beginPath();
+          ctx.moveTo(cx - 24, cy - 82); ctx.lineTo(cx + 24, cy - 82);
+          ctx.lineTo(cx + 18, cy - 46);
+          ctx.bezierCurveTo(cx + 64, cy - 28, cx + 66, cy + 44, cx + 18, cy + 82);
+          ctx.lineTo(cx - 18, cy + 82);
+          ctx.bezierCurveTo(cx - 66, cy + 44, cx - 64, cy - 28, cx - 18, cy - 46);
+          ctx.closePath();
+          ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.arc(cx - 32, cy - 42, 16, Math.PI * 0.5, Math.PI * 1.5); ctx.stroke();
+          ctx.beginPath(); ctx.arc(cx + 32, cy - 42, 16, -Math.PI * 0.5, Math.PI * 0.5); ctx.stroke();
+        } else if (variant === 'lyre') {
+          ctx.beginPath();
+          ctx.moveTo(cx - 48, cy + 64); ctx.lineTo(cx + 48, cy + 64);
+          ctx.moveTo(cx - 38, cy + 64); ctx.bezierCurveTo(cx - 72, cy, cx - 64, cy - 68, cx - 26, cy - 76);
+          ctx.moveTo(cx + 38, cy + 64); ctx.bezierCurveTo(cx + 72, cy, cx + 64, cy - 68, cx + 26, cy - 76);
+          ctx.moveTo(cx - 42, cy - 58); ctx.lineTo(cx + 42, cy - 58);
+          ctx.stroke();
+          [-20, -7, 7, 20].forEach(dx => {
+            ctx.beginPath(); ctx.moveTo(cx + dx, cy - 58); ctx.lineTo(cx + dx * 0.7, cy + 64); ctx.stroke();
+          });
+        } else if (variant === 'column') {
+          ctx.strokeRect(cx - 42, cy - 74, 84, 18);
+          ctx.strokeRect(cx - 34, cy - 56, 68, 120);
+          ctx.strokeRect(cx - 48, cy + 64, 96, 18);
+          [-18, 0, 18].forEach(dx => {
+            ctx.beginPath(); ctx.moveTo(cx + dx, cy - 56); ctx.lineTo(cx + dx, cy + 64); ctx.stroke();
+          });
+        } else {
+          for (let i = 0; i < 12; i++) {
+            const a = (i / 12) * Math.PI * 2;
+            ctx.beginPath();
+            ctx.moveTo(cx + Math.cos(a) * 26, cy + Math.sin(a) * 26);
+            ctx.lineTo(cx + Math.cos(a) * 86, cy + Math.sin(a) * 86);
+            ctx.stroke();
+          }
+          ctx.beginPath(); ctx.arc(cx, cy, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
+
+        if (labelText) {
+          ctx.font = mottoFont;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = goldLight;
+          ctx.fillText(labelText, cx, cy + 138);
+        }
+      } catch (err) {
+        console.warn('Greco-Roman canvas warning:', err);
+      }
+      return new THREE.CanvasTexture(c);
+    }
+
+    // Soft radial glow texture for realistic candle flame halos
+    function createFlameGlowTexture() {
+      const c = document.createElement('canvas');
+      c.width = 128; c.height = 128;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(64, 64, 4, 64, 64, 62);
+      g.addColorStop(0, 'rgba(255, 240, 190, 0.95)');
+      g.addColorStop(0.28, 'rgba(255, 178, 72, 0.55)');
+      g.addColorStop(0.65, 'rgba(255, 120, 28, 0.16)');
+      g.addColorStop(1, 'rgba(255, 90, 10, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 128, 128);
+      return new THREE.CanvasTexture(c);
+    }
+
+    // Dynamic front-edge brass category legend plaque
+    function drawCategoryPlaqueTexture(langCode) {
+      if (!categoryPlaqueCanvas) return;
+      const ctx = categoryPlaqueCanvas.getContext('2d');
+      const w = categoryPlaqueCanvas.width, h = categoryPlaqueCanvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const bg = ctx.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, '#0f1c36');
+      bg.addColorStop(1, '#070e1d');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = '#e5be67';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(8, 8, w - 16, h - 16);
+      ctx.strokeStyle = 'rgba(246, 223, 152, 0.45)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(18, 18, w - 36, h - 36);
+
+      const headerMap = {
+        no: 'KATEGORIER',
+        nl: 'CATEGORIEËN',
+        it: 'CATEGORIE',
+        en: 'CATEGORIES'
+      };
+      const header = headerMap[langCode] || 'KATEGORIER';
+      ctx.fillStyle = '#f6df98';
+      ctx.font = 'bold 28px "Cinzel", Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`✦ ${header} ✦`, w / 2, 42);
+
+      const cols = 3;
+      const cellW = (w - 64) / cols;
+      const rowY = [88, 134];
+      CATEGORIES.forEach((cat, idx) => {
+        const col = idx % cols;
+        const row = Math.floor(idx / cols);
+        const x = 38 + col * cellW;
+        const y = rowY[row];
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(x + 16, y, 14, 0, Math.PI * 2);
+        ctx.clip();
+        if (categoryTextureSet[idx] && categoryTextureSet[idx].canvas) {
+          ctx.drawImage(categoryTextureSet[idx].canvas, x + 2, y - 14, 28, 28);
+        } else {
+          ctx.fillStyle = cat.colorHex;
+          ctx.fillRect(x + 2, y - 14, 28, 28);
+        }
+        ctx.restore();
+
+        ctx.strokeStyle = '#e5be67';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(x + 16, y, 14, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = '#f8f0dc';
+        ctx.font = 'bold 22px "Inter", system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        const name = getCategoryDisplayName(idx, langCode || 'no');
+        const clipped = name.length > 20 ? name.slice(0, 19) + '…' : name;
+        ctx.fillText(clipped, x + 40, y);
+      });
+
+      if (categoryPlaqueTexture) {
+        categoryPlaqueTexture.needsUpdate = true;
+      }
+    }
+
+    function createLuxuryBoardTexture() {
+      const size = 1024;
+      const c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      const ctx = c.getContext('2d');
+      const cx = size / 2, cy = size / 2;
+
+      const bg = ctx.createRadialGradient(cx, cy, 80, cx, cy, size * 0.72);
+      bg.addColorStop(0, '#0c1830');
+      bg.addColorStop(0.55, '#071022');
+      bg.addColorStop(1, '#030711');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, size, size);
+
+      for (let i = 0; i < 65; i++) {
+        const mx = Math.random() * size;
+        const my = Math.random() * size;
+        const mr = 40 + Math.random() * 110;
+        const mg = ctx.createRadialGradient(mx, my, 4, mx, my, mr);
+        const light = i % 2 === 0;
+        mg.addColorStop(0, light ? 'rgba(42, 74, 130, 0.09)' : 'rgba(2, 6, 16, 0.14)');
+        mg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = mg;
+        ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
+      }
+
+      for (let i = 0; i < 16000; i++) {
+        const px = Math.random() * size;
+        const py = Math.random() * size;
+        const pr = 0.8 + Math.random() * 1.9;
+        ctx.fillStyle = i % 3 === 0 ? 'rgba(255, 255, 255, 0.032)' : 'rgba(0, 0, 0, 0.085)';
+        ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill();
+      }
+
+      const gold = '#e5be67';
+      ctx.strokeStyle = 'rgba(229, 190, 103, 0.55)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(24, 24, size - 48, size - 48);
+
+      ctx.strokeStyle = 'rgba(245, 212, 130, 0.75)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([8, 6]);
+      ctx.strokeRect(36, 36, size - 72, size - 72);
+      ctx.setLineDash([]);
+
+      [482, 468, 405, 345, 220, 125, 92].forEach((r, i) => {
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.strokeStyle = i % 2 === 0 ? gold : 'rgba(229,190,103,0.45)';
+        ctx.lineWidth = i === 0 ? 4.5 : (i === 1 ? 2 : 1.6);
+        ctx.stroke();
+      });
+
+      for (let i = 0; i < 6; i++) {
+        const ang = (i / 6) * Math.PI * 2;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(ang + Math.PI / 6);
+        ctx.strokeStyle = 'rgba(229,190,103,0.35)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(125, 0); ctx.lineTo(345, 0); ctx.stroke();
+        ctx.restore();
+      }
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      for (let i = 0; i < 12; i++) {
+        ctx.rotate(Math.PI / 6);
+        ctx.beginPath(); ctx.moveTo(0, -110); ctx.lineTo(14, -14); ctx.lineTo(0, 0); ctx.closePath();
+        ctx.fillStyle = i % 2 === 0 ? '#f0cf82' : '#9c7124'; ctx.fill();
+        ctx.beginPath(); ctx.moveTo(0, -110); ctx.lineTo(-14, -14); ctx.lineTo(0, 0); ctx.closePath();
+        ctx.fillStyle = i % 2 === 0 ? '#b68934' : '#6f4e16'; ctx.fill();
+      }
+      ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2);
+      ctx.fillStyle = '#0d1b38'; ctx.fill();
+      ctx.lineWidth = 4; ctx.strokeStyle = '#f5d88b'; ctx.stroke();
+      ctx.restore();
+
+      const tex = new THREE.CanvasTexture(c);
+      if (renderer && renderer.capabilities) {
+        tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      }
+      return tex;
+    }
+
+    // ==================== THREE.JS SCENE & BOARD ====================
+    let scene, camera, renderer, controls, boardGroup, dieMesh;
+    let nodes = [];
+    let highlightMeshes = [];
+    let particles = [];
+    let candleLights = [];
+    let autoOrbit = true;
+    let targetCamPos = new THREE.Vector3(0, 22, 23);
+    let targetLookAt = new THREE.Vector3(0, 0, 0);
+    let isCameraLerping = false;
+
+    const RING_COUNT = 24;
+    const RING_RADIUS = 10.5;
+    const SPOKE_LEN = 3;
 
     function buildBoardGraph() {
       nodes = [];
@@ -1631,54 +1931,39 @@ Return ONLY valid JSON matching the requested schema.`;
       const skinMat = new THREE.MeshStandardMaterial({ color: 0xf2ccb0, roughness: 0.8 });
 
       const base = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.72, 0.26, 20), brassMat);
-      base.position.y = 0.13;
-      base.castShadow = true;
-      group.add(base);
+      base.position.y = 0.13; base.castShadow = true; group.add(base);
 
       const wedgeMeshes = [];
       for (let i = 0; i < 6; i++) {
         const wGeo = new THREE.CylinderGeometry(0.56, 0.56, 0.14, 6, 1, false, (i * Math.PI) / 3, Math.PI / 3 - 0.06);
         const wMat = new THREE.MeshStandardMaterial({ color: CATEGORIES[i].color, roughness: 0.65, metalness: 0.12 });
         const wMesh = new THREE.Mesh(wGeo, wMat);
-        wMesh.position.y = 0.28;
-        wMesh.visible = false;
-        group.add(wMesh);
+        wMesh.position.y = 0.28; wMesh.visible = false; group.add(wMesh);
         wedgeMeshes.push(wMesh);
       }
 
       const body = new THREE.Mesh(new THREE.ConeGeometry(0.4, 1.05, 12), clothMat);
-      body.position.y = 0.84;
-      body.castShadow = true;
-      group.add(body);
+      body.position.y = 0.84; body.castShadow = true; group.add(body);
 
       const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 14), skinMat);
-      head.position.y = 1.42;
-      head.castShadow = true;
-      group.add(head);
+      head.position.y = 1.42; head.castShadow = true; group.add(head);
 
       if (archetypeIdx === 0) {
         const helm = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.27, 0.26, 12), new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.8, roughness: 0.25 }));
-        helm.position.y = 1.5;
-        group.add(helm);
+        helm.position.y = 1.5; group.add(helm);
         const plume = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), clothMat);
-        plume.position.set(0, 1.72, -0.05);
-        group.add(plume);
+        plume.position.set(0, 1.72, -0.05); group.add(plume);
       } else if (archetypeIdx === 1) {
         const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.04, 16), clothMat);
-        brim.position.y = 1.62;
-        group.add(brim);
+        brim.position.y = 1.62; group.add(brim);
         const hat = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.52, 12), clothMat);
-        hat.position.y = 1.9;
-        group.add(hat);
+        hat.position.y = 1.9; group.add(hat);
       } else if (archetypeIdx === 2) {
         const crown = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.04, 8, 16), brassMat);
-        crown.rotation.x = Math.PI / 2;
-        crown.position.y = 1.63;
-        group.add(crown);
+        crown.rotation.x = Math.PI / 2; crown.position.y = 1.63; group.add(crown);
       } else {
         const hood = new THREE.Mesh(new THREE.SphereGeometry(0.27, 12, 10, 0, Math.PI * 2, 0, Math.PI * 0.65), clothMat);
-        hood.position.y = 1.46;
-        group.add(hood);
+        hood.position.y = 1.46; group.add(hood);
       }
 
       group.userData = { wedgeMeshes };
@@ -1687,6 +1972,10 @@ Return ONLY valid JSON matching the requested schema.`;
 
     function initScene() {
       const container = document.getElementById('canvas-container');
+      if (typeof THREE === 'undefined' || !container) {
+        throw new Error('Three.js eller #canvas-container mangler.');
+      }
+
       scene = new THREE.Scene();
       scene.background = new THREE.Color(0x040811);
 
@@ -1699,7 +1988,7 @@ Return ONLY valid JSON matching the requested schema.`;
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 0.94;
+      renderer.toneMappingExposure = 1.0;
       container.innerHTML = '';
       container.appendChild(renderer.domElement);
 
@@ -1713,12 +2002,12 @@ Return ONLY valid JSON matching the requested schema.`;
         controls.addEventListener('start', () => { autoOrbit = false; isCameraLerping = false; });
       }
 
-      // Moody candlelit base lighting
-      scene.add(new THREE.AmbientLight(0x281e18, 0.28));
-      scene.add(new THREE.HemisphereLight(0x4a5568, 0x1a0e08, 0.2));
+      // Dramatic ONE-SIDED (+X / +Z) lighting with moody opposite (-X / -Z) shadows
+      scene.add(new THREE.AmbientLight(0x281e18, 0.24));
+      scene.add(new THREE.HemisphereLight(0x526078, 0x1a0e08, 0.18));
 
-      const keyLight = new THREE.DirectionalLight(0xffcf91, 0.42);
-      keyLight.position.set(16, 26, 14);
+      const keyLight = new THREE.DirectionalLight(0xffcf91, 1.38);
+      keyLight.position.set(22, 24, 18);
       keyLight.castShadow = true;
       keyLight.shadow.mapSize.set(2048, 2048);
       keyLight.shadow.camera.left = -18;
@@ -1727,12 +2016,12 @@ Return ONLY valid JSON matching the requested schema.`;
       keyLight.shadow.camera.bottom = -18;
       scene.add(keyLight);
 
-      const rimLight = new THREE.DirectionalLight(0x3a527a, 0.22);
-      rimLight.position.set(-18, 14, -14);
+      const rimLight = new THREE.DirectionalLight(0x3a527a, 0.16);
+      rimLight.position.set(-20, 12, -16);
       scene.add(rimLight);
 
-      const accentPoint = new THREE.PointLight(0xffb463, 0.35, 32);
-      accentPoint.position.set(0, 10, 0);
+      const accentPoint = new THREE.PointLight(0xffb463, 0.42, 34);
+      accentPoint.position.set(6, 9, 6);
       scene.add(accentPoint);
 
       // Aged dark walnut table
@@ -1786,73 +2075,45 @@ Return ONLY valid JSON matching the requested schema.`;
         boardGroup.add(rivet);
       });
 
-      // Four miniature brass candlesticks with wax pillars, glowing cores, animated flames & warm flickering PointLights
-      candleLights = [];
-      const holderMat = new THREE.MeshStandardMaterial({ color: 0xb88635, metalness: 0.85, roughness: 0.28 });
-      const waxMat = new THREE.MeshStandardMaterial({ color: 0xe6d4b3, roughness: 0.88, metalness: 0.02 });
-      const flameMat = new THREE.MeshBasicMaterial({ color: 0xffd27d });
-      const flameCoreMat = new THREE.MeshBasicMaterial({ color: 0xfff6d6 });
+      // Sculpted antique brass side pull handles on ±X edges
+      try {
+        const handleMat = new THREE.MeshStandardMaterial({ color: 0xc9963e, metalness: 0.86, roughness: 0.24 });
+        [-1, 1].forEach(side => {
+          const hg = new THREE.Group();
+          hg.position.set(side * 13.32, -0.1, 0);
+          hg.rotation.y = side === 1 ? Math.PI / 2 : -Math.PI / 2;
 
-      const candleOffsets = [
-        [-15.2, -15.2],
-        [15.2, -15.2],
-        [-15.2, 15.2],
-        [15.2, 15.2]
-      ];
-      candleOffsets.forEach(([cx, cz], idx) => {
-        const candleGroup = new THREE.Group();
-        candleGroup.position.set(cx, -0.45, cz);
+          const plate = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.56, 0.18), handleMat);
+          hg.add(plate);
 
-        const saucer = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.12, 0.22, 20), holderMat);
-        saucer.position.y = 0.11;
-        saucer.castShadow = true;
-        saucer.receiveShadow = true;
-        candleGroup.add(saucer);
+          [-1.85, -0.75, 0.75, 1.85].forEach(rx => {
+            const rv = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 8), brassTrimMat);
+            rv.position.set(rx, 0, 0.11);
+            hg.add(rv);
+          });
 
-        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.42, 0.65, 14), holderMat);
-        stem.position.y = 0.52;
-        stem.castShadow = true;
-        candleGroup.add(stem);
+          [-1.25, 1.25].forEach(px => {
+            const post = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.42, 12), handleMat);
+            post.rotation.x = Math.PI / 2;
+            post.position.set(px, 0, 0.28);
+            hg.add(post);
+          });
 
-        const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.4, 0.24, 16), holderMat);
-        cup.position.y = 0.92;
-        candleGroup.add(cup);
+          const bail = new THREE.Mesh(new THREE.TorusGeometry(1.25, 0.13, 12, 24, Math.PI), handleMat);
+          bail.position.set(0, -0.05, 0.46);
+          bail.rotation.x = Math.PI * 0.72;
+          hg.add(bail);
 
-        const waxH = 1.65 + (idx % 2) * 0.35;
-        const wax = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.44, waxH, 16), waxMat);
-        wax.position.y = 1.0 + waxH / 2;
-        wax.castShadow = true;
-        candleGroup.add(wax);
+          const swell = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.42, 12), brassTrimMat);
+          swell.rotation.z = Math.PI / 2;
+          swell.position.set(0, -0.82, 1.12);
+          hg.add(swell);
 
-        const wick = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.03, 0.03, 0.22, 6),
-          new THREE.MeshBasicMaterial({ color: 0x1a110b })
-        );
-        wick.position.y = 1.0 + waxH + 0.08;
-        candleGroup.add(wick);
-
-        const flame = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.58, 12), flameMat);
-        flame.position.y = 1.0 + waxH + 0.42;
-        candleGroup.add(flame);
-
-        const core = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), flameCoreMat);
-        core.position.y = 1.0 + waxH + 0.32;
-        candleGroup.add(core);
-
-        const cLight = new THREE.PointLight(0xff9c3b, 1.35, 34, 1.45);
-        cLight.position.set(cx, 1.0 + waxH + 0.65 - 0.45, cz);
-        scene.add(cLight);
-
-        candleLights.push({
-          light: cLight,
-          flame,
-          core,
-          baseIntensity: 1.35,
-          phase: idx * 1.9 + Math.random() * 2
+          boardGroup.add(hg);
         });
-
-        scene.add(candleGroup);
-      });
+      } catch (err) {
+        console.warn('Handle construction warning:', err);
+      }
 
       // Square full-grain midnight-blue leather playing deck with bump map
       const leatherBump = createLeatherBumpTexture();
@@ -1870,6 +2131,226 @@ Return ONLY valid JSON matching the requested schema.`;
       surface.receiveShadow = true;
       boardGroup.add(surface);
 
+      // Greco-Roman antique-gold inlays across all 4 corners + interior circle wedge sectors + 48-unit meander frieze
+      try {
+        const ringTex = createGrecoRomanArtTexture('innerRing');
+        const ringMesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(18.6, 18.6),
+          new THREE.MeshStandardMaterial({
+            map: ringTex,
+            transparent: true,
+            opacity: 0.92,
+            metalness: 0.78,
+            roughness: 0.32,
+            depthWrite: false
+          })
+        );
+        ringMesh.rotation.x = -Math.PI / 2;
+        ringMesh.position.y = 0.252;
+        boardGroup.add(ringMesh);
+
+        const cornerDefs = [
+          { x: -9.5, z: -9.5, v: 'owl', label: 'ΓΝΩΘΙ ΣΑΥΤΟΝ' },
+          { x: 9.5, z: -9.5, v: 'aquila', label: 'SAPIENTIA' },
+          { x: -9.5, z: 9.5, v: 'lyre', label: 'CARPE DIEM' },
+          { x: 9.5, z: 9.5, v: 'amphora', label: 'VENI·VIDI·VICI' }
+        ];
+        cornerDefs.forEach(cd => {
+          const tex = createGrecoRomanArtTexture(cd.v, cd.label);
+          const m = new THREE.Mesh(
+            new THREE.PlaneGeometry(4.4, 4.4),
+            new THREE.MeshStandardMaterial({
+              map: tex,
+              transparent: true,
+              opacity: 0.88,
+              metalness: 0.76,
+              roughness: 0.32,
+              depthWrite: false
+            })
+          );
+          m.rotation.x = -Math.PI / 2;
+          m.position.set(cd.x, 0.251, cd.z);
+          boardGroup.add(m);
+        });
+
+        const wedgeVariants = [
+          { v: 'owl', label: 'I' },
+          { v: 'column', label: 'II' },
+          { v: 'lyre', label: 'III' },
+          { v: 'sunburst', label: 'IV' },
+          { v: 'amphora', label: 'V' },
+          { v: 'aquila', label: 'VI' }
+        ];
+        wedgeVariants.forEach((wv, idx) => {
+          const ang = (idx / 6) * Math.PI * 2 + Math.PI / 6;
+          const r = 5.45;
+          const tex = createGrecoRomanArtTexture(wv.v, wv.label);
+          const wm = new THREE.Mesh(
+            new THREE.PlaneGeometry(2.65, 2.65),
+            new THREE.MeshStandardMaterial({
+              map: tex,
+              transparent: true,
+              opacity: 0.85,
+              metalness: 0.78,
+              roughness: 0.3,
+              depthWrite: false
+            })
+          );
+          wm.rotation.x = -Math.PI / 2;
+          wm.position.set(Math.cos(ang) * r, 0.251, Math.sin(ang) * r);
+          boardGroup.add(wm);
+        });
+      } catch (err) {
+        console.warn('Greco-Roman inlay warning:', err);
+      }
+
+      // Distinct procedural color & bump textures for all 6 categories
+      try {
+        categoryTextureSet = createCategoryTextures();
+      } catch (err) {
+        console.warn('Category texture warning:', err);
+        categoryTextureSet = [];
+      }
+
+      // Recessed brass-framed front category legend plaque on the +Z mahogany rim
+      try {
+        categoryPlaqueCanvas = document.createElement('canvas');
+        categoryPlaqueCanvas.width = 1024;
+        categoryPlaqueCanvas.height = 180;
+        categoryPlaqueTexture = new THREE.CanvasTexture(categoryPlaqueCanvas);
+        drawCategoryPlaqueTexture(playerLangs[0] || 'no');
+
+        const plaqueFrame = new THREE.Mesh(new THREE.BoxGeometry(15.6, 0.16, 2.95), brassTrimMat);
+        plaqueFrame.position.set(0, 0.24, 13.05);
+        boardGroup.add(plaqueFrame);
+
+        const plaqueFace = new THREE.Mesh(
+          new THREE.PlaneGeometry(15.1, 2.62),
+          new THREE.MeshStandardMaterial({
+            map: categoryPlaqueTexture,
+            roughness: 0.38,
+            metalness: 0.22
+          })
+        );
+        plaqueFace.rotation.x = -Math.PI / 2;
+        plaqueFace.position.set(0, 0.33, 13.05);
+        boardGroup.add(plaqueFace);
+      } catch (err) {
+        console.warn('Category plaque warning:', err);
+      }
+
+      // Realistic corner candlesticks with wax drips, charred wicks, multi-layered flames, halo sprites & ONE-SIDED (+X/+Z) stronger lights
+      try {
+        candleLights = [];
+        const holderMat = new THREE.MeshStandardMaterial({ color: 0xa8762d, metalness: 0.86, roughness: 0.26 });
+        const waxPoolMat = new THREE.MeshStandardMaterial({ color: 0xf4e6c8, roughness: 0.22, metalness: 0.04 });
+        const flameBaseMat = new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.72 });
+        const flameCoreMat = new THREE.MeshBasicMaterial({ color: 0xfff8dc });
+        const flameOuterMat = new THREE.MeshBasicMaterial({ color: 0xffb347, transparent: true, opacity: 0.92 });
+        const glowTex = createFlameGlowTexture();
+
+        const candleOffsets = [
+          [-15.2, -15.2, false],
+          [15.2, -15.2, true],
+          [-15.2, 15.2, false],
+          [15.2, 15.2, true]
+        ];
+        candleOffsets.forEach(([cx, cz, isBrightSide], idx) => {
+          const candleGroup = new THREE.Group();
+          candleGroup.position.set(cx, -0.45, cz);
+
+          const saucer = new THREE.Mesh(new THREE.CylinderGeometry(1.08, 1.24, 0.22, 24), holderMat);
+          saucer.position.y = 0.11; saucer.castShadow = true; saucer.receiveShadow = true;
+          candleGroup.add(saucer);
+
+          const lip = new THREE.Mesh(new THREE.TorusGeometry(1.06, 0.07, 10, 24), holderMat);
+          lip.rotation.x = Math.PI / 2; lip.position.y = 0.22;
+          candleGroup.add(lip);
+
+          const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.44, 0.72, 16), holderMat);
+          stem.position.y = 0.56; stem.castShadow = true;
+          candleGroup.add(stem);
+
+          const collar = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.07, 10, 18), brassTrimMat);
+          collar.rotation.x = Math.PI / 2; collar.position.y = 0.72;
+          candleGroup.add(collar);
+
+          const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.42, 0.24, 18), holderMat);
+          cup.position.y = 0.96;
+          candleGroup.add(cup);
+
+          const waxH = 1.72 + (idx % 2) * 0.36;
+          const waxColor = idx % 2 === 0 ? 0xe8d8b7 : 0xdfd0ad;
+          const wax = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.43, 0.46, waxH, 20),
+            new THREE.MeshStandardMaterial({ color: waxColor, roughness: 0.76, metalness: 0.02 })
+          );
+          wax.position.y = 1.04 + waxH / 2; wax.castShadow = true;
+          candleGroup.add(wax);
+
+          const pool = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.38, 0.06, 18), waxPoolMat);
+          pool.position.y = 1.04 + waxH + 0.01;
+          candleGroup.add(pool);
+
+          // Organic vertical wax drips with droplet tips
+          for (let d = 0; d < 4; d++) {
+            const da = (d / 4) * Math.PI * 2 + idx * 0.6;
+            const dLen = 0.35 + ((d + idx) % 3) * 0.22;
+            const drip = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, dLen, 8), waxPoolMat);
+            drip.position.set(Math.cos(da) * 0.44, 1.04 + waxH - dLen / 2, Math.sin(da) * 0.44);
+            candleGroup.add(drip);
+            const dropTip = new THREE.Mesh(new THREE.SphereGeometry(0.052, 8, 8), waxPoolMat);
+            dropTip.position.set(Math.cos(da) * 0.44, 1.04 + waxH - dLen, Math.sin(da) * 0.44);
+            candleGroup.add(dropTip);
+          }
+
+          const wick = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.026, 0.03, 0.24, 6),
+            new THREE.MeshBasicMaterial({ color: 0x1a110b })
+          );
+          wick.position.y = 1.04 + waxH + 0.11;
+          candleGroup.add(wick);
+
+          const fBase = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), flameBaseMat);
+          fBase.position.y = 1.04 + waxH + 0.26;
+          candleGroup.add(fBase);
+
+          const flame = new THREE.Mesh(new THREE.ConeGeometry(0.21, 0.62, 14), flameOuterMat);
+          flame.position.y = 1.04 + waxH + 0.48;
+          candleGroup.add(flame);
+
+          const core = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), flameCoreMat);
+          core.position.y = 1.04 + waxH + 0.35;
+          candleGroup.add(core);
+
+          const halo = new THREE.Sprite(
+            new THREE.SpriteMaterial({ map: glowTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: isBrightSide ? 0.92 : 0.62 })
+          );
+          halo.scale.set(isBrightSide ? 2.9 : 2.1, isBrightSide ? 2.9 : 2.1, 1);
+          halo.position.y = 1.04 + waxH + 0.48;
+          candleGroup.add(halo);
+
+          // Stronger light ONLY on the +X / +Z side candles
+          const baseIntensity = isBrightSide ? 2.35 : 0.95;
+          const dist = isBrightSide ? 48 : 26;
+          const cLight = new THREE.PointLight(0xffa442, baseIntensity, dist, 1.35);
+          cLight.position.set(cx, 1.04 + waxH + 0.65 - 0.45, cz);
+          scene.add(cLight);
+
+          candleLights.push({
+            light: cLight,
+            flame,
+            core,
+            halo,
+            baseIntensity,
+            phase: idx * 1.9 + Math.random() * 2
+          });
+          scene.add(candleGroup);
+        });
+      } catch (err) {
+        console.warn('Candle construction warning:', err);
+      }
+
       buildBoardGraph();
 
       highlightMeshes = [];
@@ -1886,13 +2367,18 @@ Return ONLY valid JSON matching the requested schema.`;
           n.mesh = hub;
         } else {
           const rad = n.type === 'hq' ? 1.05 : 0.72;
+          const texEntry = categoryTextureSet[n.catIdx];
+          const tileMat = new THREE.MeshStandardMaterial({
+            color: texEntry ? 0xffffff : CATEGORIES[n.catIdx].color,
+            map: texEntry ? texEntry.colorTex : null,
+            bumpMap: texEntry ? texEntry.bumpTex : null,
+            bumpScale: 0.035,
+            roughness: n.catIdx === 3 ? 0.38 : 0.72,
+            metalness: n.catIdx === 3 ? 0.38 : 0.1
+          });
           const tile = new THREE.Mesh(
             new THREE.CylinderGeometry(rad, rad + 0.05, n.type === 'hq' ? 0.2 : 0.14, 24),
-            new THREE.MeshStandardMaterial({
-              color: CATEGORIES[n.catIdx].color,
-              roughness: 0.78,
-              metalness: 0.08
-            })
+            tileMat
           );
           tile.position.set(n.x, 0.27, n.z);
           tile.receiveShadow = true;
@@ -1963,6 +2449,7 @@ Return ONLY valid JSON matching the requested schema.`;
       });
 
       window.addEventListener('resize', () => {
+        if (!camera || !renderer) return;
         camera.aspect = window.innerWidth / window.innerHeight;
         camera.updateProjectionMatrix();
         renderer.setSize(window.innerWidth, window.innerHeight);
@@ -1979,12 +2466,7 @@ Return ONLY valid JSON matching the requested schema.`;
         m.position.set(x, y, z);
         const a = Math.random() * Math.PI * 2;
         const sp = 1.5 + Math.random() * 2.5;
-        m.userData = {
-          vx: Math.cos(a) * sp,
-          vy: 2.5 + Math.random() * 2.8,
-          vz: Math.sin(a) * sp,
-          life: 1.0
-        };
+        m.userData = { vx: Math.cos(a) * sp, vy: 2.5 + Math.random() * 2.8, vz: Math.sin(a) * sp, life: 1.0 };
         scene.add(m);
         particles.push(m);
       }
@@ -1994,18 +2476,20 @@ Return ONLY valid JSON matching the requested schema.`;
       requestAnimationFrame(animate);
       const t = performance.now() * 0.001;
 
-      if (autoOrbit && phase === 'setup') {
+      if (camera && autoOrbit && phase === 'setup') {
         camera.position.x = Math.sin(t * 0.14) * 23;
         camera.position.z = Math.cos(t * 0.14) * 23;
         camera.position.y = 19.5;
         camera.lookAt(0, 0, 0);
-      } else if (isCameraLerping) {
+      } else if (camera && isCameraLerping) {
         camera.position.lerp(targetCamPos, 0.06);
-        if (controls) controls.target.lerp(targetLookAt, 0.06);
+        if (controls && controls.target) controls.target.lerp(targetLookAt, 0.06);
         if (camera.position.distanceTo(targetCamPos) < 0.2) isCameraLerping = false;
       }
 
-      if (controls && !(autoOrbit && phase === 'setup')) controls.update();
+      if (controls && typeof controls.update === 'function' && !(autoOrbit && phase === 'setup')) {
+        controls.update();
+      }
 
       highlightMeshes.forEach((hl, id) => {
         if (hl && hl.visible) {
@@ -2028,18 +2512,29 @@ Return ONLY valid JSON matching the requested schema.`;
         }
       }
 
-      // Organic candle flame & light flicker
+      // Organic candle flame & halo flicker
       candleLights.forEach((c) => {
-        const f1 = Math.sin(t * 7.5 + c.phase) * 0.1;
-        const f2 = Math.sin(t * 14.3 + c.phase * 1.7) * 0.06;
+        if (!c || !c.light) return;
+        const f1 = Math.sin(t * 7.5 + c.phase) * 0.11;
+        const f2 = Math.sin(t * 14.3 + c.phase * 1.7) * 0.065;
         const flicker = 1 + f1 + f2;
         c.light.intensity = c.baseIntensity * flicker;
-        c.flame.scale.set(0.94 + Math.abs(f2), 0.92 + flicker * 0.12, 0.94 + Math.abs(f1));
-        c.flame.rotation.z = f2 * 0.9;
-        c.core.scale.setScalar(0.92 + Math.abs(f1) * 0.6);
+        if (c.flame && c.flame.scale && c.flame.rotation) {
+          c.flame.scale.set(0.94 + Math.abs(f2), 0.92 + flicker * 0.14, 0.94 + Math.abs(f1));
+          c.flame.rotation.z = f2 * 0.9;
+        }
+        if (c.core && c.core.scale) {
+          c.core.scale.setScalar(0.92 + Math.abs(f1) * 0.65);
+        }
+        if (c.halo && c.halo.scale) {
+          const hs = (c.baseIntensity > 1.5 ? 2.9 : 2.1) * (0.94 + flicker * 0.08);
+          c.halo.scale.set(hs, hs, 1);
+        }
       });
 
-      renderer.render(scene, camera);
+      if (renderer && scene && camera) {
+        renderer.render(scene, camera);
+      }
     }
 
     // ==================== GAME LOGIC ====================
@@ -2060,26 +2555,65 @@ Return ONLY valid JSON matching the requested schema.`;
       return result;
     }
 
+    function findSafeDiePosition() {
+      const candidates = [
+        { x: 0, z: 0 },
+        { x: 3.4, z: 3.4 },
+        { x: -3.4, z: 3.4 },
+        { x: 3.4, z: -3.4 },
+        { x: -3.4, z: -3.4 },
+        { x: 0, z: 4.8 },
+        { x: 0, z: -4.8 },
+        { x: 4.8, z: 0 },
+        { x: -4.8, z: 0 }
+      ];
+      const minClearance = 2.2;
+      for (let i = 0; i < candidates.length; i++) {
+        const c = candidates[i];
+        const safe = players.every(p => {
+          if (!p || !p.mesh) return true;
+          const dx = p.mesh.position.x - c.x;
+          const dz = p.mesh.position.z - c.z;
+          return Math.hypot(dx, dz) >= minClearance;
+        });
+        if (safe) return c;
+      }
+      return { x: 3.6, z: -3.6 };
+    }
+
     function rollDice() {
       if (phase !== 'roll') return;
       phase = 'rolling';
-      document.getElementById('btn-roll').disabled = true;
+      const rollBtn = document.getElementById('btn-roll');
+      if (rollBtn) rollBtn.disabled = true;
       sfxRoll();
 
       const roll = 1 + Math.floor(Math.random() * 6);
       currentRoll = roll;
-      dieMesh.visible = true;
+      const safePos = findSafeDiePosition();
+      if (dieMesh) {
+        dieMesh.position.set(safePos.x, 1.35, safePos.z);
+        dieMesh.visible = true;
+      }
+
       let ticks = 0;
       const iv = setInterval(() => {
-        dieMesh.rotation.x += 0.65;
-        dieMesh.rotation.y += 0.55;
-        dieMesh.position.y = 1.65 + Math.abs(Math.sin(ticks * 0.7)) * 1.1;
+        if (dieMesh) {
+          dieMesh.rotation.x += 0.65;
+          dieMesh.rotation.y += 0.55;
+          dieMesh.position.x = safePos.x;
+          dieMesh.position.z = safePos.z;
+          dieMesh.position.y = 1.65 + Math.abs(Math.sin(ticks * 0.7)) * 1.1;
+        }
         ticks++;
         if (ticks >= 12) {
           clearInterval(iv);
-          dieMesh.position.y = 1.25;
-          document.getElementById('dice-badge').textContent = `🎲 ${roll}`;
-          document.getElementById('dice-badge').classList.remove('hidden');
+          if (dieMesh) dieMesh.position.set(safePos.x, 1.25, safePos.z);
+          const badge = document.getElementById('dice-badge');
+          if (badge) {
+            badge.textContent = `🎲 ${roll}`;
+            badge.classList.remove('hidden');
+          }
           reachableNodeIds = computeReachable(players[currentPlayerIdx].nodeId, roll);
           reachableNodeIds.forEach(id => {
             if (highlightMeshes[id]) highlightMeshes[id].visible = true;
@@ -2089,6 +2623,7 @@ Return ONLY valid JSON matching the requested schema.`;
         }
       }, 65);
     }
+    window.rollDice = rollDice;
 
     function moveCurrentPlayerTo(targetId) {
       if (phase !== 'move' || !reachableNodeIds.has(targetId)) return;
@@ -2112,25 +2647,29 @@ Return ONLY valid JSON matching the requested schema.`;
     }
 
     function pickQuestion(lang, catKey) {
-      const bank = questionBank[lang] || questionBank.no || buildFallbackBankForLang(lang, selectedLocation);
-      const list = bank[catKey] || bank.loc || [];
-      const trackKey = `${lang}_${catKey}`;
-      if (!usedQuestions[trackKey]) usedQuestions[trackKey] = new Set();
-      const used = usedQuestions[trackKey];
+      if (!questionBank[lang]) questionBank[lang] = buildFallbackBankForLang(lang, selectedLocation);
+      if (!Array.isArray(questionBank[lang][catKey]) || questionBank[lang][catKey].length === 0) {
+        questionBank[lang][catKey] = buildFallbackBankForLang(lang, selectedLocation)[catKey] || [];
+      }
+      const list = questionBank[lang][catKey];
 
       let avail = [];
       for (let i = 0; i < list.length; i++) {
         const norm = (list[i].q || '').trim().toLowerCase();
-        if (!used.has(i) && !askedTextsSet.has(norm)) avail.push(i);
+        if (!askedTextsSet.has(norm)) avail.push(i);
       }
-      if (avail.length === 0) {
-        used.clear();
-        for (let i = 0; i < list.length; i++) avail.push(i);
+      const pickIdx = avail.length > 0
+        ? avail[Math.floor(Math.random() * avail.length)]
+        : Math.floor(Math.random() * list.length);
+
+      // Remove used question card immediately from the active pool
+      const qObj = list.splice(pickIdx, 1)[0];
+      if (qObj && qObj.q) {
+        askedTextsSet.add(qObj.q.trim().toLowerCase());
       }
-      const pickIdx = avail[Math.floor(Math.random() * avail.length)];
-      used.add(pickIdx);
-      const qObj = list[pickIdx];
-      askedTextsSet.add((qObj.q || '').trim().toLowerCase());
+
+      // Generate a brand-new replacement question in the background
+      generateReplacementQuestion(lang, catKey);
       return qObj;
     }
 
@@ -2219,6 +2758,7 @@ Return ONLY valid JSON matching the requested schema.`;
         if (!isCorrect && players.length > 1) {
           currentPlayerIdx = (currentPlayerIdx + 1) % players.length;
         }
+        drawCategoryPlaqueTexture(players[currentPlayerIdx]?.lang || 'no');
         phase = 'roll';
         setStatus(isCorrect ? `${p.name} får kaste på nytt!` : `${players[currentPlayerIdx].name} sin tur – kast terningen!`);
         updateHUD();
@@ -2247,9 +2787,7 @@ Return ONLY valid JSON matching the requested schema.`;
       setLoadingStatus(`Forbereder kategorier for ${selectedLocation}...`, 15);
 
       const uniqueLangs = [...new Set(players.map(p => p.lang))];
-      if (uniqueLangs.length === 0) {
-        uniqueLangs.push('no');
-      }
+      if (uniqueLangs.length === 0) uniqueLangs.push('no');
 
       questionBank = {};
       usedQuestions = {};
@@ -2276,8 +2814,7 @@ Return ONLY valid JSON matching the requested schema.`;
           }
         } catch (err) {
           console.error('Feil i loadAllLanguages:', err);
-          const msg = `[${label}]\n${err?.message || String(err)}`;
-          errorMessages.push(msg);
+          errorMessages.push(`[${label}]\n${err?.message || String(err)}`);
           setLoadingStatus(`Feil for ${label}`, pctStart);
           await new Promise(r => setTimeout(r, 600));
           questionBank[lc] = buildFallbackBankForLang(lc, selectedLocation);
@@ -2326,16 +2863,10 @@ Return ONLY valid JSON matching the requested schema.`;
         const oz = (i < 2 ? -0.45 : 0.45);
         mesh.position.set(ox, 0.32, oz);
         if (boardGroup) boardGroup.add(mesh);
-        players.push({
-          id: i,
-          name,
-          lang,
-          nodeId: 0,
-          wedges: new Set(),
-          score: 0,
-          mesh
-        });
+        players.push({ id: i, name, lang, nodeId: 0, wedges: new Set(), score: 0, mesh });
       }
+
+      drawCategoryPlaqueTexture(players[0]?.lang || 'no');
 
       const startOverlay = document.getElementById('start-overlay');
       if (startOverlay) {
@@ -2367,6 +2898,7 @@ Return ONLY valid JSON matching the requested schema.`;
       locInput.addEventListener('input', () => {
         selectedLocation = locInput.value.trim() || 'Lokalhistorie';
         document.getElementById('loc-preview').innerHTML = `Kategori 1: <strong class="text-amber-300">${selectedLocation}</strong>`;
+        drawCategoryPlaqueTexture(playerLangs[0] || 'no');
       });
 
       const ageMin = document.getElementById('age-min');
@@ -2489,7 +3021,6 @@ Return ONLY valid JSON matching the requested schema.`;
         autoOrbit = true;
       });
 
-      // PWA Install Button & Modal (inside start menu)
       const installModal = document.getElementById('install-modal');
       const handleInstallClick = async () => {
         if (deferredInstallPrompt) {
@@ -2511,7 +3042,6 @@ Return ONLY valid JSON matching the requested schema.`;
       document.getElementById('btn-ok-install-modal')?.addEventListener('click', closeModal);
       installModal?.addEventListener('click', (e) => { if (e.target === installModal) closeModal(); });
 
-      // Dismissible AI Error Box (only closes when user clicks X or Lukk)
       const aiErrBox = document.getElementById('ai-error-box');
       const closeAiErr = () => { if (aiErrBox) aiErrBox.classList.add('hidden'); };
       document.getElementById('btn-close-ai-error')?.addEventListener('click', closeAiErr);
@@ -2569,4 +3099,4 @@ Return ONLY valid JSON matching the requested schema.`;
   })();
   </script>
 </body>
-</html>
+</html
