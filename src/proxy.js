@@ -1,4 +1,4 @@
-const UPSTREAM_TIMEOUT_MS = 19000;
+const DEFAULT_TIMEOUT_MS = 19000;
 const FALLBACK_MODEL = "gemini-3.5-flash-lite";
 const ALLOWED_THINKING_LEVELS = new Set(["minimal", "low", "medium", "high"]);
 
@@ -6,6 +6,13 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const configuredModel = (env.GEMINI_MODEL || "gemini-helium").trim();
+
+    const parsedTimeout = Number.parseInt(env.GEMINI_TIMEOUT, 10);
+    const upstreamTimeoutMs =
+      Number.isFinite(parsedTimeout) && parsedTimeout > 0
+        ? parsedTimeout
+        : DEFAULT_TIMEOUT_MS;
+
     const rawThinkingLevel = (
       env.GEMINI_THINKING_LEVEL ||
       env.GEMMINI_THINKING_LEVEL ||
@@ -21,7 +28,8 @@ export default {
       "Access-Control-Allow-Origin": url.origin,
       "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
-      "Access-Control-Expose-Headers": "X-Gemini-Model, X-Gemini-Thinking-Level",
+      "Access-Control-Expose-Headers":
+        "X-Gemini-Model, X-Gemini-Thinking-Level, X-Gemini-Timeout-Ms",
     };
 
     const jsonResponse = (payload, status = 200, extraHeaders = {}) =>
@@ -48,12 +56,13 @@ export default {
       });
     }
 
-    // 2. Expose active model and thinking level to the frontend (safe, no secrets)
+    // 2. Expose active model, thinking level, and timeout to the frontend (safe, no secrets)
     if (url.pathname === "/api/config" && request.method === "GET") {
       return jsonResponse({
         model: configuredModel,
         fallbackModel: FALLBACK_MODEL,
         thinkingLevel: configuredThinkingLevel,
+        timeoutMs: upstreamTimeoutMs,
       });
     }
 
@@ -77,7 +86,7 @@ export default {
       const model = requestedModel || configuredModel;
 
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
+      const timeoutId = setTimeout(() => controller.abort(), upstreamTimeoutMs);
 
       try {
         const rawBody = await request.text();
@@ -110,7 +119,10 @@ export default {
         });
 
         const responseText = await upstream.text();
-        const extraHeaders = { "X-Gemini-Model": model };
+        const extraHeaders = {
+          "X-Gemini-Model": model,
+          "X-Gemini-Timeout-Ms": String(upstreamTimeoutMs),
+        };
         if (configuredThinkingLevel) {
           extraHeaders["X-Gemini-Thinking-Level"] = configuredThinkingLevel;
         }
@@ -120,11 +132,15 @@ export default {
         if (err.name === "AbortError") {
           return jsonResponse(
             {
-              error: `Upstream timeout after ${UPSTREAM_TIMEOUT_MS / 1000}s`,
+              error: `Upstream timeout after ${upstreamTimeoutMs / 1000}s`,
               model,
+              timeoutMs: upstreamTimeoutMs,
             },
             504,
-            { "X-Gemini-Model": model }
+            {
+              "X-Gemini-Model": model,
+              "X-Gemini-Timeout-Ms": String(upstreamTimeoutMs),
+            }
           );
         }
 
@@ -135,7 +151,10 @@ export default {
             details: err.message,
           },
           502,
-          { "X-Gemini-Model": model }
+          {
+            "X-Gemini-Model": model,
+            "X-Gemini-Timeout-Ms": String(upstreamTimeoutMs),
+          }
         );
       } finally {
         clearTimeout(timeoutId);
