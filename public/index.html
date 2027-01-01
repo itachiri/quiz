@@ -63,7 +63,6 @@
       background-image:
         repeating-linear-gradient(92deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 1px, transparent 1px, transparent 3px),
         radial-gradient(ellipse at 25% 15%, rgba(255, 246, 198, 0.45), transparent 55%),
-        url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E"),
         linear-gradient(180deg, #f7df94 0%, #d7a347 46%, #b27822 100%);
       border: 1px solid #fce7a2;
       box-shadow: inset 0 1px 0 rgba(255, 250, 224, 0.72), inset 0 -1px 2px rgba(84, 46, 9, 0.45), 0 3px 0 #3f2109, 0 8px 20px rgba(0, 0, 0, 0.55);
@@ -79,7 +78,7 @@
       box-shadow: inset 0 2px 4px rgba(74, 38, 6, 0.55), 0 1px 0 #3f2109, 0 3px 8px rgba(0, 0, 0, 0.48);
     }
 
-    /* Deep Midnight-Velvet / Embossed Leatherette Secondary Button */
+    /* Deep Midnight-Velvet Secondary Button */
     .btn-velvet {
       color: #e7dcc7;
       background-image:
@@ -100,7 +99,7 @@
       box-shadow: inset 0 2px 4px rgba(0,0,0,0.55), 0 0 0 #050a14;
     }
 
-    /* Active Selected Toggle (Antique Gold Embossed Trim) */
+    /* Active Selected Toggle */
     .btn-velvet-active {
       color: #241304;
       text-shadow: 0 1px 0 rgba(255, 244, 200, 0.45);
@@ -169,9 +168,7 @@
       font-size: 11px;
       font-weight: 800;
       color: #2b1808;
-      background-image:
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.14) 0px, rgba(255,255,255,0.14) 1px, transparent 1px, transparent 3px),
-        linear-gradient(145deg, #f9e4a2 0%, #d4a04a 52%, #9a681e 100%);
+      background-image: linear-gradient(145deg, #f9e4a2 0%, #d4a04a 52%, #9a681e 100%);
       border: 1px solid #fef08a;
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 1px 2px rgba(0,0,0,0.5);
     }
@@ -231,103 +228,38 @@
     ::-webkit-scrollbar-track { background: rgba(15,23,42,0.4); }
     ::-webkit-scrollbar-thumb { background: rgba(217,169,98,0.45); border-radius: 999px; }
 
-    /* Landscape / Horizontal Mode: Dock menus & HUD text to left & right sides */
+    /* Landscape / Horizontal Mode */
     @media (orientation: landscape) {
-      #hud-header {
-        inset: 0;
-        pointer-events: none;
-      }
+      #hud-header { inset: 0; pointer-events: none; }
       #hud-left-rail {
-        position: fixed;
-        top: 0.75rem;
-        left: 0.75rem;
-        bottom: 0.75rem;
-        width: 11.5rem;
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        justify-content: flex-start;
-        gap: 0.45rem;
-        overflow-y: auto;
-        pointer-events: auto;
+        position: fixed; top: 0.75rem; left: 0.75rem; bottom: 0.75rem; width: 11.5rem;
+        display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+        gap: 0.45rem; overflow-y: auto; pointer-events: auto;
       }
-      #scorecards {
-        flex-direction: column;
-        flex-wrap: nowrap;
-        width: 100%;
-      }
+      #scorecards { flex-direction: column; flex-wrap: nowrap; width: 100%; }
       #hud-right-rail {
-        position: fixed;
-        top: 0.75rem;
-        right: 0.75rem;
-        width: 13.5rem;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 0.5rem;
-        pointer-events: auto;
+        position: fixed; top: 0.75rem; right: 0.75rem; width: 13.5rem;
+        display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; pointer-events: auto;
       }
-      #hud-center-group {
-        align-items: flex-end !important;
-        width: 100% !important;
-      }
-      #hud-action-group {
-        justify-content: flex-end;
-        flex-wrap: wrap;
-      }
+      #hud-center-group { align-items: flex-end !important; width: 100% !important; }
+      #hud-action-group { justify-content: flex-end; flex-wrap: wrap; }
       #hud-bottom-dock {
-        left: auto !important;
-        right: 0.75rem !important;
-        bottom: 0.75rem !important;
-        transform: none !important;
-        align-items: flex-end !important;
-        width: 13.5rem;
+        left: auto !important; right: 0.75rem !important; bottom: 0.75rem !important;
+        transform: none !important; align-items: flex-end !important; width: 13.5rem;
       }
-      #hud-bottom-dock #status-msg {
-        text-align: right;
-        max-width: 13.5rem;
-        border-radius: 0.75rem;
-      }
-      #toast-msg {
-        left: 0.75rem !important;
-        bottom: 0.75rem !important;
-        transform: none !important;
-        max-width: 14rem;
-      }
+      #hud-bottom-dock #status-msg { text-align: right; max-width: 13.5rem; border-radius: 0.75rem; }
+      #toast-msg { left: 0.75rem !important; bottom: 0.75rem !important; transform: none !important; max-width: 14rem; }
       #question-panel {
-        top: 50% !important;
-        bottom: auto !important;
-        right: 0.75rem !important;
-        transform: translateY(-50%) !important;
-        width: min(360px, 34vw) !important;
-        max-height: 92vh !important;
+        top: 50% !important; bottom: auto !important; right: 0.75rem !important;
+        transform: translateY(-50%) !important; width: min(360px, 34vw) !important; max-height: 92vh !important;
       }
-      #start-overlay {
-        align-items: center;
-        padding: 0.5rem 0.75rem;
-      }
-      #start-overlay .pub-panel-transparent {
-        max-width: 56rem;
-        padding: 0.85rem 1rem;
-      }
-      #start-overlay .start-grid-landscape {
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 0.5rem;
-      }
-      #start-overlay .start-age-span {
-        grid-column: span 2 / span 2 !important;
-      }
-      #start-overlay .start-diff-span {
-        grid-column: span 1 / span 1 !important;
-      }
-      #player-inputs {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.4rem;
-      }
-      #player-inputs > div {
-        margin-top: 0 !important;
-      }
+      #start-overlay { align-items: center; padding: 0.5rem 0.75rem; }
+      #start-overlay .pub-panel-transparent { max-width: 56rem; padding: 0.85rem 1rem; }
+      #start-overlay .start-grid-landscape { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 0.5rem; }
+      #start-overlay .start-age-span { grid-column: span 2 / span 2 !important; }
+      #start-overlay .start-diff-span { grid-column: span 1 / span 1 !important; }
+      #player-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
+      #player-inputs > div { margin-top: 0 !important; }
     }
   </style>
 </head>
@@ -341,27 +273,23 @@
     <span id="webgl-error-msg">WebGL eller Three.js kunne ikke lastes.</span>
   </div>
 
-  <!-- PERSISTENT DISMISSIBLE AI ERROR BOX (Stays visible until user clicks X / Lukk) -->
+  <!-- PERSISTENT DISMISSIBLE AI ERROR BOX -->
   <div id="ai-error-box" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-lg w-[94%] bg-red-950/95 backdrop-blur-md border border-red-400/80 text-red-50 rounded-2xl p-4 shadow-2xl pointer-events-auto">
     <div class="flex items-start justify-between gap-3 mb-2">
       <div class="flex items-center gap-2">
         <span class="text-lg">⚠️</span>
         <strong class="font-serif-royal text-sm sm:text-base font-extrabold text-amber-200 tracking-wide">AI-feil ved generering</strong>
       </div>
-      <button id="btn-close-ai-error" type="button" aria-label="Lukk feilmelding" class="btn-velvet px-2.5 py-1 rounded-lg text-xs font-extrabold text-amber-200 border-red-400/50 hover:border-red-300">
-        ✕
-      </button>
+      <button id="btn-close-ai-error" type="button" aria-label="Lukk feilmelding" class="btn-velvet px-2.5 py-1 rounded-lg text-xs font-extrabold text-amber-200 border-red-400/50 hover:border-red-300">✕</button>
     </div>
     <p class="text-[11px] text-red-100/85 mb-2">Spillet falt tilbake til reservebanken for berørte språk. Denne meldingen blir stående til du lukker den:</p>
     <pre id="ai-error-details" class="max-h-48 overflow-y-auto whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed bg-slate-950/80 border border-red-500/40 rounded-xl p-3 text-red-200 select-text"></pre>
     <div class="mt-3 flex justify-end">
-      <button id="btn-ok-ai-error" type="button" class="btn-brass px-4 py-1.5 rounded-xl text-xs font-extrabold">
-        Lukk
-      </button>
+      <button id="btn-ok-ai-error" type="button" class="btn-brass px-4 py-1.5 rounded-xl text-xs font-extrabold">Lukk</button>
     </div>
   </div>
 
-  <!-- START OVERLAY (Transparent Glassmorphic Menu Floating Directly Over Candlelit 3D Board) -->
+  <!-- START OVERLAY -->
   <div id="start-overlay" style="display: flex; pointer-events: auto;" class="fixed inset-0 z-20 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="pub-panel-transparent w-full max-w-xl rounded-2xl p-4 sm:p-5 my-auto relative pointer-events-auto">
       <div class="text-center mb-3 relative">
@@ -372,7 +300,7 @@
           Italo's Trivia game
         </h1>
         <div class="inline-flex items-center gap-1.5 mt-1 px-2.5 py-0.5 rounded-full bg-slate-950/55 border border-amber-400/25 text-amber-200/80 text-[10px] font-semibold tracking-wide">
-          <span>Versjon: 01.01.2027 16:15</span>
+          <span>Versjon: 01.01.2027 16:52</span>
         </div>
         <p class="text-[11px] sm:text-xs text-amber-100/80 mt-1">Skreddersydde spørsmål med AI • 4 språk • 3D eventyrfigurer</p>
       </div>
@@ -423,12 +351,8 @@
 
       <!-- Mode & Count -->
       <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
-        <button id="mode-group" type="button" class="btn-velvet-active px-3 py-1 rounded-xl text-[11px] font-bold pointer-events-auto">
-          Gruppe (2–4)
-        </button>
-        <button id="mode-solo" type="button" class="btn-velvet px-3 py-1 rounded-xl text-[11px] font-bold pointer-events-auto">
-          Solo-modus
-        </button>
+        <button id="mode-group" type="button" class="btn-velvet-active px-3 py-1 rounded-xl text-[11px] font-bold pointer-events-auto">Gruppe (2–4)</button>
+        <button id="mode-solo" type="button" class="btn-velvet px-3 py-1 rounded-xl text-[11px] font-bold pointer-events-auto">Solo-modus</button>
         <div id="player-count-row" class="flex items-center gap-1 ml-1">
           <button type="button" data-count="2" class="count-btn btn-velvet px-2.5 py-1 rounded-lg text-[11px] font-bold pointer-events-auto">2</button>
           <button type="button" data-count="3" class="count-btn btn-velvet px-2.5 py-1 rounded-lg text-[11px] font-bold pointer-events-auto">3</button>
@@ -439,9 +363,7 @@
       <!-- Player Names Header -->
       <div class="flex items-center justify-between mb-1.5">
         <span class="text-[10px] uppercase tracking-wider text-amber-300/85 font-bold">Deltakere &amp; språk (🇳🇴 🇳🇱 🇮🇹 🇬🇧)</span>
-        <button id="btn-shuffle-names" type="button" class="btn-velvet text-[10px] font-bold text-amber-200 px-2.5 py-1 rounded-lg pointer-events-auto">
-          ↻ Nye navn
-        </button>
+        <button id="btn-shuffle-names" type="button" class="btn-velvet text-[10px] font-bold text-amber-200 px-2.5 py-1 rounded-lg pointer-events-auto">↻ Nye navn</button>
       </div>
       <div id="player-inputs" class="space-y-1.5 mb-3"></div>
 
@@ -451,13 +373,13 @@
           Avansert: Valgfri Gemini API-nøkkel
         </summary>
         <div class="mt-2">
-          <input id="input-api-key" type="password" placeholder="La stå tom for Cloudflare /api/gemini-proxy..."
+          <input id="input-api-key" type="password" placeholder="La stå tom for Cloudflare /api/gemini..."
             class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/75 border border-amber-400/30 text-amber-50 text-xs focus:outline-none focus:border-amber-300 pointer-events-auto" />
-          <p class="text-[10px] text-amber-200/60 mt-1">Brukes kun hvis du kjører filen lokalt uten Cloudflare Worker-proxy.</p>
+          <p class="text-[10px] text-amber-200/60 mt-1">Brukes kun hvis du kjører filen lokalt uten proxy.</p>
         </div>
       </details>
 
-      <!-- Action Row: Start + Install cleanly inside the start menu -->
+      <!-- Action Row -->
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
         <button id="start-btn" type="button" class="btn-brass flex-1 py-3 rounded-xl font-extrabold text-base pointer-events-auto">
           Generer &amp; Start spill 🎲
@@ -469,7 +391,7 @@
     </div>
   </div>
 
-  <!-- 2D CARTOON FAIRY LOADING OVERLAY (Hidden by default) -->
+  <!-- 2D CARTOON FAIRY LOADING OVERLAY -->
   <div id="loading-overlay" style="display: none;" class="fixed inset-0 z-40 flex flex-col items-center justify-center bg-[#060d1f]/80 backdrop-blur-md">
     <div class="fairy-float">
       <svg width="220" height="220" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="2D tegnet fe">
@@ -533,7 +455,7 @@
     </div>
   </div>
 
-  <!-- SLIM NON-OVERLAPPING RESPONSIVE TOP HUD (Hidden until game starts) -->
+  <!-- SLIM RESPONSIVE TOP HUD -->
   <div id="hud-layer" class="hidden fixed inset-0 pointer-events-none" style="z-index: 15;">
     <header id="hud-header" class="fixed top-0 left-0 right-0 z-20 flex flex-wrap items-start justify-between gap-2 p-2 sm:p-3 pointer-events-none">
       <div id="hud-left-rail" class="pointer-events-auto order-1">
@@ -541,16 +463,10 @@
       </div>
       <div id="hud-right-rail" class="flex flex-col sm:flex-row items-end sm:items-start gap-2 pointer-events-auto order-2 ml-auto lg:ml-0">
         <div id="hud-center-group" class="flex flex-col items-center gap-1 pointer-events-auto order-2 sm:order-1 w-full lg:w-auto">
-          <div id="turn-banner" class="hud-glass px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold text-amber-200 whitespace-nowrap">
-            Klar til spill
-          </div>
+          <div id="turn-banner" class="hud-glass px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold text-amber-200 whitespace-nowrap">Klar til spill</div>
           <div class="flex flex-wrap items-center justify-center gap-1.5">
-            <div id="gen-status-pill" class="hud-glass px-2.5 py-0.5 rounded-full text-[10px] font-bold text-amber-100/85">
-              AI: 0/0
-            </div>
-            <button id="btn-retry-ai" type="button" class="hidden btn-velvet px-2.5 py-0.5 rounded-full text-amber-200 text-[10px] font-bold">
-              ↻ Prøv AI på nytt
-            </button>
+            <div id="gen-status-pill" class="hud-glass px-2.5 py-0.5 rounded-full text-[10px] font-bold text-amber-100/85">AI: 0/0</div>
+            <button id="btn-retry-ai" type="button" class="hidden btn-velvet px-2.5 py-0.5 rounded-full text-amber-200 text-[10px] font-bold">↻ Prøv AI på nytt</button>
           </div>
         </div>
         <div id="hud-action-group" class="flex items-center gap-1.5 pointer-events-auto order-1 sm:order-2">
@@ -575,6 +491,7 @@
       </div>
     </header>
 
+    <!-- Bottom Status & Roll Dice Dock -->
     <div id="hud-bottom-dock" class="fixed bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-auto">
       <div id="status-msg" class="hud-glass px-3.5 py-1 rounded-full text-xs font-semibold text-amber-100 text-center max-w-[90vw]">
         Kast terningen for å starte turen!
@@ -587,6 +504,7 @@
       </div>
     </div>
 
+    <!-- Toast Notification -->
     <div id="toast-msg" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 hud-glass px-4 py-2 rounded-xl text-xs font-bold text-amber-200 border border-amber-400/50 shadow-xl"></div>
   </div>
 
@@ -603,9 +521,7 @@
     <div id="q-options" class="space-y-2"></div>
     <div id="q-feedback" class="hidden mt-3 text-xs sm:text-sm font-bold px-3 py-2 rounded-xl"></div>
     <div class="mt-4 flex justify-end">
-      <button id="q-continue-btn" type="button" class="hidden btn-brass px-5 py-2.5 rounded-xl font-extrabold text-sm">
-        Neste →
-      </button>
+      <button id="q-continue-btn" type="button" class="hidden btn-brass px-5 py-2.5 rounded-xl font-extrabold text-sm">Neste →</button>
     </div>
   </div>
 
@@ -616,13 +532,11 @@
       <h2 class="font-serif-royal text-2xl sm:text-3xl font-extrabold text-amber-300 mb-1" id="victory-title">Gratulerer!</h2>
       <p id="victory-subtitle" class="text-sm text-amber-100/85 mb-4"></p>
       <div id="victory-scoreboard" class="space-y-2 mb-5 text-left"></div>
-      <button id="btn-play-again" type="button" class="btn-brass w-full py-3.5 rounded-xl font-extrabold text-lg">
-        Spill på nytt
-      </button>
+      <button id="btn-play-again" type="button" class="btn-brass w-full py-3.5 rounded-xl font-extrabold text-lg">Spill på nytt</button>
     </div>
   </div>
 
-  <!-- PWA INSTALL INSTRUCTIONS MODAL -->
+  <!-- PWA INSTALL MODAL -->
   <div id="install-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4">
     <div class="pub-panel-transparent w-full max-w-md rounded-2xl p-5 text-amber-50 relative">
       <button id="btn-close-install-modal" type="button" class="btn-velvet absolute top-3 right-3 px-2.5 py-1 rounded-lg text-xs font-bold text-amber-200" aria-label="Lukk">✕</button>
@@ -647,30 +561,20 @@
           <p class="text-amber-100/85">Klikk på <strong>installeringsikonet</strong> i adressefeltet eller velg <strong>Meny → Lagre og del → Installer Italo's Trivia game</strong>.</p>
         </div>
       </div>
-      <p class="mt-3 text-[11px] text-amber-200/70 italic">
-        Merk: Native PWA-installasjon krever at spillet kjøres over <strong>HTTPS</strong> eller <strong>localhost</strong> (ikke lokal <code>file://</code> eller forhåndsvisnings-iframe).
-      </p>
       <div class="mt-4 flex justify-end">
-        <button id="btn-ok-install-modal" type="button" class="btn-brass px-5 py-2 rounded-xl font-extrabold text-sm">
-          Den er grei!
-        </button>
+        <button id="btn-ok-install-modal" type="button" class="btn-brass px-5 py-2 rounded-xl font-extrabold text-sm">Den er grei!</button>
       </div>
     </div>
   </div>
 
   <script>
   (function () {
-    // Global runtime error reporter so issues never fail silently
-    window.addEventListener('error', (event) => {
-      try {
-        const msg = `${event.message || 'Ukjent feil'} (linje ${event.lineno || '?'})`;
-        const webglBox = document.getElementById('webgl-error');
-        const webglMsg = document.getElementById('webgl-error-msg');
-        if (webglBox && webglMsg && webglBox.classList.contains('hidden')) {
-          webglMsg.textContent = msg;
-          webglBox.classList.remove('hidden');
-        }
-      } catch (_) {}
+    // Global error catcher so nothing fails silently
+    window.addEventListener('error', (ev) => {
+      const box = document.getElementById('webgl-error');
+      const msg = document.getElementById('webgl-error-msg');
+      if (msg) msg.textContent = `${ev.message || 'Ukjent feil'} (linje ${ev.lineno || '?'})`;
+      if (box) box.classList.remove('hidden');
     });
 
     // Supported player languages
@@ -681,14 +585,14 @@
       { code: 'en', flag: '🇬🇧', label: 'English' }
     ];
 
-    // Deep matte jewel-toned palette for candlelit luxury midnight-blue board
+    // Vibrant high-contrast jewel-toned palette under warm candlelight
     const CATEGORIES = [
-      { key: 'loc', colorHex: '#1f4978', color: 0x1f4978, names: { no: '{LOC}', nl: '{LOC}', it: '{LOC}', en: '{LOC}' } },
-      { key: 'sport', colorHex: '#1d5738', color: 0x1d5738, names: { no: 'Sport & Idrett', nl: 'Sport & Spel', it: 'Sport', en: 'Sports & Games' } },
-      { key: 'history', colorHex: '#8a6d1c', color: 0x8a6d1c, names: { no: 'Historie & Næring', nl: 'Geschiedenis', it: 'Storia', en: 'History & World' } },
-      { key: 'culture', colorHex: '#63294d', color: 0x63294d, names: { no: 'Musikk & Film', nl: 'Muziek & Film', it: 'Musica e Film', en: 'Music & Film' } },
-      { key: 'tech', colorHex: '#873f1b', color: 0x873f1b, names: { no: 'Teknologi & Motor', nl: 'Tech & Motor', it: 'Tecnologia', en: 'Tech & Motor' } },
-      { key: 'nature', colorHex: '#702020', color: 0x702020, names: { no: 'Natur & Geografi', nl: 'Natuur & Reizen', it: 'Natura', en: 'Nature & Travel' } }
+      { key: 'loc', colorHex: '#2563eb', color: 0x2563eb, names: { no: '{LOC}', nl: '{LOC}', it: '{LOC}', en: '{LOC}' } },
+      { key: 'sport', colorHex: '#15803d', color: 0x15803d, names: { no: 'Sport & Idrett', nl: 'Sport & Spel', it: 'Sport', en: 'Sports & Games' } },
+      { key: 'history', colorHex: '#eab308', color: 0xeab308, names: { no: 'Historie & Næring', nl: 'Geschiedenis', it: 'Storia', en: 'History & World' } },
+      { key: 'culture', colorHex: '#9333ea', color: 0x9333ea, names: { no: 'Musikk & Film', nl: 'Muziek & Film', it: 'Musica e Film', en: 'Music & Film' } },
+      { key: 'tech', colorHex: '#ea580c', color: 0xea580c, names: { no: 'Teknologi & Motor', nl: 'Tech & Motor', it: 'Tecnologia', en: 'Tech & Motor' } },
+      { key: 'nature', colorHex: '#b91c1c', color: 0xb91c1c, names: { no: 'Natur & Geografi', nl: 'Natuur & Reizen', it: 'Natura', en: 'Nature & Travel' } }
     ];
 
     const ARCHETYPES = [
@@ -741,13 +645,12 @@
     let askedTextsSet = new Set();
     let generationStatus = { aiCount: 0, fallbackCount: 0, total: 0, usedFallback: false };
 
-    // 3D Plaque & Texture references
-    let categoryPlaqueCanvas = null;
-    let categoryPlaqueTexture = null;
-    let categoryTextureSet = [];
-
-    // ==================== AUDIO SFX ====================
+    // ==================== AUDIO SFX & FAIRY MUSIC ====================
     let audioCtx = null;
+    let fairyMusicActive = false;
+    let fairyMusicTimer = null;
+    let fairyMasterGain = null;
+
     function playTone(freq, dur, type = 'sine', vol = 0.08) {
       if (!soundEnabled) return;
       try {
@@ -765,89 +668,54 @@
         osc.stop(audioCtx.currentTime + dur);
       } catch (_) {}
     }
+
     const sfxRoll = () => { [220, 290, 350, 260, 420].forEach((f, i) => setTimeout(() => playTone(f, 0.07, 'triangle', 0.07), i * 55)); };
     const sfxStep = () => playTone(380, 0.06, 'sine', 0.05);
     const sfxCorrect = () => { [523, 659, 784].forEach((f, i) => setTimeout(() => playTone(f, 0.22, 'triangle', 0.09), i * 90)); };
     const sfxWrong = () => { [240, 190].forEach((f, i) => setTimeout(() => playTone(f, 0.25, 'sawtooth', 0.06), i * 120)); };
     const sfxWedge = () => { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.3, 'triangle', 0.1), i * 100)); };
 
-    // ==================== PROCEDURAL FAIRY MUSIC (WEB AUDIO API) ====================
-    let fairyMusicTimer = null;
-    let fairyMasterGain = null;
-    let fairyMusicActive = false;
-
+    // Gentle procedural Web Audio fairy/elf celesta music while loading
     function startFairyMusic() {
       if (!soundEnabled || fairyMusicActive) return;
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === 'suspended') audioCtx.resume();
-
+        fairyMusicActive = true;
         fairyMasterGain = audioCtx.createGain();
         fairyMasterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-        fairyMasterGain.gain.linearRampToValueAtTime(0.11, audioCtx.currentTime + 0.8);
+        fairyMasterGain.gain.linearRampToValueAtTime(0.08, audioCtx.currentTime + 0.8);
         fairyMasterGain.connect(audioCtx.destination);
 
-        // Delicate high-register pentatonic harp/celesta sequence (C6–G7)
-        const melody = [
-          1046.50, 1174.66, 1318.51, 1567.98, 1318.51, 1174.66,
-          1046.50, 1567.98, 1760.00, 1567.98, 1318.51, 1174.66,
-          880.00, 1046.50, 1318.51, 1567.98, 1760.00, 2093.00,
-          1567.98, 1318.51
-        ];
-        const sparkleBass = [523.25, 440.00, 392.00, 440.00];
+        const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.5];
+        const pattern = [0, 2, 4, 5, 4, 2, 3, 5, 6, 4, 2, 1];
         let step = 0;
-        fairyMusicActive = true;
 
-        const playNote = (freq, dur, vol, oscType = 'sine') => {
-          if (!fairyMusicActive || !audioCtx || !fairyMasterGain || !soundEnabled) return;
-          try {
-            const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const overtone = audioCtx.createOscillator();
-            const env = audioCtx.createGain();
-
-            osc.type = oscType;
-            osc.frequency.setValueAtTime(freq, now);
-            overtone.type = 'triangle';
-            overtone.frequency.setValueAtTime(freq * 2, now);
-
-            const overtoneGain = audioCtx.createGain();
-            overtoneGain.gain.setValueAtTime(0.18, now);
-
-            env.gain.setValueAtTime(0.0001, now);
-            env.gain.linearRampToValueAtTime(vol, now + 0.035);
-            env.gain.exponentialRampToValueAtTime(0.0008, now + dur);
-
-            osc.connect(env);
-            overtone.connect(overtoneGain);
-            overtoneGain.connect(env);
-            env.connect(fairyMasterGain);
-
-            osc.start(now);
-            overtone.start(now);
-            osc.stop(now + dur + 0.05);
-            overtone.stop(now + dur + 0.05);
-          } catch (_) {}
-        };
-
-        const tick = () => {
-          if (!fairyMusicActive || !soundEnabled) return;
-          const freq = melody[step % melody.length];
-          playNote(freq, 1.35, 0.38, 'sine');
-          // Subtle echo shimmer
-          setTimeout(() => {
-            if (fairyMusicActive && soundEnabled) playNote(freq, 0.9, 0.12, 'sine');
-          }, 190);
-          // Soft harp bass note every 4 beats
-          if (step % 4 === 0) {
-            const bass = sparkleBass[Math.floor(step / 4) % sparkleBass.length];
-            playNote(bass, 2.2, 0.22, 'triangle');
-          }
+        const playNote = () => {
+          if (!fairyMusicActive || !soundEnabled || !audioCtx || !fairyMasterGain) return;
+          const now = audioCtx.currentTime;
+          const f = scale[pattern[step % pattern.length]];
           step++;
+          const osc = audioCtx.createOscillator();
+          const sh = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = 'sine';
+          sh.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now);
+          sh.frequency.setValueAtTime(f * 2, now);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.35, now + 0.04);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + 1.15);
+          osc.connect(g);
+          sh.connect(g);
+          g.connect(fairyMasterGain);
+          osc.start(now);
+          sh.start(now);
+          osc.stop(now + 1.2);
+          sh.stop(now + 1.2);
         };
-
-        tick();
-        fairyMusicTimer = setInterval(tick, 420);
+        playNote();
+        fairyMusicTimer = setInterval(playNote, 360);
       } catch (_) {}
     }
 
@@ -865,14 +733,43 @@
           fairyMasterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
           const oldGain = fairyMasterGain;
           fairyMasterGain = null;
-          setTimeout(() => {
-            try { oldGain.disconnect(); } catch (_) {}
-          }, 750);
+          setTimeout(() => { try { oldGain.disconnect(); } catch (_) {} }, 750);
         }
       } catch (_) {}
     }
 
-    // ==================== FALLBACK QUESTION BANK (4 LANGUAGES, {LOC} MIXED) ====================
+    // Celebratory short fanfare played when the fairy finishes and the game board is revealed
+    function playStartFanfare() {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const notes = [
+          { f: 523.25, t: 0.00, d: 0.16, v: 0.10, type: 'triangle' },
+          { f: 659.25, t: 0.12, d: 0.16, v: 0.10, type: 'triangle' },
+          { f: 783.99, t: 0.24, d: 0.18, v: 0.11, type: 'triangle' },
+          { f: 1046.50, t: 0.38, d: 0.72, v: 0.13, type: 'triangle' },
+          { f: 523.25, t: 0.38, d: 0.68, v: 0.07, type: 'sine' },
+          { f: 659.25, t: 0.38, d: 0.68, v: 0.06, type: 'sine' }
+        ];
+        notes.forEach(n => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = n.type;
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          gain.gain.setValueAtTime(0.0001, now + n.t);
+          gain.gain.linearRampToValueAtTime(n.v, now + n.t + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + n.t + n.d);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.d + 0.05);
+        });
+      } catch (_) {}
+    }
+
+    // ==================== FALLBACK QUESTION BANK (4 LANGUAGES) ====================
     function buildFallbackBankForLang(lang, loc) {
       const L = loc || 'Lokalhistorie';
       if (lang === 'en') {
@@ -1112,16 +1009,16 @@
 Target audience: age ${minAge}-${maxAge}, gender focus: ${gender}, difficulty: ${difficulty}, location: ${loc}.
 Generate exactly 6 UNIQUE questions for each of these 6 category keys:
 - loc (questions specifically about ${loc} and surrounding area)
-- sport (Sports & Games — weave ${loc} into 1-2 questions, keep the rest generic)
-- history (History & Industry — weave ${loc} into 1-2 questions, keep the rest generic)
-- culture (Music & Film — weave ${loc} into 1-2 questions, keep the rest generic)
-- tech (Technology & Motor — weave ${loc} into 1-2 questions, keep the rest generic)
-- nature (Nature & Geography — weave ${loc} into 1-2 questions, keep the rest generic)
+- sport (Sports & Games)
+- history (History & Industry)
+- culture (Music & Film)
+- tech (Technology & Motor)
+- nature (Nature & Geography)
 
 Each question must have:
 - q: string (the question)
 - options: array of exactly 4 short answer strings
-- a: integer (0, 1, 2, or 3 indicating the index of the correct option)
+- a: integer (0, 1, 2, or 3)
 
 Return ONLY valid JSON matching the requested schema.`;
 
@@ -1156,9 +1053,7 @@ Return ONLY valid JSON matching the requested schema.`;
 
       for (let attempt = 0; attempt < 2; attempt++) {
         try {
-          if (attempt === 1) {
-            setLoadingStatus(`Prøver AI på nytt for ${uiLangLabel}...`);
-          }
+          if (attempt === 1) setLoadingStatus(`Prøver AI på nytt for ${uiLangLabel}...`);
           const resp = await fetch(apiUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -1166,9 +1061,7 @@ Return ONLY valid JSON matching the requested schema.`;
           });
           if (!resp.ok) {
             let errBody = '';
-            try {
-              errBody = (await resp.text()).trim();
-            } catch (_) {}
+            try { errBody = (await resp.text()).trim(); } catch (_) {}
             throw new Error(`HTTP ${resp.status} (${model}, ${uiLangLabel})${errBody ? '\n' + errBody.slice(0, 600) : ''}`);
           }
           const data = await resp.json();
@@ -1176,92 +1069,76 @@ Return ONLY valid JSON matching the requested schema.`;
           if (!text) throw new Error(`Tomt svar fra Gemini API (${model}, ${uiLangLabel})`);
           const parsed = JSON.parse(text);
           let count = 0;
-          CATEGORIES.forEach(c => {
-            if (Array.isArray(parsed[c.key])) count += parsed[c.key].length;
-          });
+          CATEGORIES.forEach(c => { if (Array.isArray(parsed[c.key])) count += parsed[c.key].length; });
           if (count < 12) throw new Error(`For få spørsmål i svaret (${count}, ${model}, ${uiLangLabel})`);
           return { bank: parsed, source: 'ai', count };
         } catch (err) {
-          console.error('Gemini feil:', err);
           if (attempt === 1) {
             const detailedErr = `[${uiLangLabel} | ${model}]\n${err?.message || String(err)}`;
-            setLoadingStatus(`Feil ved AI-kall for ${uiLangLabel} – bruker reservebank...`);
-            await new Promise(r => setTimeout(r, 800));
-            const fb = buildFallbackBankForLang(langCode, loc);
-            return { bank: fb, source: 'fallback', count: 36, error: detailedErr };
+            return { bank: buildFallbackBankForLang(langCode, loc), source: 'fallback', count: 36, error: detailedErr };
           }
-          await new Promise(r => setTimeout(r, 700));
+          await new Promise(r => setTimeout(r, 600));
         }
       }
       return { bank: buildFallbackBankForLang(langCode, loc), source: 'fallback', count: 36 };
     }
 
-    // Asynchronous background replacement question generator so used cards are replaced with fresh unique ones
+    // Asynchronously generates a single fresh replacement question when a card is used
     async function generateReplacementQuestion(langCode, catKey) {
+      const userKey = (document.getElementById('input-api-key')?.value || '').trim();
+      const model = 'gemini-3.5-flash-lite';
+      const apiUrl = userKey
+        ? `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(userKey)}`
+        : `/api/gemini?model=${encodeURIComponent(model)}`;
+      const langNameMap = { no: 'Norwegian (Bokmål)', nl: 'Dutch', it: 'Italian', en: 'English' };
+      const targetLang = langNameMap[langCode] || 'Norwegian (Bokmål)';
+      const avoidList = Array.from(askedTextsSet).slice(-12).join(' | ');
+
+      const prompt = `Create ONE brand-new Trivial Pursuit question strictly in ${targetLang} for category "${catKey}" (location context: ${selectedLocation}, age ${selectedMinAge}-${selectedMaxAge}, difficulty: ${selectedDifficulty}).
+Do NOT repeat or closely paraphrase any of these already-used questions: ${avoidList}.
+Return ONLY JSON: { "q": string, "options": [4 short strings], "a": 0|1|2|3 }`;
+
       try {
-        const userKey = (document.getElementById('input-api-key')?.value || '').trim();
-        const model = 'gemini-3.5-flash-lite';
-        const apiUrl = userKey
-          ? `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(userKey)}`
-          : `/api/gemini?model=${encodeURIComponent(model)}`;
-        const langNameMap = { no: 'Norwegian (Bokmål)', nl: 'Dutch', it: 'Italian', en: 'English' };
-        const targetLang = langNameMap[langCode] || 'Norwegian (Bokmål)';
-        const catObj = CATEGORIES.find(c => c.key === catKey) || CATEGORIES[0];
-        const catLabel = getCategoryDisplayName(CATEGORIES.indexOf(catObj), langCode);
-        const existingSample = [...askedTextsSet].slice(-12).join(' | ');
-
-        const payload = {
-          contents: [{
-            parts: [{
-              text: `Generate 1 brand-new unique trivia question strictly in ${targetLang} for category "${catLabel}" (key: ${catKey}), location: ${selectedLocation}, age ${selectedMinAge}-${selectedMaxAge}, difficulty: ${selectedDifficulty}. Do NOT repeat any of these questions: ${existingSample}. Return JSON { "q": string, "options": [4 short strings], "a": 0-3 }.`
-            }]
-          }],
-          generationConfig: {
-            responseMimeType: 'application/json',
-            responseSchema: {
-              type: 'OBJECT',
-              properties: {
-                q: { type: 'STRING' },
-                options: { type: 'ARRAY', items: { type: 'STRING' } },
-                a: { type: 'INTEGER' }
-              },
-              required: ['q', 'options', 'a']
-            }
-          }
-        };
-
         const resp = await fetch(apiUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+              responseMimeType: 'application/json',
+              responseSchema: {
+                type: 'OBJECT',
+                properties: {
+                  q: { type: 'STRING' },
+                  options: { type: 'ARRAY', items: { type: 'STRING' } },
+                  a: { type: 'INTEGER' }
+                },
+                required: ['q', 'options', 'a']
+              }
+            }
+          })
         });
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         const data = await resp.json();
-        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!raw) throw new Error('Empty replacement response');
-        const parsed = JSON.parse(raw);
-        if (!parsed?.q || !Array.isArray(parsed.options) || parsed.options.length !== 4) {
-          throw new Error('Invalid replacement schema');
-        }
-        const norm = parsed.q.trim().toLowerCase();
-        if (askedTextsSet.has(norm)) return;
-        if (!questionBank[langCode]) questionBank[langCode] = {};
-        if (!Array.isArray(questionBank[langCode][catKey])) questionBank[langCode][catKey] = [];
-        questionBank[langCode][catKey].push(parsed);
-      } catch (_) {
-        // Fallback: append an unused reserve card if available
-        try {
-          const fbList = (buildFallbackBankForLang(langCode, selectedLocation)[catKey] || []);
-          const unusedFb = fbList.find(item => !askedTextsSet.has((item.q || '').trim().toLowerCase()));
-          if (unusedFb) {
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        const parsed = JSON.parse(text);
+        if (parsed && parsed.q && Array.isArray(parsed.options) && parsed.options.length === 4) {
+          const norm = parsed.q.trim().toLowerCase();
+          if (!askedTextsSet.has(norm)) {
             if (!questionBank[langCode]) questionBank[langCode] = {};
             if (!Array.isArray(questionBank[langCode][catKey])) questionBank[langCode][catKey] = [];
-            const norm = unusedFb.q.trim().toLowerCase();
-            if (!questionBank[langCode][catKey].some(q => (q.q || '').trim().toLowerCase() === norm)) {
-              questionBank[langCode][catKey].push(unusedFb);
-            }
+            questionBank[langCode][catKey].push(parsed);
+            return;
           }
-        } catch (__) {}
+        }
+      } catch (_) {}
+      // Fallback replacement if AI is unavailable
+      const fb = (buildFallbackBankForLang(langCode, selectedLocation)[catKey] || [])
+        .find(item => !askedTextsSet.has((item.q || '').trim().toLowerCase()));
+      if (fb) {
+        if (!questionBank[langCode]) questionBank[langCode] = {};
+        if (!Array.isArray(questionBank[langCode][catKey])) questionBank[langCode][catKey] = [];
+        questionBank[langCode][catKey].push(fb);
       }
     }
 
@@ -1312,24 +1189,18 @@ Return ONLY valid JSON matching the requested schema.`;
         const arch = ARCHETYPES[i % ARCHETYPES.length];
         const row = document.createElement('div');
         row.className = 'flex items-center gap-2 bg-slate-950/35 border border-amber-400/20 rounded-xl px-2.5 py-1.5';
-
         const dot = document.createElement('span');
         dot.className = 'w-3 h-3 rounded-full shrink-0 border border-amber-200/70';
         dot.style.backgroundColor = '#' + arch.color.toString(16).padStart(6, '0');
-
         const inp = document.createElement('input');
         inp.type = 'text';
         inp.dataset.pidx = String(i);
         inp.value = suggestedNames[i] || arch.label;
         inp.className = 'flex-1 min-w-0 bg-transparent text-amber-50 text-xs font-bold focus:outline-none pointer-events-auto';
-        inp.addEventListener('input', (e) => {
-          suggestedNames[i] = e.target.value;
-        });
-
+        inp.addEventListener('input', (e) => { suggestedNames[i] = e.target.value; });
         const role = document.createElement('span');
         role.className = 'hidden sm:inline text-[10px] text-amber-200/65 font-semibold';
         role.textContent = arch.label;
-
         const flagWrap = document.createElement('div');
         flagWrap.className = 'flex items-center gap-1 shrink-0';
         LANGUAGES.forEach(l => {
@@ -1345,7 +1216,6 @@ Return ONLY valid JSON matching the requested schema.`;
           });
           flagWrap.appendChild(fb);
         });
-
         row.appendChild(dot);
         row.appendChild(inp);
         row.appendChild(role);
@@ -1399,26 +1269,33 @@ Return ONLY valid JSON matching the requested schema.`;
       }
     }
 
+    function getCategoryDisplayName(catIdx, lang) {
+      const cat = CATEGORIES[catIdx];
+      const raw = (cat.names[lang] || cat.names.no);
+      return raw.replace('{LOC}', selectedLocation || 'Lokalhistorie');
+    }
+
     function updateHUD() {
       const wrap = document.getElementById('scorecards');
-      if (!wrap) return;
-      wrap.innerHTML = '';
-      players.forEach((p, idx) => {
-        const isCurrent = idx === currentPlayerIdx && phase !== 'victory';
-        const card = document.createElement('div');
-        card.className = `hud-glass rounded-xl px-2.5 py-1.5 flex items-center gap-2 transition ${isCurrent ? 'ring-2 ring-amber-300/90 scale-[1.02]' : 'opacity-80'}`;
-        const langObj = LANGUAGES.find(l => l.code === p.lang) || LANGUAGES[0];
-        card.innerHTML = `
-          ${createPieSVG(p.wedges)}
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-1 text-xs font-extrabold text-amber-50 truncate">
-              <span>${langObj.flag}</span><span class="truncate">${p.name}</span>
+      if (wrap) {
+        wrap.innerHTML = '';
+        players.forEach((p, idx) => {
+          const isCurrent = idx === currentPlayerIdx && phase !== 'victory';
+          const card = document.createElement('div');
+          card.className = `hud-glass rounded-xl px-2.5 py-1.5 flex items-center gap-2 transition ${isCurrent ? 'ring-2 ring-amber-300/90 scale-[1.02]' : 'opacity-80'}`;
+          const langObj = LANGUAGES.find(l => l.code === p.lang) || LANGUAGES[0];
+          card.innerHTML = `
+            ${createPieSVG(p.wedges)}
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1 text-xs font-extrabold text-amber-50 truncate">
+                <span>${langObj.flag}</span><span class="truncate">${p.name}</span>
+              </div>
+              <div class="text-[10px] text-amber-200/75 font-semibold">${p.wedges.size}/6 kakestykker • ${p.score}p</div>
             </div>
-            <div class="text-[10px] text-amber-200/75 font-semibold">${p.wedges.size}/6 kakestykker • ${p.score}p</div>
-          </div>
-        `;
-        wrap.appendChild(card);
-      });
+          `;
+          wrap.appendChild(card);
+        });
+      }
       const banner = document.getElementById('turn-banner');
       if (banner && players[currentPlayerIdx]) {
         const cur = players[currentPlayerIdx];
@@ -1427,15 +1304,28 @@ Return ONLY valid JSON matching the requested schema.`;
       }
       const rollBtn = document.getElementById('btn-roll');
       if (rollBtn) rollBtn.disabled = phase !== 'roll';
+      if (typeof updateCategoryPlaqueTexture === 'function') {
+        const activeLang = players[currentPlayerIdx]?.lang || 'no';
+        updateCategoryPlaqueTexture(activeLang);
+      }
     }
 
-    function getCategoryDisplayName(catIdx, lang) {
-      const cat = CATEGORIES[catIdx];
-      const raw = (cat.names[lang] || cat.names.no);
-      return raw.replace('{LOC}', selectedLocation || 'Lokalhistorie');
-    }
+    // ==================== THREE.JS SCENE & BOARD ====================
+    let scene, camera, renderer, controls, boardGroup, dieMesh;
+    let plaqueMesh = null;
+    let nodes = [];
+    let highlightMeshes = [];
+    let particles = [];
+    let candleLights = [];
+    let autoOrbit = true;
+    let targetCamPos = new THREE.Vector3(0, 22, 23);
+    let targetLookAt = new THREE.Vector3(0, 0, 0);
+    let isCameraLerping = false;
 
-    // ==================== PROCEDURAL TEXTURES & GRECO-ROMAN ART ====================
+    const RING_COUNT = 24;
+    const RING_RADIUS = 10.5;
+    const SPOKE_LEN = 3;
+
     function createWalnutTexture() {
       const c = document.createElement('canvas');
       c.width = 512; c.height = 512;
@@ -1500,382 +1390,91 @@ Return ONLY valid JSON matching the requested schema.`;
       return tex;
     }
 
-    // Distinct procedural color & bump textures for all 6 category colors
-    function createCategoryTextures() {
-      const result = [];
-      for (let idx = 0; idx < CATEGORIES.length; idx++) {
-        const cat = CATEGORIES[idx];
-        const size = 256;
-        const c = document.createElement('canvas');
-        c.width = size; c.height = size;
-        const ctx = c.getContext('2d');
-
-        const bc = document.createElement('canvas');
-        bc.width = size; bc.height = size;
-        const bctx = bc.getContext('2d');
-
-        ctx.fillStyle = cat.colorHex;
-        ctx.fillRect(0, 0, size, size);
-        bctx.fillStyle = '#808080';
-        bctx.fillRect(0, 0, size, size);
-
-        if (idx === 0) {
-          // Diamond-tufted leather
-          ctx.strokeStyle = 'rgba(255,255,255,0.12)';
-          bctx.strokeStyle = '#3c3c3c';
-          ctx.lineWidth = 2; bctx.lineWidth = 4;
-          for (let i = -size; i < size * 2; i += 32) {
-            ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + size, size); ctx.stroke();
-            ctx.beginPath(); ctx.moveTo(i, size); ctx.lineTo(i + size, 0); ctx.stroke();
-            bctx.beginPath(); bctx.moveTo(i, 0); bctx.lineTo(i + size, size); bctx.stroke();
-            bctx.beginPath(); bctx.moveTo(i, size); bctx.lineTo(i + size, 0); bctx.stroke();
-          }
-          for (let x = 16; x < size; x += 32) {
-            for (let y = 16; y < size; y += 32) {
-              ctx.fillStyle = 'rgba(255,255,255,0.18)';
-              ctx.beginPath(); ctx.arc(x, y, 2.5, 0, Math.PI * 2); ctx.fill();
-              bctx.fillStyle = '#ffffff';
-              bctx.beginPath(); bctx.arc(x, y, 3, 0, Math.PI * 2); bctx.fill();
-            }
-          }
-        } else if (idx === 1) {
-          // Veined marble
-          for (let i = 0; i < 18; i++) {
-            const y0 = Math.random() * size;
-            ctx.strokeStyle = i % 2 === 0 ? 'rgba(255,255,255,0.16)' : 'rgba(0,0,0,0.22)';
-            bctx.strokeStyle = i % 2 === 0 ? '#a8a8a8' : '#585858';
-            ctx.lineWidth = 1 + Math.random() * 2.5;
-            bctx.lineWidth = 2;
-            ctx.beginPath(); ctx.moveTo(0, y0);
-            bctx.beginPath(); bctx.moveTo(0, y0);
-            for (let x = 0; x <= size; x += 32) {
-              const yy = y0 + Math.sin(x * 0.04 + i) * 18 + (Math.random() - 0.5) * 8;
-              ctx.lineTo(x, yy);
-              bctx.lineTo(x, yy);
-            }
-            ctx.stroke();
-            bctx.stroke();
-          }
-        } else if (idx === 2) {
-          // Woven linen
-          for (let i = 0; i < size; i += 6) {
-            ctx.fillStyle = i % 12 === 0 ? 'rgba(255,255,255,0.09)' : 'rgba(0,0,0,0.11)';
-            ctx.fillRect(0, i, size, 2);
-            ctx.fillRect(i, 0, 2, size);
-            bctx.fillStyle = i % 12 === 0 ? '#a6a6a6' : '#646464';
-            bctx.fillRect(0, i, size, 2);
-            bctx.fillRect(i, 0, 2, size);
-          }
-        } else if (idx === 3) {
-          // Brushed metallic grain
-          for (let i = 0; i < 240; i++) {
-            const y = Math.random() * size;
-            ctx.strokeStyle = i % 2 === 0 ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.14)';
-            bctx.strokeStyle = i % 2 === 0 ? '#9e9e9e' : '#626262';
-            ctx.lineWidth = 1; bctx.lineWidth = 1;
-            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(size, y); ctx.stroke();
-            bctx.beginPath(); bctx.moveTo(0, y); bctx.lineTo(size, y); bctx.stroke();
-          }
-        } else if (idx === 4) {
-          // Hexagonal geometric etching
-          ctx.strokeStyle = 'rgba(255,255,255,0.15)';
-          bctx.strokeStyle = '#383838';
-          ctx.lineWidth = 1.6; bctx.lineWidth = 2.6;
-          const r = 18;
-          for (let y = 0; y < size + r; y += r * 1.5) {
-            const off = (Math.floor(y / (r * 1.5)) % 2) * (r * 0.866);
-            for (let x = 0; x < size + r; x += r * 1.732) {
-              const cx = x + off, cy = y;
-              ctx.beginPath(); bctx.beginPath();
-              for (let k = 0; k < 6; k++) {
-                const a = (Math.PI / 3) * k + Math.PI / 6;
-                const px = cx + Math.cos(a) * r * 0.72;
-                const py = cy + Math.sin(a) * r * 0.72;
-                if (k === 0) { ctx.moveTo(px, py); bctx.moveTo(px, py); }
-                else { ctx.lineTo(px, py); bctx.lineTo(px, py); }
-              }
-              ctx.closePath(); bctx.closePath();
-              ctx.stroke(); bctx.stroke();
-            }
-          }
-        } else {
-          // Concentric rings
-          ctx.strokeStyle = 'rgba(255,255,255,0.14)';
-          bctx.strokeStyle = '#b4b4b4';
-          ctx.lineWidth = 1.8; bctx.lineWidth = 2.5;
-          for (let r = 12; r < size * 0.65; r += 14) {
-            ctx.beginPath(); ctx.arc(size / 2, size / 2, r, 0, Math.PI * 2); ctx.stroke();
-            bctx.beginPath(); bctx.arc(size / 2, size / 2, r, 0, Math.PI * 2); bctx.stroke();
-          }
-        }
-
-        const colorTex = new THREE.CanvasTexture(c);
-        const bumpTex = new THREE.CanvasTexture(bc);
-        result.push({ colorTex, bumpTex, canvas: c });
-      }
-      return result;
-    }
-
-    // Antique-gold Greco-Roman illustrations, inscriptions & Greek meander borders
-    function createGrecoRomanArtTexture(variant, labelText) {
-      const size = variant === 'innerRing' ? 1024 : 512;
+    // 6 distinct procedural textures for the 6 category colors
+    function createCategoryTileTexture(catIdx) {
+      const size = 256;
       const c = document.createElement('canvas');
       c.width = size; c.height = size;
       const ctx = c.getContext('2d');
-      ctx.clearRect(0, 0, size, size);
+      ctx.fillStyle = CATEGORIES[catIdx].colorHex;
+      ctx.fillRect(0, 0, size, size);
 
-      try {
-        const cx = size / 2, cy = size / 2;
-        const gold = '#e5be67';
-        const goldLight = '#f6df98';
-        ctx.strokeStyle = gold;
-        ctx.fillStyle = gold;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-
-        const hasGreek = typeof labelText === 'string' && /[\u0370-\u03FF]/.test(labelText);
-        const mottoFont = hasGreek
-          ? 'bold 28px Georgia, "Times New Roman", serif'
-          : 'bold 26px "Cinzel", Georgia, serif';
-
-        if (variant === 'innerRing') {
-          // Continuous 48-unit double-framed stepped-spiral Greek meander (Greek key) circular frieze
-          const outerR = 468, innerR = 408;
-          ctx.lineWidth = 5;
-          ctx.strokeStyle = gold;
-          ctx.beginPath(); ctx.arc(cx, cy, outerR, 0, Math.PI * 2); ctx.stroke();
-          ctx.beginPath(); ctx.arc(cx, cy, innerR, 0, Math.PI * 2); ctx.stroke();
-
-          ctx.lineWidth = 2.5;
-          ctx.strokeStyle = 'rgba(246, 223, 152, 0.72)';
-          ctx.beginPath(); ctx.arc(cx, cy, outerR - 8, 0, Math.PI * 2); ctx.stroke();
-          ctx.beginPath(); ctx.arc(cx, cy, innerR + 8, 0, Math.PI * 2); ctx.stroke();
-
-          const units = 48;
-          ctx.strokeStyle = goldLight;
-          ctx.lineWidth = 3.2;
-          try {
-            for (let i = 0; i < units; i++) {
-              const a = (i / units) * Math.PI * 2;
-              const step = (Math.PI * 2) / units;
-              ctx.save();
-              ctx.translate(cx, cy);
-              ctx.rotate(a);
-              const rMid = (outerR + innerR) / 2;
-              const h = 18;
-              ctx.beginPath();
-              ctx.moveTo(rMid - h, -step * rMid * 0.42);
-              ctx.lineTo(rMid + h, -step * rMid * 0.42);
-              ctx.lineTo(rMid + h, step * rMid * 0.36);
-              ctx.lineTo(rMid - h * 0.35, step * rMid * 0.36);
-              ctx.lineTo(rMid - h * 0.35, -step * rMid * 0.08);
-              ctx.lineTo(rMid + h * 0.35, -step * rMid * 0.08);
-              ctx.stroke();
-              ctx.restore();
-            }
-          } catch (_) {}
-          return new THREE.CanvasTexture(c);
+      if (catIdx === 0) {
+        // Diamond-tufted leather
+        ctx.strokeStyle = 'rgba(0,0,0,0.22)';
+        ctx.lineWidth = 3;
+        for (let i = -size; i < size * 2; i += 32) {
+          ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + size, size); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(i, size); ctx.lineTo(i + size, 0); ctx.stroke();
         }
-
-        // Outer circular medallion frame & laurel wreath for corner / wedge motifs
-        ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.arc(cx, cy, 224, 0, Math.PI * 2); ctx.stroke();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = 'rgba(246, 223, 152, 0.65)';
-        ctx.beginPath(); ctx.arc(cx, cy, 210, 0, Math.PI * 2); ctx.stroke();
-
-        // Roman laurel wreath
-        ctx.fillStyle = 'rgba(229, 190, 103, 0.72)';
-        for (let i = 0; i < 16; i++) {
-          const ang = -Math.PI * 0.38 + (i / 15) * (Math.PI * 0.76);
-          [-1, 1].forEach(side => {
-            ctx.save();
-            ctx.translate(cx + side * Math.cos(ang) * 184, cy + Math.sin(ang) * 184);
-            ctx.rotate(side * (ang + Math.PI / 2.2));
-            ctx.beginPath();
-            ctx.ellipse(0, 0, 16, 6, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-          });
-        }
-
-        // Greek key mini-border dots
-        ctx.fillStyle = goldLight;
-        for (let i = 0; i < 24; i++) {
-          const a = (i / 24) * Math.PI * 2;
+      } else if (catIdx === 1) {
+        // Veined marble
+        for (let i = 0; i < 18; i++) {
+          ctx.strokeStyle = i % 2 === 0 ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.16)';
+          ctx.lineWidth = 1 + Math.random() * 2.5;
           ctx.beginPath();
-          ctx.arc(cx + Math.cos(a) * 217, cy + Math.sin(a) * 217, 2.6, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        ctx.strokeStyle = goldLight;
-        ctx.fillStyle = 'rgba(229, 190, 103, 0.25)';
-        ctx.lineWidth = 5;
-
-        if (variant === 'owl') {
-          ctx.beginPath(); ctx.ellipse(cx, cy + 12, 54, 72, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.beginPath(); ctx.arc(cx, cy - 52, 40, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.beginPath(); ctx.arc(cx - 16, cy - 54, 12, 0, Math.PI * 2); ctx.stroke();
-          ctx.beginPath(); ctx.arc(cx + 16, cy - 54, 12, 0, Math.PI * 2); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(cx, cy - 46); ctx.lineTo(cx - 6, cy - 34); ctx.lineTo(cx + 6, cy - 34); ctx.closePath(); ctx.fillStyle = gold; ctx.fill();
-        } else if (variant === 'aquila') {
-          ctx.beginPath();
-          ctx.moveTo(cx, cy - 68);
-          ctx.lineTo(cx + 16, cy - 42);
-          ctx.lineTo(cx + 98, cy - 72);
-          ctx.lineTo(cx + 70, cy + 12);
-          ctx.lineTo(cx + 18, cy + 4);
-          ctx.lineTo(cx + 28, cy + 68);
-          ctx.lineTo(cx, cy + 48);
-          ctx.lineTo(cx - 28, cy + 68);
-          ctx.lineTo(cx - 18, cy + 4);
-          ctx.lineTo(cx - 70, cy + 12);
-          ctx.lineTo(cx - 98, cy - 72);
-          ctx.lineTo(cx - 16, cy - 42);
-          ctx.closePath();
-          ctx.fill(); ctx.stroke();
-        } else if (variant === 'amphora') {
-          ctx.beginPath();
-          ctx.moveTo(cx - 24, cy - 82); ctx.lineTo(cx + 24, cy - 82);
-          ctx.lineTo(cx + 18, cy - 46);
-          ctx.bezierCurveTo(cx + 64, cy - 28, cx + 66, cy + 44, cx + 18, cy + 82);
-          ctx.lineTo(cx - 18, cy + 82);
-          ctx.bezierCurveTo(cx - 66, cy + 44, cx - 64, cy - 28, cx - 18, cy - 46);
-          ctx.closePath();
-          ctx.fill(); ctx.stroke();
-          ctx.beginPath(); ctx.arc(cx - 32, cy - 42, 16, Math.PI * 0.5, Math.PI * 1.5); ctx.stroke();
-          ctx.beginPath(); ctx.arc(cx + 32, cy - 42, 16, -Math.PI * 0.5, Math.PI * 0.5); ctx.stroke();
-        } else if (variant === 'lyre') {
-          ctx.beginPath();
-          ctx.moveTo(cx - 48, cy + 64); ctx.lineTo(cx + 48, cy + 64);
-          ctx.moveTo(cx - 38, cy + 64); ctx.bezierCurveTo(cx - 72, cy, cx - 64, cy - 68, cx - 26, cy - 76);
-          ctx.moveTo(cx + 38, cy + 64); ctx.bezierCurveTo(cx + 72, cy, cx + 64, cy - 68, cx + 26, cy - 76);
-          ctx.moveTo(cx - 42, cy - 58); ctx.lineTo(cx + 42, cy - 58);
+          const y = Math.random() * size;
+          ctx.moveTo(0, y);
+          ctx.bezierCurveTo(85, y + (Math.random() - 0.5) * 40, 170, y + (Math.random() - 0.5) * 40, size, y + (Math.random() - 0.5) * 30);
           ctx.stroke();
-          [-20, -7, 7, 20].forEach(dx => {
-            ctx.beginPath(); ctx.moveTo(cx + dx, cy - 58); ctx.lineTo(cx + dx * 0.7, cy + 64); ctx.stroke();
-          });
-        } else if (variant === 'column') {
-          ctx.strokeRect(cx - 42, cy - 74, 84, 18);
-          ctx.strokeRect(cx - 34, cy - 56, 68, 120);
-          ctx.strokeRect(cx - 48, cy + 64, 96, 18);
-          [-18, 0, 18].forEach(dx => {
-            ctx.beginPath(); ctx.moveTo(cx + dx, cy - 56); ctx.lineTo(cx + dx, cy + 64); ctx.stroke();
-          });
-        } else {
-          for (let i = 0; i < 12; i++) {
-            const a = (i / 12) * Math.PI * 2;
+        }
+      } else if (catIdx === 2) {
+        // Woven linen (stronger contrast for yellow / history)
+        ctx.fillStyle = 'rgba(255,255,255,0.28)';
+        for (let y = 0; y < size; y += 8) ctx.fillRect(0, y, size, 3);
+        ctx.fillStyle = 'rgba(60,32,0,0.34)';
+        for (let x = 0; x < size; x += 8) ctx.fillRect(x, 0, 3, size);
+        ctx.strokeStyle = 'rgba(255,248,196,0.22)';
+        ctx.lineWidth = 1.5;
+        for (let i = -size; i < size * 2; i += 24) {
+          ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + size, size); ctx.stroke();
+        }
+      } else if (catIdx === 3) {
+        // Brushed metallic grain (stronger contrast for purple / culture)
+        for (let y = 0; y < size; y += 3) {
+          ctx.fillStyle = y % 6 === 0 ? 'rgba(255,220,255,0.26)' : 'rgba(24,0,48,0.34)';
+          ctx.fillRect(0, y, size, 2);
+        }
+        ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+        ctx.lineWidth = 2;
+        for (let i = 0; i < 14; i++) {
+          const yy = Math.random() * size;
+          ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(size, yy + (Math.random() - 0.5) * 10); ctx.stroke();
+        }
+      } else if (catIdx === 4) {
+        // Hex etching
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+        ctx.lineWidth = 2.2;
+        const r = 18;
+        for (let y = 0; y < size + r; y += r * 1.6) {
+          for (let x = 0; x < size + r; x += r * 2) {
+            const ox = (Math.round(y / (r * 1.6)) % 2) * r;
             ctx.beginPath();
-            ctx.moveTo(cx + Math.cos(a) * 26, cy + Math.sin(a) * 26);
-            ctx.lineTo(cx + Math.cos(a) * 86, cy + Math.sin(a) * 86);
+            for (let k = 0; k < 6; k++) {
+              const a = (k * Math.PI) / 3;
+              const px = x + ox + Math.cos(a) * r * 0.7;
+              const py = y + Math.sin(a) * r * 0.7;
+              if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
             ctx.stroke();
           }
-          ctx.beginPath(); ctx.arc(cx, cy, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         }
-
-        if (labelText) {
-          ctx.font = mottoFont;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillStyle = goldLight;
-          ctx.fillText(labelText, cx, cy + 138);
+      } else {
+        // Concentric guilloche rings (stronger contrast for red / nature)
+        for (let r = 14; r < size; r += 14) {
+          ctx.strokeStyle = (Math.round(r / 14) % 2 === 0) ? 'rgba(255,215,215,0.30)' : 'rgba(55,0,0,0.36)';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(size / 2, size / 2, r, 0, Math.PI * 2);
+          ctx.stroke();
         }
-      } catch (err) {
-        console.warn('Greco-Roman canvas warning:', err);
       }
       return new THREE.CanvasTexture(c);
     }
 
-    // Soft radial glow texture for realistic candle flame halos
-    function createFlameGlowTexture() {
-      const c = document.createElement('canvas');
-      c.width = 128; c.height = 128;
-      const ctx = c.getContext('2d');
-      const g = ctx.createRadialGradient(64, 64, 4, 64, 64, 62);
-      g.addColorStop(0, 'rgba(255, 240, 190, 0.95)');
-      g.addColorStop(0.28, 'rgba(255, 178, 72, 0.55)');
-      g.addColorStop(0.65, 'rgba(255, 120, 28, 0.16)');
-      g.addColorStop(1, 'rgba(255, 90, 10, 0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, 128, 128);
-      return new THREE.CanvasTexture(c);
-    }
-
-    // Dynamic front-edge brass category legend plaque
-    function drawCategoryPlaqueTexture(langCode) {
-      if (!categoryPlaqueCanvas) return;
-      const ctx = categoryPlaqueCanvas.getContext('2d');
-      const w = categoryPlaqueCanvas.width, h = categoryPlaqueCanvas.height;
-      ctx.clearRect(0, 0, w, h);
-
-      const bg = ctx.createLinearGradient(0, 0, 0, h);
-      bg.addColorStop(0, '#0f1c36');
-      bg.addColorStop(1, '#070e1d');
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, w, h);
-
-      ctx.strokeStyle = '#e5be67';
-      ctx.lineWidth = 6;
-      ctx.strokeRect(8, 8, w - 16, h - 16);
-      ctx.strokeStyle = 'rgba(246, 223, 152, 0.45)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(18, 18, w - 36, h - 36);
-
-      const headerMap = {
-        no: 'KATEGORIER',
-        nl: 'CATEGORIEËN',
-        it: 'CATEGORIE',
-        en: 'CATEGORIES'
-      };
-      const header = headerMap[langCode] || 'KATEGORIER';
-      ctx.fillStyle = '#f6df98';
-      ctx.font = 'bold 28px "Cinzel", Georgia, serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(`✦ ${header} ✦`, w / 2, 42);
-
-      const cols = 3;
-      const cellW = (w - 64) / cols;
-      const rowY = [88, 134];
-      CATEGORIES.forEach((cat, idx) => {
-        const col = idx % cols;
-        const row = Math.floor(idx / cols);
-        const x = 38 + col * cellW;
-        const y = rowY[row];
-
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(x + 16, y, 14, 0, Math.PI * 2);
-        ctx.clip();
-        if (categoryTextureSet[idx] && categoryTextureSet[idx].canvas) {
-          ctx.drawImage(categoryTextureSet[idx].canvas, x + 2, y - 14, 28, 28);
-        } else {
-          ctx.fillStyle = cat.colorHex;
-          ctx.fillRect(x + 2, y - 14, 28, 28);
-        }
-        ctx.restore();
-
-        ctx.strokeStyle = '#e5be67';
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.arc(x + 16, y, 14, 0, Math.PI * 2);
-        ctx.stroke();
-
-        ctx.fillStyle = '#f8f0dc';
-        ctx.font = 'bold 22px "Inter", system-ui, sans-serif';
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'middle';
-        const name = getCategoryDisplayName(idx, langCode || 'no');
-        const clipped = name.length > 20 ? name.slice(0, 19) + '…' : name;
-        ctx.fillText(clipped, x + 40, y);
-      });
-
-      if (categoryPlaqueTexture) {
-        categoryPlaqueTexture.needsUpdate = true;
-      }
-    }
-
-    function createLuxuryBoardTexture() {
+    // Greco-Roman antique-gold board texture with 48-unit Greek meander frieze, mottos & corner art
+    function createGrecoRomanBoardTexture() {
       const size = 1024;
       const c = document.createElement('canvas');
       c.width = size; c.height = size;
@@ -1883,70 +1482,114 @@ Return ONLY valid JSON matching the requested schema.`;
       const cx = size / 2, cy = size / 2;
 
       const bg = ctx.createRadialGradient(cx, cy, 80, cx, cy, size * 0.72);
-      bg.addColorStop(0, '#0c1830');
+      bg.addColorStop(0, '#0d1b38');
       bg.addColorStop(0.55, '#071022');
       bg.addColorStop(1, '#030711');
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, size, size);
 
-      for (let i = 0; i < 65; i++) {
-        const mx = Math.random() * size;
-        const my = Math.random() * size;
-        const mr = 40 + Math.random() * 110;
-        const mg = ctx.createRadialGradient(mx, my, 4, mx, my, mr);
-        const light = i % 2 === 0;
-        mg.addColorStop(0, light ? 'rgba(42, 74, 130, 0.09)' : 'rgba(2, 6, 16, 0.14)');
-        mg.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = mg;
-        ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
-      }
-
-      for (let i = 0; i < 16000; i++) {
+      for (let i = 0; i < 14000; i++) {
         const px = Math.random() * size;
         const py = Math.random() * size;
-        const pr = 0.8 + Math.random() * 1.9;
-        ctx.fillStyle = i % 3 === 0 ? 'rgba(255, 255, 255, 0.032)' : 'rgba(0, 0, 0, 0.085)';
-        ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = i % 3 === 0 ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.08)';
+        ctx.fillRect(px, py, 2, 2);
       }
 
       const gold = '#e5be67';
-      ctx.strokeStyle = 'rgba(229, 190, 103, 0.55)';
+      ctx.strokeStyle = 'rgba(229, 190, 103, 0.58)';
       ctx.lineWidth = 3;
       ctx.strokeRect(24, 24, size - 48, size - 48);
-
-      ctx.strokeStyle = 'rgba(245, 212, 130, 0.75)';
-      ctx.lineWidth = 2;
       ctx.setLineDash([8, 6]);
+      ctx.lineWidth = 2;
       ctx.strokeRect(36, 36, size - 72, size - 72);
       ctx.setLineDash([]);
 
-      [482, 468, 405, 345, 220, 125, 92].forEach((r, i) => {
+      // 48-unit Circular Greek Meander (Key) Frieze
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = 'rgba(240, 207, 130, 0.62)';
+      ctx.lineWidth = 2.2;
+      const rIn = 468, rOut = 486;
+      const steps = 48;
+      for (let i = 0; i < steps; i++) {
+        const a0 = (i / steps) * Math.PI * 2;
+        const a1 = ((i + 0.5) / steps) * Math.PI * 2;
+        const a2 = ((i + 1) / steps) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a0) * rIn, Math.sin(a0) * rIn);
+        ctx.lineTo(Math.cos(a0) * rOut, Math.sin(a0) * rOut);
+        ctx.lineTo(Math.cos(a1) * rOut, Math.sin(a1) * rOut);
+        ctx.lineTo(Math.cos(a1) * rIn, Math.sin(a1) * rIn);
+        ctx.lineTo(Math.cos(a2) * rIn, Math.sin(a2) * rIn);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Concentric gold rings
+      [492, 462, 405, 345, 220, 125, 92].forEach((r, i) => {
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.strokeStyle = i % 2 === 0 ? gold : 'rgba(229,190,103,0.45)';
-        ctx.lineWidth = i === 0 ? 4.5 : (i === 1 ? 2 : 1.6);
+        ctx.lineWidth = i === 0 ? 4 : 1.8;
         ctx.stroke();
       });
 
+      // Corner medallions with mottos
+      const corners = [
+        { x: 138, y: 138, motto: 'ΓΝΩΘΙ ΣΑΥΤΟΝ' },
+        { x: size - 138, y: 138, motto: 'SAPIENTIA' },
+        { x: 138, y: size - 138, motto: 'CARPE DIEM' },
+        { x: size - 138, y: size - 138, motto: 'VENI·VIDI·VICI' }
+      ];
+      corners.forEach(co => {
+        ctx.save();
+        ctx.translate(co.x, co.y);
+        ctx.strokeStyle = 'rgba(235, 198, 118, 0.55)';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.arc(0, 0, 62, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 0, 50, 0, Math.PI * 2); ctx.stroke();
+        for (let k = 0; k < 16; k++) {
+          const a = (k / 16) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.ellipse(Math.cos(a) * 56, Math.sin(a) * 56, 5, 2.2, a, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(229, 190, 103, 0.35)';
+          ctx.fill();
+        }
+        ctx.fillStyle = '#f0cf82';
+        ctx.font = 'bold 13px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(co.motto, 0, 0);
+        ctx.restore();
+      });
+
+      // Interior circular wedge sector mottos & spokes
+      const sectorMottos = ['ΓΝΩΘΙ', 'ΣΑΥΤΟΝ', 'SAPIENTIA', 'VERITAS', 'VIRTUS', 'GLORIA'];
       for (let i = 0; i < 6; i++) {
-        const ang = (i / 6) * Math.PI * 2;
+        const ang = (i / 6) * Math.PI * 2 + Math.PI / 6;
         ctx.save();
         ctx.translate(cx, cy);
-        ctx.rotate(ang + Math.PI / 6);
-        ctx.strokeStyle = 'rgba(229,190,103,0.35)';
-        ctx.lineWidth = 2;
+        ctx.rotate(ang);
+        ctx.strokeStyle = 'rgba(229,190,103,0.32)';
+        ctx.lineWidth = 1.8;
         ctx.beginPath(); ctx.moveTo(125, 0); ctx.lineTo(345, 0); ctx.stroke();
+        ctx.fillStyle = 'rgba(240, 207, 130, 0.42)';
+        ctx.font = 'bold 18px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(sectorMottos[i], 235, 0);
         ctx.restore();
       }
 
+      // Center compass star
       ctx.save();
       ctx.translate(cx, cy);
       for (let i = 0; i < 12; i++) {
         ctx.rotate(Math.PI / 6);
-        ctx.beginPath(); ctx.moveTo(0, -110); ctx.lineTo(14, -14); ctx.lineTo(0, 0); ctx.closePath();
-        ctx.fillStyle = i % 2 === 0 ? '#f0cf82' : '#9c7124'; ctx.fill();
-        ctx.beginPath(); ctx.moveTo(0, -110); ctx.lineTo(-14, -14); ctx.lineTo(0, 0); ctx.closePath();
-        ctx.fillStyle = i % 2 === 0 ? '#b68934' : '#6f4e16'; ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(0, -108); ctx.lineTo(14, -14); ctx.lineTo(0, 0); ctx.closePath();
+        ctx.fillStyle = i % 2 === 0 ? '#f0cf82' : '#9c7124';
+        ctx.fill();
       }
       ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2);
       ctx.fillStyle = '#0d1b38'; ctx.fill();
@@ -1954,51 +1597,60 @@ Return ONLY valid JSON matching the requested schema.`;
       ctx.restore();
 
       const tex = new THREE.CanvasTexture(c);
-      if (renderer && renderer.capabilities) {
-        tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-      }
+      if (renderer && renderer.capabilities) tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
       return tex;
     }
 
-    // ==================== THREE.JS SCENE & BOARD ====================
-    let scene, camera, renderer, controls, boardGroup, dieMesh;
-    let nodes = [];
-    let highlightMeshes = [];
-    let particles = [];
-    let candleLights = [];
-    let autoOrbit = true;
-    let targetCamPos = new THREE.Vector3(0, 22, 23);
-    let targetLookAt = new THREE.Vector3(0, 0, 0);
-    let isCameraLerping = false;
+    function updateCategoryPlaqueTexture(lang) {
+      if (!plaqueMesh) return;
+      try {
+        const c = document.createElement('canvas');
+        c.width = 1024; c.height = 128;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#120a06';
+        ctx.fillRect(0, 0, 1024, 128);
+        ctx.strokeStyle = '#d4a04a';
+        ctx.lineWidth = 5;
+        ctx.strokeRect(4, 4, 1016, 120);
 
-    const RING_COUNT = 24;
-    const RING_RADIUS = 10.5;
-    const SPOKE_LEN = 3;
+        const colW = 1000 / 6;
+        CATEGORIES.forEach((cat, i) => {
+          const x = 12 + i * colW;
+          ctx.fillStyle = cat.colorHex;
+          ctx.fillRect(x + 6, 22, 26, 84);
+          ctx.strokeStyle = '#f5d076';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x + 6, 22, 26, 84);
+
+          ctx.fillStyle = '#fef08a';
+          ctx.font = 'bold 17px Inter, sans-serif';
+          ctx.textBaseline = 'middle';
+          const label = getCategoryDisplayName(i, lang || 'no');
+          ctx.fillText(label.slice(0, 14), x + 40, 64);
+        });
+        if (plaqueMesh.material.map) plaqueMesh.material.map.dispose();
+        plaqueMesh.material.map = new THREE.CanvasTexture(c);
+        plaqueMesh.material.needsUpdate = true;
+      } catch (_) {}
+    }
 
     function buildBoardGraph() {
       nodes = [];
       nodes.push({ id: 0, type: 'hub', x: 0, z: 0, catIdx: -1, neighbors: [] });
-
       for (let i = 0; i < RING_COUNT; i++) {
         const ang = (i / RING_COUNT) * Math.PI * 2;
         const isHQ = (i % 4 === 0);
         const catIdx = isHQ ? (i / 4) : ((i + 1) % 6);
         nodes.push({
-          id: 1 + i,
-          type: isHQ ? 'hq' : 'ring',
-          x: Math.cos(ang) * RING_RADIUS,
-          z: Math.sin(ang) * RING_RADIUS,
-          catIdx,
-          neighbors: []
+          id: 1 + i, type: isHQ ? 'hq' : 'ring',
+          x: Math.cos(ang) * RING_RADIUS, z: Math.sin(ang) * RING_RADIUS,
+          catIdx, neighbors: []
         });
       }
       for (let i = 0; i < RING_COUNT; i++) {
         const id = 1 + i;
-        const next = 1 + ((i + 1) % RING_COUNT);
-        const prev = 1 + ((i - 1 + RING_COUNT) % RING_COUNT);
-        nodes[id].neighbors.push(next, prev);
+        nodes[id].neighbors.push(1 + ((i + 1) % RING_COUNT), 1 + ((i - 1 + RING_COUNT) % RING_COUNT));
       }
-
       let nextId = 1 + RING_COUNT;
       for (let s = 0; s < 6; s++) {
         const hqId = 1 + s * 4;
@@ -2007,15 +1659,7 @@ Return ONLY valid JSON matching the requested schema.`;
         for (let step = 1; step <= SPOKE_LEN; step++) {
           const t = step / (SPOKE_LEN + 1);
           const id = nextId++;
-          const node = {
-            id,
-            type: 'spoke',
-            x: hqNode.x * t,
-            z: hqNode.z * t,
-            catIdx: (s + step) % 6,
-            neighbors: [prevId]
-          };
-          nodes.push(node);
+          nodes.push({ id, type: 'spoke', x: hqNode.x * t, z: hqNode.z * t, catIdx: (s + step) % 6, neighbors: [prevId] });
           nodes[prevId].neighbors.push(id);
           prevId = id;
         }
@@ -2032,22 +1676,30 @@ Return ONLY valid JSON matching the requested schema.`;
       const skinMat = new THREE.MeshStandardMaterial({ color: 0xf2ccb0, roughness: 0.8 });
 
       const base = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.72, 0.26, 20), brassMat);
-      base.position.y = 0.13; base.castShadow = true; group.add(base);
+      base.position.y = 0.13;
+      base.castShadow = true;
+      group.add(base);
 
       const wedgeMeshes = [];
       for (let i = 0; i < 6; i++) {
         const wGeo = new THREE.CylinderGeometry(0.56, 0.56, 0.14, 6, 1, false, (i * Math.PI) / 3, Math.PI / 3 - 0.06);
         const wMat = new THREE.MeshStandardMaterial({ color: CATEGORIES[i].color, roughness: 0.65, metalness: 0.12 });
         const wMesh = new THREE.Mesh(wGeo, wMat);
-        wMesh.position.y = 0.28; wMesh.visible = false; group.add(wMesh);
+        wMesh.position.y = 0.28;
+        wMesh.visible = false;
+        group.add(wMesh);
         wedgeMeshes.push(wMesh);
       }
 
       const body = new THREE.Mesh(new THREE.ConeGeometry(0.4, 1.05, 12), clothMat);
-      body.position.y = 0.84; body.castShadow = true; group.add(body);
+      body.position.y = 0.84;
+      body.castShadow = true;
+      group.add(body);
 
       const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 14), skinMat);
-      head.position.y = 1.42; head.castShadow = true; group.add(head);
+      head.position.y = 1.42;
+      head.castShadow = true;
+      group.add(head);
 
       if (archetypeIdx === 0) {
         const helm = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.27, 0.26, 12), new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.8, roughness: 0.25 }));
@@ -2073,10 +1725,6 @@ Return ONLY valid JSON matching the requested schema.`;
 
     function initScene() {
       const container = document.getElementById('canvas-container');
-      if (typeof THREE === 'undefined' || !container) {
-        throw new Error('Three.js eller #canvas-container mangler.');
-      }
-
       scene = new THREE.Scene();
       scene.background = new THREE.Color(0x040811);
 
@@ -2089,7 +1737,7 @@ Return ONLY valid JSON matching the requested schema.`;
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.0;
+      renderer.toneMappingExposure = 0.98;
       container.innerHTML = '';
       container.appendChild(renderer.domElement);
 
@@ -2103,12 +1751,12 @@ Return ONLY valid JSON matching the requested schema.`;
         controls.addEventListener('start', () => { autoOrbit = false; isCameraLerping = false; });
       }
 
-      // Dramatic ONE-SIDED (+X / +Z) lighting with moody opposite (-X / -Z) shadows
-      scene.add(new THREE.AmbientLight(0x281e18, 0.24));
-      scene.add(new THREE.HemisphereLight(0x526078, 0x1a0e08, 0.18));
+      // One-sided strong warm lighting from +X / +Z
+      scene.add(new THREE.AmbientLight(0x281e18, 0.25));
+      scene.add(new THREE.HemisphereLight(0x4a5568, 0x1a0e08, 0.18));
 
-      const keyLight = new THREE.DirectionalLight(0xffcf91, 1.38);
-      keyLight.position.set(22, 24, 18);
+      const keyLight = new THREE.DirectionalLight(0xffcb80, 0.92);
+      keyLight.position.set(20, 24, 18);
       keyLight.castShadow = true;
       keyLight.shadow.mapSize.set(2048, 2048);
       keyLight.shadow.camera.left = -18;
@@ -2118,12 +1766,8 @@ Return ONLY valid JSON matching the requested schema.`;
       scene.add(keyLight);
 
       const rimLight = new THREE.DirectionalLight(0x3a527a, 0.16);
-      rimLight.position.set(-20, 12, -16);
+      rimLight.position.set(-18, 12, -16);
       scene.add(rimLight);
-
-      const accentPoint = new THREE.PointLight(0xffb463, 0.42, 34);
-      accentPoint.position.set(6, 9, 6);
-      scene.add(accentPoint);
 
       // Aged dark walnut table
       const table = new THREE.Mesh(
@@ -2138,91 +1782,140 @@ Return ONLY valid JSON matching the requested schema.`;
       boardGroup = new THREE.Group();
       scene.add(boardGroup);
 
-      // Square dark mahogany rim (26.6 x 0.72 x 26.6)
-      const rimMat = new THREE.MeshStandardMaterial({ map: createMahoganyTexture(), roughness: 0.56, metalness: 0.08 });
-      const rim = new THREE.Mesh(new THREE.BoxGeometry(26.6, 0.72, 26.6), rimMat);
+      // Square dark mahogany rim
+      const rim = new THREE.Mesh(
+        new THREE.BoxGeometry(26.6, 0.72, 26.6),
+        new THREE.MeshStandardMaterial({ map: createMahoganyTexture(), roughness: 0.56, metalness: 0.08 })
+      );
       rim.position.y = -0.14;
       rim.receiveShadow = true;
       rim.castShadow = true;
       boardGroup.add(rim);
 
-      // Gold brass bezel rails & corner brass brackets with rivets
       const brassTrimMat = new THREE.MeshStandardMaterial({ color: 0xd4a04a, metalness: 0.82, roughness: 0.26 });
-      const railOffset = 12.65;
-      [
-        { w: 25.5, d: 0.22, x: 0, z: -railOffset },
-        { w: 25.5, d: 0.22, x: 0, z: railOffset },
-        { w: 0.22, d: 25.5, x: -railOffset, z: 0 },
-        { w: 0.22, d: 25.5, x: railOffset, z: 0 }
-      ].forEach(r => {
-        const rail = new THREE.Mesh(new THREE.BoxGeometry(r.w, 0.14, r.d), brassTrimMat);
-        rail.position.set(r.x, 0.23, r.z);
-        boardGroup.add(rail);
-      });
 
-      const rivetGeo = new THREE.SphereGeometry(0.16, 12, 8);
-      const bracketOff = 12.85;
-      [
-        [-bracketOff, -bracketOff],
-        [bracketOff, -bracketOff],
-        [-bracketOff, bracketOff],
-        [bracketOff, bracketOff]
-      ].forEach(([bx, bz]) => {
-        const bracket = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.18, 1.1), brassTrimMat);
-        bracket.position.set(bx, 0.24, bz);
-        boardGroup.add(bracket);
-        const rivet = new THREE.Mesh(rivetGeo, brassTrimMat);
-        rivet.position.set(bx, 0.35, bz);
-        boardGroup.add(rivet);
-      });
+      // Brass bezel rails & corner brackets
+      try {
+        const railOffset = 12.65;
+        [
+          { w: 25.5, d: 0.22, x: 0, z: -railOffset },
+          { w: 25.5, d: 0.22, x: 0, z: railOffset },
+          { w: 0.22, d: 25.5, x: -railOffset, z: 0 },
+          { w: 0.22, d: 25.5, x: railOffset, z: 0 }
+        ].forEach(r => {
+          const rail = new THREE.Mesh(new THREE.BoxGeometry(r.w, 0.14, r.d), brassTrimMat);
+          rail.position.set(r.x, 0.23, r.z);
+          boardGroup.add(rail);
+        });
+        const rivetGeo = new THREE.SphereGeometry(0.16, 12, 8);
+        const bo = 12.85;
+        [[-bo, -bo], [bo, -bo], [-bo, bo], [bo, bo]].forEach(([bx, bz]) => {
+          const bracket = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.18, 1.1), brassTrimMat);
+          bracket.position.set(bx, 0.24, bz);
+          boardGroup.add(bracket);
+          const rivet = new THREE.Mesh(rivetGeo, brassTrimMat);
+          rivet.position.set(bx, 0.35, bz);
+          boardGroup.add(rivet);
+        });
+      } catch (_) {}
 
       // Sculpted antique brass side pull handles on ±X edges
       try {
-        const handleMat = new THREE.MeshStandardMaterial({ color: 0xc9963e, metalness: 0.86, roughness: 0.24 });
-        [-1, 1].forEach(side => {
-          const hg = new THREE.Group();
-          hg.position.set(side * 13.32, -0.1, 0);
-          hg.rotation.y = side === 1 ? Math.PI / 2 : -Math.PI / 2;
-
-          const plate = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.56, 0.18), handleMat);
-          hg.add(plate);
-
-          [-1.85, -0.75, 0.75, 1.85].forEach(rx => {
-            const rv = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 8), brassTrimMat);
-            rv.position.set(rx, 0, 0.11);
-            hg.add(rv);
+        [-13.38, 13.38].forEach(hx => {
+          const plate = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.44, 4.4), brassTrimMat);
+          plate.position.set(hx, -0.1, 0);
+          boardGroup.add(plate);
+          const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 3.2, 12), brassTrimMat);
+          bar.rotation.x = Math.PI / 2;
+          bar.position.set(hx + (hx > 0 ? 0.35 : -0.35), -0.1, 0);
+          boardGroup.add(bar);
+          [-1.5, 1.5].forEach(pz => {
+            const post = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.4, 10), brassTrimMat);
+            post.rotation.z = Math.PI / 2;
+            post.position.set(hx + (hx > 0 ? 0.18 : -0.18), -0.1, pz);
+            boardGroup.add(post);
           });
-
-          [-1.25, 1.25].forEach(px => {
-            const post = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.42, 12), handleMat);
-            post.rotation.x = Math.PI / 2;
-            post.position.set(px, 0, 0.28);
-            hg.add(post);
-          });
-
-          const bail = new THREE.Mesh(new THREE.TorusGeometry(1.25, 0.13, 12, 24, Math.PI), handleMat);
-          bail.position.set(0, -0.05, 0.46);
-          bail.rotation.x = Math.PI * 0.72;
-          hg.add(bail);
-
-          const swell = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.42, 12), brassTrimMat);
-          swell.rotation.z = Math.PI / 2;
-          swell.position.set(0, -0.82, 1.12);
-          hg.add(swell);
-
-          boardGroup.add(hg);
         });
-      } catch (err) {
-        console.warn('Handle construction warning:', err);
-      }
+      } catch (_) {}
 
-      // Square full-grain midnight-blue leather playing deck with bump map
-      const leatherBump = createLeatherBumpTexture();
+      // Front brass-framed category legend plaque (placed cleanly on the walnut table in front of the mahogany rim)
+      try {
+        const plaqueGroup = new THREE.Group();
+        plaqueGroup.position.set(0, -0.02, 14.3);
+        plaqueGroup.rotation.x = -0.35;
+
+        const plaqueFrame = new THREE.Mesh(
+          new THREE.BoxGeometry(17.1, 2.32, 0.22),
+          brassTrimMat
+        );
+        plaqueFrame.castShadow = true;
+        plaqueFrame.receiveShadow = true;
+        plaqueGroup.add(plaqueFrame);
+
+        const plaqueGeo = new THREE.PlaneGeometry(16.5, 2.05);
+        const plaqueMat = new THREE.MeshStandardMaterial({ roughness: 0.48, metalness: 0.16 });
+        plaqueMesh = new THREE.Mesh(plaqueGeo, plaqueMat);
+        plaqueMesh.position.set(0, 0, 0.12);
+        plaqueGroup.add(plaqueMesh);
+
+        boardGroup.add(plaqueGroup);
+        updateCategoryPlaqueTexture('no');
+      } catch (_) {}
+
+      // Realistic dripping corner candlesticks with stronger +X/+Z lights
+      candleLights = [];
+      try {
+        const holderMat = new THREE.MeshStandardMaterial({ color: 0xb88635, metalness: 0.85, roughness: 0.28 });
+        const waxMat = new THREE.MeshStandardMaterial({ color: 0xe6d4b3, roughness: 0.88, metalness: 0.02 });
+        const flameMat = new THREE.MeshBasicMaterial({ color: 0xffd27d });
+        const flameCoreMat = new THREE.MeshBasicMaterial({ color: 0xfff6d6 });
+        const blueBaseMat = new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.65 });
+
+        [[-15.2, -15.2], [15.2, -15.2], [-15.2, 15.2], [15.2, 15.2]].forEach(([cx, cz], idx) => {
+          const cg = new THREE.Group();
+          cg.position.set(cx, -0.45, cz);
+          const saucer = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.12, 0.22, 20), holderMat);
+          saucer.position.y = 0.11; cg.add(saucer);
+          const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.42, 0.65, 14), holderMat);
+          stem.position.y = 0.52; cg.add(stem);
+          const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.4, 0.24, 16), holderMat);
+          cup.position.y = 0.92; cg.add(cup);
+
+          const waxH = 1.65 + (idx % 2) * 0.35;
+          const wax = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.44, waxH, 16), waxMat);
+          wax.position.y = 1.0 + waxH / 2; cg.add(wax);
+          const pool = new THREE.Mesh(new THREE.CylinderGeometry(0.41, 0.41, 0.08, 16), waxMat);
+          pool.position.y = 1.0 + waxH; cg.add(pool);
+          const drip = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 0.45, 8), waxMat);
+          drip.position.set(0.38, 1.0 + waxH - 0.25, 0.12); cg.add(drip);
+
+          const wick = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.22, 6), new THREE.MeshBasicMaterial({ color: 0x1a110b }));
+          wick.position.y = 1.0 + waxH + 0.08; cg.add(wick);
+          const blueBase = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), blueBaseMat);
+          blueBase.position.y = 1.0 + waxH + 0.22; cg.add(blueBase);
+          const flame = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.58, 12), flameMat);
+          flame.position.y = 1.0 + waxH + 0.44; cg.add(flame);
+          const core = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), flameCoreMat);
+          core.position.y = 1.0 + waxH + 0.34; cg.add(core);
+
+          // Stronger warm illumination from the +X / +Z side
+          const isWarmSide = (cx > 0 && cz > 0) || (cx > 0 || cz > 0);
+          const baseInt = (cx > 0 && cz > 0) ? 2.4 : (isWarmSide ? 1.45 : 0.72);
+          const cLight = new THREE.PointLight(0xff9c3b, baseInt, 38, 1.35);
+          cLight.position.set(cx, 1.0 + waxH + 0.65 - 0.45, cz);
+          scene.add(cLight);
+
+          candleLights.push({ light: cLight, flame, core, baseIntensity: baseInt, phase: idx * 1.9 + Math.random() * 2 });
+          scene.add(cg);
+        });
+      } catch (_) {}
+
+      // Square full-grain midnight-blue leather playing deck with Greco-Roman inlays
       const surface = new THREE.Mesh(
         new THREE.BoxGeometry(24.7, 0.48, 24.7),
         new THREE.MeshStandardMaterial({
-          map: createLuxuryBoardTexture(),
-          bumpMap: leatherBump,
+          map: createGrecoRomanBoardTexture(),
+          bumpMap: createLeatherBumpTexture(),
           bumpScale: 0.045,
           roughness: 0.72,
           metalness: 0.08
@@ -2232,227 +1925,10 @@ Return ONLY valid JSON matching the requested schema.`;
       surface.receiveShadow = true;
       boardGroup.add(surface);
 
-      // Greco-Roman antique-gold inlays across all 4 corners + interior circle wedge sectors + 48-unit meander frieze
-      try {
-        const ringTex = createGrecoRomanArtTexture('innerRing');
-        const ringMesh = new THREE.Mesh(
-          new THREE.PlaneGeometry(18.6, 18.6),
-          new THREE.MeshStandardMaterial({
-            map: ringTex,
-            transparent: true,
-            opacity: 0.92,
-            metalness: 0.78,
-            roughness: 0.32,
-            depthWrite: false
-          })
-        );
-        ringMesh.rotation.x = -Math.PI / 2;
-        ringMesh.position.y = 0.252;
-        boardGroup.add(ringMesh);
-
-        const cornerDefs = [
-          { x: -9.5, z: -9.5, v: 'owl', label: 'ΓΝΩΘΙ ΣΑΥΤΟΝ' },
-          { x: 9.5, z: -9.5, v: 'aquila', label: 'SAPIENTIA' },
-          { x: -9.5, z: 9.5, v: 'lyre', label: 'CARPE DIEM' },
-          { x: 9.5, z: 9.5, v: 'amphora', label: 'VENI·VIDI·VICI' }
-        ];
-        cornerDefs.forEach(cd => {
-          const tex = createGrecoRomanArtTexture(cd.v, cd.label);
-          const m = new THREE.Mesh(
-            new THREE.PlaneGeometry(4.4, 4.4),
-            new THREE.MeshStandardMaterial({
-              map: tex,
-              transparent: true,
-              opacity: 0.88,
-              metalness: 0.76,
-              roughness: 0.32,
-              depthWrite: false
-            })
-          );
-          m.rotation.x = -Math.PI / 2;
-          m.position.set(cd.x, 0.251, cd.z);
-          boardGroup.add(m);
-        });
-
-        const wedgeVariants = [
-          { v: 'owl', label: 'I' },
-          { v: 'column', label: 'II' },
-          { v: 'lyre', label: 'III' },
-          { v: 'sunburst', label: 'IV' },
-          { v: 'amphora', label: 'V' },
-          { v: 'aquila', label: 'VI' }
-        ];
-        wedgeVariants.forEach((wv, idx) => {
-          const ang = (idx / 6) * Math.PI * 2 + Math.PI / 6;
-          const r = 5.45;
-          const tex = createGrecoRomanArtTexture(wv.v, wv.label);
-          const wm = new THREE.Mesh(
-            new THREE.PlaneGeometry(2.65, 2.65),
-            new THREE.MeshStandardMaterial({
-              map: tex,
-              transparent: true,
-              opacity: 0.85,
-              metalness: 0.78,
-              roughness: 0.3,
-              depthWrite: false
-            })
-          );
-          wm.rotation.x = -Math.PI / 2;
-          wm.position.set(Math.cos(ang) * r, 0.251, Math.sin(ang) * r);
-          boardGroup.add(wm);
-        });
-      } catch (err) {
-        console.warn('Greco-Roman inlay warning:', err);
-      }
-
-      // Distinct procedural color & bump textures for all 6 categories
-      try {
-        categoryTextureSet = createCategoryTextures();
-      } catch (err) {
-        console.warn('Category texture warning:', err);
-        categoryTextureSet = [];
-      }
-
-      // Recessed brass-framed front category legend plaque on the +Z mahogany rim
-      try {
-        categoryPlaqueCanvas = document.createElement('canvas');
-        categoryPlaqueCanvas.width = 1024;
-        categoryPlaqueCanvas.height = 180;
-        categoryPlaqueTexture = new THREE.CanvasTexture(categoryPlaqueCanvas);
-        drawCategoryPlaqueTexture(playerLangs[0] || 'no');
-
-        const plaqueFrame = new THREE.Mesh(new THREE.BoxGeometry(15.6, 0.16, 2.95), brassTrimMat);
-        plaqueFrame.position.set(0, 0.24, 13.05);
-        boardGroup.add(plaqueFrame);
-
-        const plaqueFace = new THREE.Mesh(
-          new THREE.PlaneGeometry(15.1, 2.62),
-          new THREE.MeshStandardMaterial({
-            map: categoryPlaqueTexture,
-            roughness: 0.38,
-            metalness: 0.22
-          })
-        );
-        plaqueFace.rotation.x = -Math.PI / 2;
-        plaqueFace.position.set(0, 0.33, 13.05);
-        boardGroup.add(plaqueFace);
-      } catch (err) {
-        console.warn('Category plaque warning:', err);
-      }
-
-      // Realistic corner candlesticks with wax drips, charred wicks, multi-layered flames, halo sprites & ONE-SIDED (+X/+Z) stronger lights
-      try {
-        candleLights = [];
-        const holderMat = new THREE.MeshStandardMaterial({ color: 0xa8762d, metalness: 0.86, roughness: 0.26 });
-        const waxPoolMat = new THREE.MeshStandardMaterial({ color: 0xf4e6c8, roughness: 0.22, metalness: 0.04 });
-        const flameBaseMat = new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.72 });
-        const flameCoreMat = new THREE.MeshBasicMaterial({ color: 0xfff8dc });
-        const flameOuterMat = new THREE.MeshBasicMaterial({ color: 0xffb347, transparent: true, opacity: 0.92 });
-        const glowTex = createFlameGlowTexture();
-
-        const candleOffsets = [
-          [-15.2, -15.2, false],
-          [15.2, -15.2, true],
-          [-15.2, 15.2, false],
-          [15.2, 15.2, true]
-        ];
-        candleOffsets.forEach(([cx, cz, isBrightSide], idx) => {
-          const candleGroup = new THREE.Group();
-          candleGroup.position.set(cx, -0.45, cz);
-
-          const saucer = new THREE.Mesh(new THREE.CylinderGeometry(1.08, 1.24, 0.22, 24), holderMat);
-          saucer.position.y = 0.11; saucer.castShadow = true; saucer.receiveShadow = true;
-          candleGroup.add(saucer);
-
-          const lip = new THREE.Mesh(new THREE.TorusGeometry(1.06, 0.07, 10, 24), holderMat);
-          lip.rotation.x = Math.PI / 2; lip.position.y = 0.22;
-          candleGroup.add(lip);
-
-          const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.44, 0.72, 16), holderMat);
-          stem.position.y = 0.56; stem.castShadow = true;
-          candleGroup.add(stem);
-
-          const collar = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.07, 10, 18), brassTrimMat);
-          collar.rotation.x = Math.PI / 2; collar.position.y = 0.72;
-          candleGroup.add(collar);
-
-          const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.42, 0.24, 18), holderMat);
-          cup.position.y = 0.96;
-          candleGroup.add(cup);
-
-          const waxH = 1.72 + (idx % 2) * 0.36;
-          const waxColor = idx % 2 === 0 ? 0xe8d8b7 : 0xdfd0ad;
-          const wax = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.43, 0.46, waxH, 20),
-            new THREE.MeshStandardMaterial({ color: waxColor, roughness: 0.76, metalness: 0.02 })
-          );
-          wax.position.y = 1.04 + waxH / 2; wax.castShadow = true;
-          candleGroup.add(wax);
-
-          const pool = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.38, 0.06, 18), waxPoolMat);
-          pool.position.y = 1.04 + waxH + 0.01;
-          candleGroup.add(pool);
-
-          // Organic vertical wax drips with droplet tips
-          for (let d = 0; d < 4; d++) {
-            const da = (d / 4) * Math.PI * 2 + idx * 0.6;
-            const dLen = 0.35 + ((d + idx) % 3) * 0.22;
-            const drip = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, dLen, 8), waxPoolMat);
-            drip.position.set(Math.cos(da) * 0.44, 1.04 + waxH - dLen / 2, Math.sin(da) * 0.44);
-            candleGroup.add(drip);
-            const dropTip = new THREE.Mesh(new THREE.SphereGeometry(0.052, 8, 8), waxPoolMat);
-            dropTip.position.set(Math.cos(da) * 0.44, 1.04 + waxH - dLen, Math.sin(da) * 0.44);
-            candleGroup.add(dropTip);
-          }
-
-          const wick = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.026, 0.03, 0.24, 6),
-            new THREE.MeshBasicMaterial({ color: 0x1a110b })
-          );
-          wick.position.y = 1.04 + waxH + 0.11;
-          candleGroup.add(wick);
-
-          const fBase = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), flameBaseMat);
-          fBase.position.y = 1.04 + waxH + 0.26;
-          candleGroup.add(fBase);
-
-          const flame = new THREE.Mesh(new THREE.ConeGeometry(0.21, 0.62, 14), flameOuterMat);
-          flame.position.y = 1.04 + waxH + 0.48;
-          candleGroup.add(flame);
-
-          const core = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), flameCoreMat);
-          core.position.y = 1.04 + waxH + 0.35;
-          candleGroup.add(core);
-
-          const halo = new THREE.Sprite(
-            new THREE.SpriteMaterial({ map: glowTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: isBrightSide ? 0.92 : 0.62 })
-          );
-          halo.scale.set(isBrightSide ? 2.9 : 2.1, isBrightSide ? 2.9 : 2.1, 1);
-          halo.position.y = 1.04 + waxH + 0.48;
-          candleGroup.add(halo);
-
-          // Stronger light ONLY on the +X / +Z side candles
-          const baseIntensity = isBrightSide ? 2.35 : 0.95;
-          const dist = isBrightSide ? 48 : 26;
-          const cLight = new THREE.PointLight(0xffa442, baseIntensity, dist, 1.35);
-          cLight.position.set(cx, 1.04 + waxH + 0.65 - 0.45, cz);
-          scene.add(cLight);
-
-          candleLights.push({
-            light: cLight,
-            flame,
-            core,
-            halo,
-            baseIntensity,
-            phase: idx * 1.9 + Math.random() * 2
-          });
-          scene.add(candleGroup);
-        });
-      } catch (err) {
-        console.warn('Candle construction warning:', err);
-      }
-
       buildBoardGraph();
+
+      // Pre-build 6 distinct procedural category tile textures
+      const catTextures = CATEGORIES.map((_, idx) => createCategoryTileTexture(idx));
 
       highlightMeshes = [];
       nodes.forEach(n => {
@@ -2468,18 +1944,16 @@ Return ONLY valid JSON matching the requested schema.`;
           n.mesh = hub;
         } else {
           const rad = n.type === 'hq' ? 1.05 : 0.72;
-          const texEntry = categoryTextureSet[n.catIdx];
-          const tileMat = new THREE.MeshStandardMaterial({
-            color: texEntry ? 0xffffff : CATEGORIES[n.catIdx].color,
-            map: texEntry ? texEntry.colorTex : null,
-            bumpMap: texEntry ? texEntry.bumpTex : null,
-            bumpScale: 0.035,
-            roughness: n.catIdx === 3 ? 0.38 : 0.72,
-            metalness: n.catIdx === 3 ? 0.38 : 0.1
-          });
+          const strongRelief = (n.catIdx === 2 || n.catIdx === 3 || n.catIdx === 5);
           const tile = new THREE.Mesh(
             new THREE.CylinderGeometry(rad, rad + 0.05, n.type === 'hq' ? 0.2 : 0.14, 24),
-            tileMat
+            new THREE.MeshStandardMaterial({
+              map: catTextures[n.catIdx],
+              bumpMap: catTextures[n.catIdx],
+              bumpScale: strongRelief ? 0.075 : 0.03,
+              roughness: strongRelief ? 0.58 : 0.68,
+              metalness: strongRelief ? 0.18 : 0.12
+            })
           );
           tile.position.set(n.x, 0.27, n.z);
           tile.receiveShadow = true;
@@ -2511,6 +1985,7 @@ Return ONLY valid JSON matching the requested schema.`;
         highlightMeshes[n.id] = hl;
       });
 
+      // 3D Dice
       const dieMats = [1, 2, 3, 4, 5, 6].map(num => {
         const dc = document.createElement('canvas');
         dc.width = 128; dc.height = 128;
@@ -2529,7 +2004,7 @@ Return ONLY valid JSON matching the requested schema.`;
         return new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(dc), roughness: 0.4, metalness: 0.05 });
       });
       dieMesh = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.1, 1.1), dieMats);
-      dieMesh.position.set(0, 1.35, 0);
+      dieMesh.position.set(0, 0.79, 0);
       dieMesh.castShadow = true;
       dieMesh.visible = false;
       boardGroup.add(dieMesh);
@@ -2544,9 +2019,7 @@ Return ONLY valid JSON matching the requested schema.`;
         raycaster.setFromCamera(pointer, camera);
         const clickable = nodes.filter(n => reachableNodeIds.has(n.id)).map(n => n.mesh);
         const hits = raycaster.intersectObjects(clickable, false);
-        if (hits.length > 0) {
-          moveCurrentPlayerTo(hits[0].object.userData.nodeId);
-        }
+        if (hits.length > 0) moveCurrentPlayerTo(hits[0].object.userData.nodeId);
       });
 
       window.addEventListener('resize', () => {
@@ -2575,22 +2048,21 @@ Return ONLY valid JSON matching the requested schema.`;
 
     function animate() {
       requestAnimationFrame(animate);
+      if (!scene || !camera || !renderer) return;
       const t = performance.now() * 0.001;
 
-      if (camera && autoOrbit && phase === 'setup') {
+      if (autoOrbit && phase === 'setup') {
         camera.position.x = Math.sin(t * 0.14) * 23;
         camera.position.z = Math.cos(t * 0.14) * 23;
         camera.position.y = 19.5;
         camera.lookAt(0, 0, 0);
-      } else if (camera && isCameraLerping) {
+      } else if (isCameraLerping) {
         camera.position.lerp(targetCamPos, 0.06);
         if (controls && controls.target) controls.target.lerp(targetLookAt, 0.06);
         if (camera.position.distanceTo(targetCamPos) < 0.2) isCameraLerping = false;
       }
 
-      if (controls && typeof controls.update === 'function' && !(autoOrbit && phase === 'setup')) {
-        controls.update();
-      }
+      if (controls && !(autoOrbit && phase === 'setup')) controls.update();
 
       highlightMeshes.forEach((hl, id) => {
         if (hl && hl.visible) {
@@ -2607,35 +2079,23 @@ Return ONLY valid JSON matching the requested schema.`;
         p.userData.vy -= 0.14;
         p.userData.life -= 0.025;
         p.scale.setScalar(Math.max(0.01, p.userData.life));
-        if (p.userData.life <= 0) {
-          scene.remove(p);
-          particles.splice(i, 1);
-        }
+        if (p.userData.life <= 0) { scene.remove(p); particles.splice(i, 1); }
       }
 
-      // Organic candle flame & halo flicker
       candleLights.forEach((c) => {
         if (!c || !c.light) return;
-        const f1 = Math.sin(t * 7.5 + c.phase) * 0.11;
-        const f2 = Math.sin(t * 14.3 + c.phase * 1.7) * 0.065;
+        const f1 = Math.sin(t * 7.5 + c.phase) * 0.1;
+        const f2 = Math.sin(t * 14.3 + c.phase * 1.7) * 0.06;
         const flicker = 1 + f1 + f2;
         c.light.intensity = c.baseIntensity * flicker;
-        if (c.flame && c.flame.scale && c.flame.rotation) {
-          c.flame.scale.set(0.94 + Math.abs(f2), 0.92 + flicker * 0.14, 0.94 + Math.abs(f1));
+        if (c.flame) {
+          c.flame.scale.set(0.94 + Math.abs(f2), 0.92 + flicker * 0.12, 0.94 + Math.abs(f1));
           c.flame.rotation.z = f2 * 0.9;
         }
-        if (c.core && c.core.scale) {
-          c.core.scale.setScalar(0.92 + Math.abs(f1) * 0.65);
-        }
-        if (c.halo && c.halo.scale) {
-          const hs = (c.baseIntensity > 1.5 ? 2.9 : 2.1) * (0.94 + flicker * 0.08);
-          c.halo.scale.set(hs, hs, 1);
-        }
+        if (c.core) c.core.scale.setScalar(0.92 + Math.abs(f1) * 0.6);
       });
 
-      if (renderer && scene && camera) {
-        renderer.render(scene, camera);
-      }
+      renderer.render(scene, camera);
     }
 
     // ==================== GAME LOGIC ====================
@@ -2648,45 +2108,37 @@ Return ONLY valid JSON matching the requested schema.`;
       const result = new Set();
       function dfs(id, rem, prev) {
         if (rem === 0) { result.add(id); return; }
-        nodes[id].neighbors.forEach(nxt => {
-          if (nxt !== prev) dfs(nxt, rem - 1, id);
-        });
+        nodes[id].neighbors.forEach(nxt => { if (nxt !== prev) dfs(nxt, rem - 1, id); });
       }
       dfs(startId, steps, -1);
       return result;
     }
 
+    // Finds a safe open spot on the board clear of all player figurines, hub, rim, and front plaque
     function findSafeDiePosition() {
-      const candidates = [
-        { x: 0, z: 0 },
-        { x: 3.4, z: 3.4 },
-        { x: -3.4, z: 3.4 },
-        { x: 3.4, z: -3.4 },
-        { x: -3.4, z: -3.4 },
-        { x: 0, z: 4.8 },
-        { x: 0, z: -4.8 },
-        { x: 4.8, z: 0 },
-        { x: -4.8, z: 0 }
-      ];
-      const minClearance = 2.2;
-      for (let i = 0; i < candidates.length; i++) {
-        const c = candidates[i];
-        const safe = players.every(p => {
-          if (!p || !p.mesh) return true;
+      const candidates = [{ x: 0, z: 0 }];
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2 + Math.PI / 6;
+        candidates.push({ x: Math.cos(a) * 5.2, z: Math.sin(a) * 5.2 });
+      }
+      for (const c of candidates) {
+        if (c.z > 9.5) continue;
+        const clear = players.every(p => {
+          if (!p.mesh) return true;
           const dx = p.mesh.position.x - c.x;
           const dz = p.mesh.position.z - c.z;
-          return Math.hypot(dx, dz) >= minClearance;
+          return Math.hypot(dx, dz) >= 2.2;
         });
-        if (safe) return c;
+        if (clear) return c;
       }
-      return { x: 3.6, z: -3.6 };
+      return { x: 4.5, z: -4.5 };
     }
 
     function rollDice() {
       if (phase !== 'roll') return;
       phase = 'rolling';
-      const rollBtn = document.getElementById('btn-roll');
-      if (rollBtn) rollBtn.disabled = true;
+      const btn = document.getElementById('btn-roll');
+      if (btn) btn.disabled = true;
       sfxRoll();
 
       const roll = 1 + Math.floor(Math.random() * 6);
@@ -2697,30 +2149,28 @@ Return ONLY valid JSON matching the requested schema.`;
         dieMesh.visible = true;
       }
 
+      const faceRotations = {
+        1: [0, 0, Math.PI / 2],
+        2: [0, 0, -Math.PI / 2],
+        3: [0, 0, 0],
+        4: [Math.PI, 0, 0],
+        5: [-Math.PI / 2, 0, 0],
+        6: [Math.PI / 2, 0, 0]
+      };
+
       let ticks = 0;
       const iv = setInterval(() => {
         if (dieMesh) {
           dieMesh.rotation.x += 0.65;
           dieMesh.rotation.y += 0.55;
-          dieMesh.position.x = safePos.x;
-          dieMesh.position.z = safePos.z;
-          dieMesh.position.y = 1.65 + Math.abs(Math.sin(ticks * 0.7)) * 1.1;
+          dieMesh.position.y = 1.15 + Math.abs(Math.sin(ticks * 0.7)) * 1.1;
         }
         ticks++;
         if (ticks >= 12) {
           clearInterval(iv);
-          // Exact axis-aligned Euler angles so the rolled face (1–6) sits straight up (+Y) flush on the deck
-          const faceRotations = {
-            1: [0, 0, Math.PI / 2],
-            2: [0, 0, -Math.PI / 2],
-            3: [0, 0, 0],
-            4: [Math.PI, 0, 0],
-            5: [-Math.PI / 2, 0, 0],
-            6: [Math.PI / 2, 0, 0]
-          };
-          const targetRot = faceRotations[roll] || [0, 0, 0];
           if (dieMesh) {
-            dieMesh.rotation.set(targetRot[0], targetRot[1], targetRot[2]);
+            const rot = faceRotations[roll] || [0, 0, 0];
+            dieMesh.rotation.set(rot[0], rot[1], rot[2]);
             dieMesh.position.set(safePos.x, 0.79, safePos.z);
           }
           const badge = document.getElementById('dice-badge');
@@ -2729,9 +2179,7 @@ Return ONLY valid JSON matching the requested schema.`;
             badge.classList.remove('hidden');
           }
           reachableNodeIds = computeReachable(players[currentPlayerIdx].nodeId, roll);
-          reachableNodeIds.forEach(id => {
-            if (highlightMeshes[id]) highlightMeshes[id].visible = true;
-          });
+          reachableNodeIds.forEach(id => { if (highlightMeshes[id]) highlightMeshes[id].visible = true; });
           phase = 'move';
           setStatus(`Du rullet ${roll}! Klikk på et glødende felt på brettet.`);
         }
@@ -2747,42 +2195,24 @@ Return ONLY valid JSON matching the requested schema.`;
       const n = nodes[targetId];
       p.nodeId = targetId;
       sfxStep();
-
       const ox = (currentPlayerIdx % 2 === 0 ? -0.32 : 0.32);
       const oz = (currentPlayerIdx < 2 ? -0.32 : 0.32);
-      p.mesh.position.set(n.x + ox, 0.32, n.z + oz);
-
-      if (n.type === 'hub') {
-        const catIdx = Math.floor(Math.random() * 6);
-        askQuestion(catIdx, p.wedges.size === 6);
-      } else {
-        askQuestion(n.catIdx, n.type === 'hq');
-      }
+      if (p.mesh) p.mesh.position.set(n.x + ox, 0.32, n.z + oz);
+      if (n.type === 'hub') askQuestion(Math.floor(Math.random() * 6), p.wedges.size === 6);
+      else askQuestion(n.catIdx, n.type === 'hq');
     }
 
     function pickQuestion(lang, catKey) {
       if (!questionBank[lang]) questionBank[lang] = buildFallbackBankForLang(lang, selectedLocation);
-      if (!Array.isArray(questionBank[lang][catKey]) || questionBank[lang][catKey].length === 0) {
-        questionBank[lang][catKey] = buildFallbackBankForLang(lang, selectedLocation)[catKey] || [];
+      let list = questionBank[lang][catKey];
+      if (!Array.isArray(list) || list.length === 0) {
+        list = buildFallbackBankForLang(lang, selectedLocation)[catKey] || [];
+        questionBank[lang][catKey] = list.slice();
       }
-      const list = questionBank[lang][catKey];
-
-      let avail = [];
-      for (let i = 0; i < list.length; i++) {
-        const norm = (list[i].q || '').trim().toLowerCase();
-        if (!askedTextsSet.has(norm)) avail.push(i);
-      }
-      const pickIdx = avail.length > 0
-        ? avail[Math.floor(Math.random() * avail.length)]
-        : Math.floor(Math.random() * list.length);
-
-      // Remove used question card immediately from the active pool
-      const qObj = list.splice(pickIdx, 1)[0];
-      if (qObj && qObj.q) {
-        askedTextsSet.add(qObj.q.trim().toLowerCase());
-      }
-
-      // Generate a brand-new replacement question in the background
+      let idx = list.findIndex(item => !askedTextsSet.has((item.q || '').trim().toLowerCase()));
+      if (idx === -1) idx = 0;
+      const qObj = list.splice(idx, 1)[0];
+      askedTextsSet.add((qObj.q || '').trim().toLowerCase());
       generateReplacementQuestion(lang, catKey);
       return qObj;
     }
@@ -2841,9 +2271,7 @@ Return ONLY valid JSON matching the requested schema.`;
         p.score += 10;
         if (isWedge && !p.wedges.has(catIdx)) {
           p.wedges.add(catIdx);
-          if (p.mesh && p.mesh.userData.wedgeMeshes[catIdx]) {
-            p.mesh.userData.wedgeMeshes[catIdx].visible = true;
-          }
+          if (p.mesh && p.mesh.userData.wedgeMeshes[catIdx]) p.mesh.userData.wedgeMeshes[catIdx].visible = true;
           spawnSparks(p.mesh.position.x, p.mesh.position.y + 1.2, p.mesh.position.z, CATEGORIES[catIdx].color);
           sfxWedge();
           fb.className = 'mt-3 text-xs sm:text-sm font-bold px-3 py-2 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-200';
@@ -2865,14 +2293,8 @@ Return ONLY valid JSON matching the requested schema.`;
       cont.onclick = () => {
         document.getElementById('question-panel').classList.add('hidden');
         activeQuestion = null;
-        if (p.wedges.size >= 6) {
-          showVictory(p);
-          return;
-        }
-        if (!isCorrect && players.length > 1) {
-          currentPlayerIdx = (currentPlayerIdx + 1) % players.length;
-        }
-        drawCategoryPlaqueTexture(players[currentPlayerIdx]?.lang || 'no');
+        if (p.wedges.size >= 6) { showVictory(p); return; }
+        if (!isCorrect && players.length > 1) currentPlayerIdx = (currentPlayerIdx + 1) % players.length;
         phase = 'roll';
         setStatus(isCorrect ? `${p.name} får kaste på nytt!` : `${players[currentPlayerIdx].name} sin tur – kast terningen!`);
         updateHUD();
@@ -2883,7 +2305,7 @@ Return ONLY valid JSON matching the requested schema.`;
       phase = 'victory';
       sfxWedge();
       document.getElementById('victory-title').textContent = `🏆 ${winner.name} vant!`;
-      document.getElementById('victory-subtitle').textContent = `Alle 6 kakestykker samlet i Quiz-3D: ${selectedLocation}!`;
+      document.getElementById('victory-subtitle').textContent = `Alle 6 kakestykker samlet i Italo's Trivia game: ${selectedLocation}!`;
       const sb = document.getElementById('victory-scoreboard');
       sb.innerHTML = '';
       players.slice().sort((a, b) => b.wedges.size - a.wedges.size || b.score - a.score).forEach((p, idx) => {
@@ -2915,23 +2337,18 @@ Return ONLY valid JSON matching the requested schema.`;
         const label = (LANGUAGES.find(l => l.code === lc) || LANGUAGES[0]).label;
         const pctStart = 20 + Math.round((i / Math.max(1, uniqueLangs.length)) * 60);
         setLoadingStatus(`Tryller frem 36 unike spørsmål på ${label} (${i + 1}/${uniqueLangs.length})...`, pctStart);
-
         try {
           const res = await generateQuizForLanguage(lc, selectedLocation, selectedMinAge, selectedMaxAge, selectedGender, selectedDifficulty);
           questionBank[lc] = res.bank;
           generationStatus.total += res.count;
-          if (res.source === 'ai') {
-            generationStatus.aiCount += res.count;
-          } else {
+          if (res.source === 'ai') generationStatus.aiCount += res.count;
+          else {
             generationStatus.fallbackCount += res.count;
             generationStatus.usedFallback = true;
             if (res.error) errorMessages.push(res.error);
           }
         } catch (err) {
-          console.error('Feil i loadAllLanguages:', err);
           errorMessages.push(`[${label}]\n${err?.message || String(err)}`);
-          setLoadingStatus(`Feil for ${label}`, pctStart);
-          await new Promise(r => setTimeout(r, 600));
           questionBank[lc] = buildFallbackBankForLang(lc, selectedLocation);
           generationStatus.fallbackCount += 36;
           generationStatus.total += 36;
@@ -2946,6 +2363,7 @@ Return ONLY valid JSON matching the requested schema.`;
 
       stopFairyMusic();
       if (loading) loading.style.display = 'none';
+      playStartFanfare();
       updateGenStatusPill();
 
       const aiErrBox = document.getElementById('ai-error-box');
@@ -2966,7 +2384,6 @@ Return ONLY valid JSON matching the requested schema.`;
     async function startGame() {
       selectedLocation = (document.getElementById('input-location').value || '').trim() || 'Lokalhistorie';
       const count = selectedMode === 'solo' ? 1 : selectedCount;
-
       players.forEach(p => { if (p.mesh && boardGroup) boardGroup.remove(p.mesh); });
       players = [];
 
@@ -2975,21 +2392,13 @@ Return ONLY valid JSON matching the requested schema.`;
         const name = (inputs[i]?.value || suggestedNames[i] || `Spiller ${i + 1}`).trim();
         const lang = playerLangs[i] || 'no';
         const mesh = createFigurineMesh(i);
-        const ox = (i % 2 === 0 ? -0.45 : 0.45);
-        const oz = (i < 2 ? -0.45 : 0.45);
-        mesh.position.set(ox, 0.32, oz);
+        mesh.position.set(i % 2 === 0 ? -0.45 : 0.45, 0.32, i < 2 ? -0.45 : 0.45);
         if (boardGroup) boardGroup.add(mesh);
         players.push({ id: i, name, lang, nodeId: 0, wedges: new Set(), score: 0, mesh });
       }
 
-      drawCategoryPlaqueTexture(players[0]?.lang || 'no');
-
       const startOverlay = document.getElementById('start-overlay');
-      if (startOverlay) {
-        startOverlay.style.display = 'none';
-        startOverlay.classList.add('hidden');
-      }
-
+      if (startOverlay) { startOverlay.style.display = 'none'; startOverlay.classList.add('hidden'); }
       autoOrbit = false;
       targetCamPos.set(0, 21, 21);
       targetLookAt.set(0, 0, 0);
@@ -2997,10 +2406,6 @@ Return ONLY valid JSON matching the requested schema.`;
 
       await loadAllLanguages();
 
-      if (startOverlay) {
-        startOverlay.style.display = 'none';
-        startOverlay.classList.add('hidden');
-      }
       currentPlayerIdx = 0;
       phase = 'roll';
       document.getElementById('hud-layer').classList.remove('hidden');
@@ -3014,7 +2419,7 @@ Return ONLY valid JSON matching the requested schema.`;
       locInput.addEventListener('input', () => {
         selectedLocation = locInput.value.trim() || 'Lokalhistorie';
         document.getElementById('loc-preview').innerHTML = `Kategori 1: <strong class="text-amber-300">${selectedLocation}</strong>`;
-        drawCategoryPlaqueTexture(playerLangs[0] || 'no');
+        updateCategoryPlaqueTexture(players[currentPlayerIdx]?.lang || 'no');
       });
 
       const ageMin = document.getElementById('age-min');
@@ -3035,9 +2440,7 @@ Return ONLY valid JSON matching the requested schema.`;
       document.querySelectorAll('.gender-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           selectedGender = btn.dataset.gender;
-          document.querySelectorAll('.gender-btn').forEach(b => {
-            b.className = 'gender-btn btn-velvet px-1.5 py-1.5 rounded-lg text-[11px] font-bold pointer-events-auto';
-          });
+          document.querySelectorAll('.gender-btn').forEach(b => { b.className = 'gender-btn btn-velvet px-1.5 py-1.5 rounded-lg text-[11px] font-bold pointer-events-auto'; });
           btn.className = 'gender-btn btn-velvet-active px-1.5 py-1.5 rounded-lg text-[11px] font-bold pointer-events-auto';
           refreshSuggestedNames(true);
         });
@@ -3046,16 +2449,12 @@ Return ONLY valid JSON matching the requested schema.`;
       document.querySelectorAll('.diff-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           selectedDifficulty = btn.dataset.diff;
-          document.querySelectorAll('.diff-btn').forEach(b => {
-            b.className = 'diff-btn btn-velvet px-1.5 py-1.5 rounded-lg text-[11px] font-bold pointer-events-auto';
-          });
+          document.querySelectorAll('.diff-btn').forEach(b => { b.className = 'diff-btn btn-velvet px-1.5 py-1.5 rounded-lg text-[11px] font-bold pointer-events-auto'; });
           btn.className = 'diff-btn btn-velvet-active px-1.5 py-1.5 rounded-lg text-[11px] font-bold pointer-events-auto';
         });
       });
 
-      document.getElementById('btn-shuffle-names').addEventListener('click', () => {
-        refreshSuggestedNames(true);
-      });
+      document.getElementById('btn-shuffle-names').addEventListener('click', () => refreshSuggestedNames(true));
 
       document.getElementById('mode-group').addEventListener('click', () => {
         selectedMode = 'group';
@@ -3076,9 +2475,7 @@ Return ONLY valid JSON matching the requested schema.`;
       document.querySelectorAll('.count-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           selectedCount = parseInt(btn.dataset.count, 10);
-          document.querySelectorAll('.count-btn').forEach(b => {
-            b.className = 'count-btn btn-velvet px-2.5 py-1 rounded-lg text-[11px] font-bold pointer-events-auto';
-          });
+          document.querySelectorAll('.count-btn').forEach(b => { b.className = 'count-btn btn-velvet px-2.5 py-1 rounded-lg text-[11px] font-bold pointer-events-auto'; });
           btn.className = 'count-btn btn-velvet-active px-2.5 py-1 rounded-lg text-[11px] font-bold pointer-events-auto';
           renderPlayerInputs();
         });
@@ -3106,23 +2503,16 @@ Return ONLY valid JSON matching the requested schema.`;
 
       document.getElementById('btn-sound').addEventListener('click', () => {
         soundEnabled = !soundEnabled;
+        if (!soundEnabled) stopFairyMusic();
         document.getElementById('sound-icon-on').classList.toggle('hidden', !soundEnabled);
         document.getElementById('sound-icon-off').classList.toggle('hidden', soundEnabled);
-        if (!soundEnabled) {
-          stopFairyMusic();
-        } else if (document.getElementById('loading-overlay')?.style.display === 'flex') {
-          startFairyMusic();
-        }
       });
 
       document.getElementById('btn-play-again').addEventListener('click', () => {
         document.getElementById('victory-overlay').classList.add('hidden');
         document.getElementById('hud-layer').classList.add('hidden');
         const startOverlay = document.getElementById('start-overlay');
-        if (startOverlay) {
-          startOverlay.style.display = 'flex';
-          startOverlay.classList.remove('hidden');
-        }
+        if (startOverlay) { startOverlay.style.display = 'flex'; startOverlay.classList.remove('hidden'); }
         phase = 'setup';
         autoOrbit = true;
       });
@@ -3134,10 +2524,7 @@ Return ONLY valid JSON matching the requested schema.`;
         clearHighlights();
         activeQuestion = null;
         const startOverlay = document.getElementById('start-overlay');
-        if (startOverlay) {
-          startOverlay.style.display = 'flex';
-          startOverlay.classList.remove('hidden');
-        }
+        if (startOverlay) { startOverlay.style.display = 'flex'; startOverlay.classList.remove('hidden'); }
         phase = 'setup';
         autoOrbit = true;
       });
@@ -3148,9 +2535,7 @@ Return ONLY valid JSON matching the requested schema.`;
           try {
             deferredInstallPrompt.prompt();
             const choice = await deferredInstallPrompt.userChoice;
-            if (choice && choice.outcome === 'accepted') {
-              showToast('✨ Quiz-3D blir installert!', 3200);
-            }
+            if (choice && choice.outcome === 'accepted') showToast('✨ Italo\'s Trivia game blir installert!', 3200);
             deferredInstallPrompt = null;
             return;
           } catch (_) {}
@@ -3172,24 +2557,15 @@ Return ONLY valid JSON matching the requested schema.`;
       renderPlayerInputs();
     }
 
-    // ==================== PWA: INSTALL PROMPT & SAFE SERVICE WORKER ====================
+    // ==================== PWA ====================
     let deferredInstallPrompt = null;
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-    });
-    window.addEventListener('appinstalled', () => {
-      deferredInstallPrompt = null;
-      showToast('✓ Quiz-3D er installert som app!', 3500);
-    });
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
+    window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; showToast('✓ Italo\'s Trivia game er installert!', 3500); });
 
     function registerSafeServiceWorker() {
       try {
-        const isSecureOrigin =
-          location.protocol === 'https:' ||
-          location.hostname === 'localhost' ||
-          location.hostname === '127.0.0.1';
-        if (!isSecureOrigin || !('serviceWorker' in navigator)) return;
+        const isSecure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+        if (!isSecure || !('serviceWorker' in navigator)) return;
         const swCode = `
           self.addEventListener('install', () => self.skipWaiting());
           self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
@@ -3199,8 +2575,7 @@ Return ONLY valid JSON matching the requested schema.`;
           });
         `;
         const blob = new Blob([swCode], { type: 'application/javascript' });
-        const swUrl = URL.createObjectURL(blob);
-        navigator.serviceWorker.register(swUrl).catch(() => {});
+        navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
       } catch (_) {}
     }
 
@@ -3220,4 +2595,4 @@ Return ONLY valid JSON matching the requested schema.`;
   })();
   </script>
 </body>
-</html>
+</htm
