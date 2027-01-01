@@ -1,103 +1,120 @@
+const UPSTREAM_TIMEOUT_MS = 19000;
 const FALLBACK_MODEL = "gemini-3.5-flash-lite";
-const PRIMARY_TIMEOUT_MS = 20000;
-let ACTIVE_MODEL = null; // Loaded from /api/config (env.GEMINI_MODEL)
 
-function updateModelBadge(modelName, isFallback = false) {
-  const badge = document.getElementById("version-model-badge");
-  if (!badge) return;
-  const label = isFallback
-    ? `${modelName} (fallback)`
-    : `${modelName} (fallback: ${FALLBACK_MODEL})`;
-  badge.textContent = `Versjon: 01.01.2027 23:17 • Modell: ${label}`;
-}
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const configuredModel = (env.GEMINI_MODEL || "gemini-helium").trim();
 
-function setLoadingModelText(text) {
-  // Matches the loading status element next to the fairy
-  const el =
-    document.getElementById("loading-text") ||
-    document.getElementById("loading-status") ||
-    document.querySelector(".loading-text");
-  if (el) el.textContent = text;
-}
+    const corsHeaders = {
+      "Access-Control-Allow-Origin": url.origin,
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+      "Access-Control-Expose-Headers": "X-Gemini-Model",
+    };
 
-function clearAiError() {
-  const box = document.getElementById("ai-error-box");
-  if (box) {
-    box.textContent = "";
-    box.style.display = "none";
-  }
-}
+    const jsonResponse = (payload, status = 200, extraHeaders = {}) =>
+      new Response(
+        typeof payload === "string" ? payload : JSON.stringify(payload),
+        {
+          status,
+          headers: {
+            "Content-Type": "application/json",
+            ...corsHeaders,
+            ...extraHeaders,
+          },
+        }
+      );
 
-async function loadActiveModelConfig() {
-  try {
-    const res = await fetch("/api/config", { method: "GET" });
-    if (res.ok) {
-      const data = await res.json();
-      if (data.model) {
-        ACTIVE_MODEL = data.model;
-        updateModelBadge(ACTIVE_MODEL, false);
-      }
-    }
-  } catch (_) {
-    // Running locally without proxy; leave default badge text
-  }
-}
-
-loadActiveModelConfig();
-
-async function callGeminiWithFallback(requestBody, timeoutMs = PRIMARY_TIMEOUT_MS) {
-  const primaryUrl = "/api/gemini";
-  const fallbackUrl = `/api/gemini?model=${encodeURIComponent(FALLBACK_MODEL)}`;
-  const primaryLabel = ACTIVE_MODEL || "GEMINI_MODEL";
-
-  clearAiError();
-  setLoadingModelText(`Henter spørsmål med ${primaryLabel}...`);
-
-  const fetchWithTimeout = async (url, label) => {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    try {
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(requestBody),
-        signal: controller.signal,
+    // 1. Handle CORS preflight
+    if (
+      request.method === "OPTIONS" &&
+      (url.pathname === "/api/gemini" || url.pathname === "/api/config")
+    ) {
+      return new Response(null, {
+        status: 204,
+        headers: corsHeaders,
       });
-      const usedModel = res.headers.get("X-Gemini-Model") || label;
-      if (!res.ok) {
-        const errText = await res.text();
-        throw new Error(`[${usedModel}] HTTP ${res.status}: ${errText}`);
-      }
-      return { data: await res.json(), model: usedModel };
-    } finally {
-      clearTimeout(timer);
     }
-  };
 
-  try {
-    const result = await fetchWithTimeout(primaryUrl, primaryLabel);
-    ACTIVE_MODEL = result.model;
-    updateModelBadge(result.model, false);
-    return result.data;
-  } catch (primaryErr) {
-    // Log silently to console only — do NOT show #ai-error-box yet
-    console.warn(`Primary model (${primaryLabel}) failed after ${timeoutMs / 1000}s:`, primaryErr);
+    // 2. Expose active model name to the frontend badge (safe, no secrets)
+    if (url.pathname === "/api/config" && request.method === "GET") {
+      return jsonResponse({
+        model: configuredModel,
+        fallbackModel: FALLBACK_MODEL,
+      });
+    }
 
-    setLoadingModelText(`Bytter til ${FALLBACK_MODEL}...`);
-    updateModelBadge(FALLBACK_MODEL, true);
+    // 3. Proxy endpoint: POST /api/gemini
+    if (url.pathname === "/api/gemini" && request.method === "POST") {
+      const origin = request.headers.get("Origin") || "";
+      const allowedHost = url.hostname;
+      if (origin && !origin.includes(allowedHost)) {
+        return jsonResponse({ error: "Forbidden origin" }, 403);
+      }
 
-    try {
-      const fallbackResult = await fetchWithTimeout(fallbackUrl, FALLBACK_MODEL);
-      updateModelBadge(FALLBACK_MODEL, true);
-      return fallbackResult.data;
-    } catch (fallbackErr) {
-      // Only show error to the user if BOTH primary and fallback fail
-      if (typeof showAiError === "function") {
-        showAiError(
-          `Kunne ikke hente spørsmål.\nPrimær (${primaryLabel}): ${primaryErr.message}\nFallback (${FALLBACK_MODEL}): ${fallbackErr.message}`
+      if (!env.GEMINI_API_KEY) {
+        return jsonResponse(
+          { error: "Missing GEMINI_API_KEY in Worker secrets." },
+          500
         );
       }
-      throw fallbackErr;
+
+      // Allow explicit fallback override via ?model=..., otherwise use env.GEMINI_MODEL
+      const requestedModel = (url.searchParams.get("model") || "").trim();
+      const model = requestedModel || configuredModel;
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
+
+      try {
+        const body = await request.text();
+        const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+          model
+        )}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`;
+
+        const upstream = await fetch(geminiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body,
+          signal: controller.signal,
+        });
+
+        const responseText = await upstream.text();
+        return jsonResponse(responseText, upstream.status, {
+          "X-Gemini-Model": model,
+        });
+      } catch (err) {
+        if (err.name === "AbortError") {
+          return jsonResponse(
+            {
+              error: `Upstream timeout after ${UPSTREAM_TIMEOUT_MS / 1000}s`,
+              model,
+            },
+            504,
+            { "X-Gemini-Model": model }
+          );
+        }
+
+        return jsonResponse(
+          {
+            error: "Proxy error calling Gemini API",
+            model,
+            details: err.message,
+          },
+          502,
+          { "X-Gemini-Model": model }
+        );
+      } finally {
+        clearTimeout(timeoutId);
+      }
     }
-  }
-}
+
+    // 4. Serve static files from public/
+    if (env.ASSETS) {
+      return env.ASSETS.fetch(request);
+    }
+
+    return new Response("Not Found", { status: 404 });
+  },
+};
